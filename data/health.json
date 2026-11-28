@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-11-28T10:38:42.200Z",
-  "lastSuccessAt": "2026-11-28T10:38:42.200Z",
-  "discoveryAt": "2026-11-28T10:38:42.200Z",
+  "lastAttemptAt": "2026-11-28T17:49:03.259Z",
+  "lastSuccessAt": "2026-11-28T17:49:03.259Z",
+  "discoveryAt": "2026-11-28T17:49:03.259Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -99,7 +99,7 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-11-28T10:38:42.200Z",
+      "lastAttemptAt": "2026-11-28T17:49:03.259Z",
       "status": "ok",
       "checked": 4,
       "failed": 0,
@@ -118,10 +118,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-11-28T10:38:42.200Z"
+      "lastSuccessAt": "2026-11-28T17:49:03.259Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-11-28T10:38:42.200Z",
+      "lastAttemptAt": "2026-11-28T17:49:03.259Z",
       "status": "ok",
       "checked": 5,
       "failed": 0,
@@ -140,7 +140,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-11-28T10:38:42.200Z"
+      "lastSuccessAt": "2026-11-28T17:49:03.259Z"
     }
   }
 }
