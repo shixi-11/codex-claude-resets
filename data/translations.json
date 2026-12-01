@@ -3872,8 +3872,15 @@
       "texts": {},
       "fullText": "Banked reset is online",
       "fullTexts": {}
+    },
+    "2127647342405054646": {
+      "excerpt": "Global reset tomorrow around 4pm PST.",
+      "contentHash": "d9425fa3943bbad5b13749d6027ddd0e004d283522e93b173970d8bf04dcba48",
+      "texts": {},
+      "fullText": "Global reset tomorrow around 4pm PST. We're so back",
+      "fullTexts": {}
     }
   },
-  "pending": 463,
-  "lastAttemptAt": "2026-12-01T04:14:33.420Z"
+  "pending": 471,
+  "lastAttemptAt": "2026-12-01T19:36:42.229Z"
 }
