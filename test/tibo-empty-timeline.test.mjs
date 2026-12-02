@@ -96,7 +96,7 @@ test('actual collector recovers empty Tibo handles, preserves evidence, and reta
    assert.equal(tibo.attempts.at(-1).ok,recovered);if(counts.id)assert.ok(tibo.attempts[1].url.includes('/id:'+TIBO_ID+'/'));
    assert.deepEqual(JSON.parse(await readFile(join(dir,'data/events.json'),'utf8')),events);
    const p=JSON.parse(await readFile(join(dir,'data/platforms.json'),'utf8')),expected=syncPlatformState({codex:{},claude:{}},events,Date.parse(at));
-   for(const key of ['codex','claude'])Object.assign(expected[key],{discoveryMode:health.mode,trackingState:health.platforms[key].status==='ok'?'timeline-checked':'partial-coverage'});assert.deepEqual(p,expected);
+   for(const key of ['codex','claude'])Object.assign(expected[key],{discoveryMode:health.mode,trackingState:health.platforms[key].status==='ok'?'timeline-checked':'partial-coverage'});assert.deepEqual(p,JSON.parse(JSON.stringify(expected)));
   }
  }finally{await rm(dir,{recursive:true,force:true});}
 });

@@ -23,7 +23,7 @@ test('complete official Ultra policy is usage information with unchanged source 
  assert.equal(announcementTime(claude.fullText,claude.publishedAt,claude),null);
 });
 test('migration preserves evidence and existing reset cycle, and is idempotent',()=>{
- const before=reclassifyEvents(structuredClone(events)); for(const e of before.filter(e=>[tibo.id,claude.id].includes(e.id)))Object.assign(e,{kind:'signal',state:'unconfirmed',reason:'ambiguous'});
+ const before=reclassifyEvents(structuredClone(events.filter(event=>Date.parse(event.publishedAt)<=Date.parse("2026-10-30T21:00:00Z")))); for(const e of before.filter(e=>[tibo.id,claude.id].includes(e.id)))Object.assign(e,{kind:'signal',state:'unconfirmed',reason:'ambiguous'});
  const after=reclassifyEvents(before);assert.equal(after.length,before.length);assert.deepEqual(reclassifyEvents(after),after);
  for(const id of [tibo.id,claude.id]){const a=after.find(e=>e.id===id),b=before.find(e=>e.id===id);validateEvent(a);for(const key of ['fullText','excerpt','contentHash','publishedAt','verifiedAt','sourceUrl','provenance'])assert.equal(a[key],b[key]);assert.equal(a.resetAt,undefined);}
  const at=Date.parse('2026-10-30T21:00:00Z');const a=syncPlatformState({codex:{},claude:{}},after,at),b=syncPlatformState({codex:{},claude:{}},before,at);

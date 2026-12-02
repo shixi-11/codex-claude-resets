@@ -2,6 +2,8 @@
 // Ambiguous wall-clock times and relative durations intentionally remain unset.
 export const isBeforeTenPacificDeadline = text => /^(?:Lands|Landing) tomorrow before 10am PST(?: together with a small ship)?[.!]?$/i.test(text.trim());
 export const isMidnightPacificDeadline = text => /^(?:Lands )?by midnight PST[.!]?$/i.test(text.trim());
+// The complete short-form announcement can put the relative day before the clock.
+export const shortGlobalReset = text => text.trim().match(/^Global reset (today|tomorrow) (around\s+)?(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\s*(PST|PDT|UTC|GMT)(?:[.!]\s+We['’]re so back[.!]?)?[.!]?$/i);
 export function announcementTime(text, publishedAt, {truncated=false,author=""}={}) {
  if(truncated) return null;
  // Preserve literal PST when daylight-time usage makes the intended offset ambiguous.
@@ -11,7 +13,7 @@ export function announcementTime(text, publishedAt, {truncated=false,author=""}=
  if(author.toLowerCase()==='thsottiaux'&&isBeforeTenPacificDeadline(text))return {resetAt:null,sourceTimezone:'PST',deadlineText:'tomorrow before 10am PST',timeBasis:'source-timezone-ambiguous',timeKind:'deadline',approximate:true};
  if(author.toLowerCase()==='thsottiaux'&&/^Landing sometime today by EOD PST[.!]?$/i.test(text.trim()))return {resetAt:null,sourceTimezone:'PST',deadlineText:'sometime today by EOD PST',timeBasis:'literal-source-offset',timeKind:'deadline',approximate:true};
  if(author.toLowerCase()==='thsottiaux'&&/^Global reset (?:is )?landing by EOD PST time[.!]?(?:\s+Enjoy[.!]?)?$/i.test(text.trim()))return {resetAt:null,sourceTimezone:'PST',deadlineText:'by EOD PST time',timeBasis:'literal-source-offset',timeKind:'deadline',approximate:true};
- const leadingDay=text.match(/\b(?:lands?|landing)\s+(today|tomorrow)\s+(around\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*(PST|PDT|UTC|GMT)\b/i);
+ const leadingDay=(author.toLowerCase()==='thsottiaux'&&shortGlobalReset(text))||text.match(/\b(?:lands?|landing)\s+(today|tomorrow)\s+(around\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*(PST|PDT|UTC|GMT)\b/i);
  const match=leadingDay ? [leadingDay[0],leadingDay[2],leadingDay[3],leadingDay[4],leadingDay[5],leadingDay[6],leadingDay[1]] : text.match(/\b(?:lands?|landing|reset.{0,30}(?:at|around))\s+(around\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*(PST|PDT|UTC|GMT)\s*(today|tomorrow)?\b/i);
  if(!match) {
   // User-approved fallback to Tibo's literal PST convention, not a claim
