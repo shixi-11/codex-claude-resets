@@ -1,5 +1,5 @@
-import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline} from './announcement-time.mjs';
-export const RULES_VERSION = '1.4.33';
+import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset} from './announcement-time.mjs';
+export const RULES_VERSION = '1.4.34';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -176,6 +176,8 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   // The plugin launch is the joke; the complete reviewed Day23 text announces
   // a reset without claiming execution, eligibility or an exact instant.
   if (author.toLowerCase()==='thsottiaux' && /^Day 23\/ Much requested iCloud Main & Calendar plugins\. Just kidding, today is a reset\. Still much requested though!$/.test(value)) return {kind:'global',state:'announced',reason:'explicit-announcement'};
+  // Require a complete, direct official statement with an explicit named offset.
+  if (author.toLowerCase()==='thsottiaux' && shortGlobalReset(text)) return {kind:'global',state:'announced',reason:'explicit-announcement'};
   // EOD states a deadline but does not establish a timezone or an exact clock time.
   if (author.toLowerCase()==='thsottiaux' && /^Global reset (?:is )?landing by EOD PST time[.!]?(?:\s+Enjoy[.!]?)?$/i.test(value)) return {kind:'global',state:'announced',reason:'explicit-announcement'};
   if (author.toLowerCase()==='thsottiaux' && /^Global reset by (?:EOD|end of (?:the )?day)[.!](?:\s+May the tokens do good things for you[.!])?$/i.test(value)) return {kind:'global',state:'announced',reason:'explicit-announcement'};
