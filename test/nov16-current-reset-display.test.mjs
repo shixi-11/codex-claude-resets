@@ -82,8 +82,12 @@ test('real nine-language builds retain current manual credit after archive remov
   await cp(new URL('../src/',import.meta.url),join(dir,'src'),{recursive:true});await copyFile(new URL('../scripts/build.mjs',import.meta.url),join(dir,'scripts/build.mjs'));
   for(const file of ['health.json','platforms.json','topic-heat.json','translations.json'])await copyFile(new URL('../data/'+file,import.meta.url),join(dir,'data',file));
   for(const file of ['social.jpg','drummer-poster.webp','drummer-atlas.webp'])await copyFile(new URL('../public/assets/'+file,import.meta.url),join(dir,'public/assets',file));
-  const originalPlatforms=await load('../data/platforms.json');
-  const history=stored.filter(e=>['2104641323198472430',originalPlatforms.codex.lastReset?.id,originalPlatforms.claude.lastReset?.id].includes(e.id));
+  // This historical fixture intentionally keeps the November credits as the
+  // newest evidence. A later live reset must not replace either fixed control.
+  const historicalResetIds={codex:'2115330127886463244',claude:'2094856679250919746'};
+  const controls=['2104641323198472430',...Object.values(historicalResetIds)];
+  const history=stored.filter(e=>controls.includes(e.id));
+  assert.equal(history.length,controls.length);
   const input=JSON.stringify([manual.original,activation.original,...history]);await writeFile(join(dir,'data/events.json'),input);
   for(const at of ['2026-11-18T22:00:00Z','2026-12-10T21:59:59.999Z','2026-12-10T22:00:00Z']){
    const now=Date.parse(at);await writeFile(join(dir,'clock.mjs'),`const RealDate=Date;globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[${JSON.stringify(at)}]));}static now(){return RealDate.parse(${JSON.stringify(at)});}};`);
@@ -91,7 +95,7 @@ test('real nine-language builds retain current manual credit after archive remov
    assert.equal(await readFile(join(dir,'data/events.json'),'utf8'),input);
    const p=JSON.parse(await readFile(join(dir,'dist/platforms.json'),'utf8'));
    assert.equal(p.claude.latestGift.id,grant.id);assert.equal(p.claude.reset.state,'unknown');assert.equal(p.claude.reset.resetAt,null);assert.notEqual(p.claude.lastReset?.id,grant.id);
-   for(const id of ['claude','codex'])assert.equal(p[id].lastReset?.id,originalPlatforms[id].lastReset?.id);
+   for(const id of ['claude','codex'])assert.equal(p[id].lastReset?.id,historicalResetIds[id]);
    for(const lang of Object.keys(names)){
     const home=await readFile(join(dir,'dist',lang,'index.html'),'utf8'),detail=await readFile(join(dir,'dist',lang,'events',grant.id,'index.html'),'utf8');
     const present=creditPresentation(grant,lang,now);
