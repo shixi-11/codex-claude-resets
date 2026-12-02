@@ -61,7 +61,21 @@ test('timeline and explicit collectors clean saved telemetry and never re-add it
   await mkdir(join(dir,'data'));await writeFile(join(dir,'fixture.json'),JSON.stringify(fixture));
   const health=await readFile(new URL('../data/health.json',import.meta.url),'utf8');
   const translations=await readFile(new URL('../data/translations.json',import.meta.url),'utf8');
-  await writeFile(join(dir,'data/events.json'),JSON.stringify([bad,...controls]));await writeFile(join(dir,'data/platforms.json'),JSON.stringify(platforms));
+  // Production summaries can already contain a reset newer than this frozen
+  // scenario. Seed that shape explicitly so pre- and post-collection CI both
+  // exercise it, but compare against the evidence available at the test date.
+  const laterAnnouncement={
+   id:'2127647342405054646',author:'thsottiaux',
+   sourceUrl:'https://x.com/thsottiaux/status/2127647342405054646',
+   publishedAt:'2026-12-01T06:13:50.862Z',verifiedAt:'2026-12-02T03:04:34Z',
+   fullText:"Global reset tomorrow around 4pm PST. We're so back",truncated:false,
+  };
+  const laterEvents=reclassifyEvents([laterAnnouncement]);
+  const seeded=syncPlatformState(structuredClone(platforms),laterEvents,Date.parse('2026-12-02T03:04:34Z'));
+  assert.equal(seeded.codex.reset.state,'announced');
+  const expected=syncPlatformState(structuredClone(seeded),reclassifyEvents(controls),Date.parse(now));
+  assert.notEqual(expected.codex.reset.sourceUrl,laterAnnouncement.sourceUrl);
+  await writeFile(join(dir,'data/events.json'),JSON.stringify([bad,...controls]));await writeFile(join(dir,'data/platforms.json'),JSON.stringify(seeded));
   await writeFile(join(dir,'data/health.json'),health);await writeFile(join(dir,'data/translations.json'),translations);
   await writeFile(join(dir,'mock.mjs'),`
    import {readFileSync} from 'node:fs';const f=JSON.parse(readFileSync(new URL('./fixture.json',import.meta.url)));
@@ -79,7 +93,7 @@ test('timeline and explicit collectors clean saved telemetry and never re-add it
    const events=JSON.parse(await readFile(join(dir,'data/events.json'),'utf8')),p=JSON.parse(await readFile(join(dir,'data/platforms.json'),'utf8'));
    assert.ok(!events.some(e=>e.id===bad.id));assert.equal(events.length,controls.length);assertTrackingSync(p,events);
    assert.deepEqual(events,reclassifyEvents(controls));
-   assert.deepEqual(p.codex.reset,platforms.codex.reset);assert.deepEqual(p.claude.reset,platforms.claude.reset);
+   assert.deepEqual(p.codex.reset,expected.codex.reset);assert.deepEqual(p.claude.reset,expected.claude.reset);
    assert.equal(await readFile(join(dir,'data/translations.json'),'utf8'),translations);
    if(script==='collect-posts.mjs')assert.equal(await readFile(join(dir,'data/health.json'),'utf8'),previousHealth);
   }
