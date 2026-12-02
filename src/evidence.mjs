@@ -1,5 +1,5 @@
 import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset} from './announcement-time.mjs';
-export const RULES_VERSION = '1.4.34';
+export const RULES_VERSION = '1.4.35';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -79,7 +79,7 @@ export function reclassifyEvents(events) {
     if (!event.fullText || event.truncated) return [event];
     const result = classify(event.fullText, event);
     if (result.kind === 'other') return [];
-    const {resetAt, approximate, sourceTimezone, timeBasis, timeKind, deadlineText, ...record} = event;
+    const {resetAt, approximate, sourceTimezone, timeBasis, timeKind, deadlineText, nextResetNotice, ...record} = event;
     return [{...record, ...result, rulesVersion: RULES_VERSION,
       ...(result.kind==='global' && result.state==='announced' ? (announcementTime(event.fullText,event.publishedAt,event)||(resetAt?{resetAt,approximate,sourceTimezone,timeBasis,timeKind}:{})) : {})}];
   });
@@ -93,7 +93,9 @@ export const isReviewedResetSource = source => ['2111566005684289735','211669252
 export const reviewedResetAnnouncement = ({text='',...source}={}) => source.author?.toLowerCase()==='thsottiaux' ? (source.id==='2111566005684289735' && text.trim()==='Done' ? '2111492738025959922' : ((source.id==='2116692529970311254' && text.trim()==='Banked 1/2') || (source.id==='2117035794678546764' && text.trim()==='Day 28/ Banked 2/2')) ? '2116405414921384099' : null) : null;
 // Keywordless propagation is meaningful only through a verified reset quote/reply.
 export const isLinkedPropagation = text => /^It is (?:all|fully) propagated[.!](?:\s+Enjoy some mad codexing tomorrow[.!])?(?:\s+Fun week ahead(?: too)?[.!])?$/i.test(text.trim());
-export const needsResetContext = (text,source={}) => isResetTiming(text) || isLinkedPropagation(text) || /^(?:What would you like with your side of reset\?\s+It's done[.!]?|Done and dusted[.!]?|And it's done\. See you tomorrow for some good news\.)$/i.test(text.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim()) || !!reviewedResetAnnouncement({...source,text});
+// A single official quote can close one cycle and announce the next.
+export const isResetCompletionAndNext = text => /^Took a while longer to propagate, but all done\. Tomorrow, we reset again\. Will just say that it will (?:be by|by by) EOD and not a specific time to give a little more flexibility\.$/i.test(text.replace(/\s+/g,' ').trim());
+export const needsResetContext = (text,source={}) => isResetCompletionAndNext(text) || isResetTiming(text) || isLinkedPropagation(text) || /^(?:What would you like with your side of reset\?\s+It's done[.!]?|Done and dusted[.!]?|And it's done\. See you tomorrow for some good news\.)$/i.test(text.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim()) || !!reviewedResetAnnouncement({...source,text});
 // Relay raw text retains a trailing media shortlink removed by the official embed.
 const resetDaySignal = text => /^(?:The reports of my reset button being lost are greatly exaggerated\s+)?Day \d+\/\s*(?:Reset|Le limit reset|Rest (?:and|&) reset)[.!]?$/i.test(text.replace(/\s+https:\/\/t\.co\/[A-Za-z0-9]+\s*$/,'').trim());
 export function validResetContext(context,author,publishedAt,{allowDaySignal=false,allowBanked=false,depth=0}={}) {
@@ -153,6 +155,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   // Keywordless claims need a recent, independently verified same-author
   // announcement; a reviewed independent post also needs its editorial marker.
   if (linked) {
+    if(isResetCompletionAndNext(value))return resetContext?.relation==='quote' && validResetContext(resetContext,author,publishedAt) ? {kind:'global',state:'reported',reason:'linked-completion',nextResetNotice:'tomorrow-eod'} : unknown;
     const timing=isResetTiming(value),banked=['2116692529970311254','2117035794678546764'].includes(id) && reviewed==='2116405414921384099';
     if(reviewed && (resetContext?.id!==reviewed || resetContext.relation!=='reviewed-sequence' || resetContext.relationProvenance!=='editorial-primary'))return unknown;
     if(banked)return validResetContext(resetContext,author,publishedAt,{allowBanked:true}) && resetContext.id===reviewed ? {kind:'banked',state:'reported',reason:'reviewed-bank-grant'} : unknown;
@@ -214,7 +217,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
 
 export function evidenceExcerpt(text,source={}) {
   const sentences = text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/);
-  const sentence = sentences.find(part => /(?:global reset|banked reset|reset usage|reset (?:has|will)|usage.{0,45}(?:improv|less|reduc))/i.test(part)) || sentences.find(part => /reset|usage|quota|limit/i.test(part)) || (needsResetContext(text,source)||isReviewedResetSource(source)||isCacheAllowanceUpdate(text)?text:'');
+  const sentence = isResetCompletionAndNext(text)?sentences.slice(0,2).join(' '):sentences.find(part => /(?:global reset|banked reset|reset usage|reset (?:has|will)|usage.{0,45}(?:improv|less|reduc))/i.test(part)) || sentences.find(part => /reset|usage|quota|limit/i.test(part)) || (needsResetContext(text,source)||isReviewedResetSource(source)||isCacheAllowanceUpdate(text)?text:'');
   const words = sentence.trim().split(/\s+/).filter(Boolean);
   return words.slice(0, 24).join(' ') + (words.length > 24 ? '…' : '');
 }
@@ -233,6 +236,7 @@ export function validateEvent(event) {
   if (event.fullText!==undefined&&(typeof event.fullText!=='string'||!event.fullText.trim()||event.fullText.length>20000||event.truncated)) throw new Error('Invalid full text');
   if (!event.rulesVersion || !/^[0-9a-f]{64}$/.test(event.contentHash)) throw new Error('Missing version anchor');
   if (event.resetContext && !validResetContext(event.resetContext,event.author,event.publishedAt,{allowDaySignal:isResetTiming(event.fullText||''),allowBanked:event.reason==='reviewed-bank-grant'})) throw new Error('Invalid reset context');
+  if (event.nextResetNotice && (event.nextResetNotice!=='tomorrow-eod' || event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).nextResetNotice!==event.nextResetNotice || event.resetAt)) throw new Error('Next reset notice needs a verified compound completion without an exact time');
   if (event.reason==='linked-announcement' && !validResetContext(event.resetContext,event.author,event.publishedAt,{allowDaySignal:true})) throw new Error('Announcement needs verified reset context');
   if (event.reason==='linked-completion' && !validResetContext(event.resetContext,event.author,event.publishedAt)) throw new Error('Completion needs verified reset context');
   if (event.reason==='reviewed-plan-usage' && (event.kind!=='usage' || event.state!=='information' || classify(event.fullText||'',event).reason!=='reviewed-plan-usage')) throw new Error('Plan usage needs its exact reviewed identity and complete text');

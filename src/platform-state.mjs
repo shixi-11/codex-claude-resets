@@ -25,7 +25,11 @@ export function syncPlatformState(platforms, events, now = Date.now()) {
  const latestReset=latestResetRecord(records);
  platform.latestReset=latestReset||null;
  platform.lastReset=records.find(event=>event.kind==='global'&&event.state==='reported')||null;
- if(latestReset?.state==='announced'&&!latestReset.resetAt){
+ if(latestReset?.state==='reported'&&latestReset.nextResetNotice==='tomorrow-eod'&&Date.parse(latestReset.publishedAt)>now-48*3600000){
+  // The same text confirms the previous reset and supplies only an untimed
+  // next notice. Leave timezone and countdown unset.
+  platform.reset={state:'announced',resetAt:null,sourceUrl:latestReset.sourceUrl,verifiedAt:latestReset.verifiedAt,publishedAt:latestReset.publishedAt,deadlineText:'tomorrow by EOD'};
+ } else if(latestReset?.state==='announced'&&!latestReset.resetAt){
   platform.reset={state:'announced',resetAt:null,sourceUrl:latestReset.sourceUrl,verifiedAt:latestReset.verifiedAt,publishedAt:latestReset.publishedAt,...(latestReset.sourceTimezone?{sourceTimezone:latestReset.sourceTimezone}:{}),...(latestReset.deadlineText?{deadlineText:latestReset.deadlineText}:{}),...(/a reset is (?:also )?landing by midnight today\./i.test(latestReset.fullText||'')?{deadlineText:'by midnight today'}:{})};
  } else if(latestReset?.state==='announced'&&latestReset.resetAt&&Date.parse(latestReset.resetAt)>now-86400000){
   platform.reset={state:'announced',resetAt:latestReset.resetAt,sourceUrl:latestReset.sourceUrl,verifiedAt:latestReset.verifiedAt,approximate:latestReset.approximate,sourceTimezone:latestReset.sourceTimezone,timeBasis:latestReset.timeBasis,timeKind:latestReset.timeKind};

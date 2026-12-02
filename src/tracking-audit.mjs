@@ -3,7 +3,7 @@ import {ALLOWED_AUTHORS, postPlatform,accountReportForReset,validateAccountRepor
 
 // Backend-only checks. Compare complete source records, not just their IDs.
 export function assertTrackingSync(platforms, events) {
- const fields=['id','sourceUrl','publishedAt','verifiedAt','contentHash','kind','state','resetAt'];
+ const fields=['id','sourceUrl','publishedAt','verifiedAt','contentHash','kind','state','resetAt','nextResetNotice'];
  for(const [id,p] of Object.entries(platforms)) {
   for(const report of p.accountReports||[])validateAccountReport(report);
   const report=accountReportForReset(p.reset,p.accountReports);
@@ -16,7 +16,9 @@ export function assertTrackingSync(platforms, events) {
    if(!expected.latestReset)throw new Error(`Reset without evidence: ${id}`);
    for(const field of ['sourceUrl','verifiedAt'])if(p.reset[field]!==expected.latestReset[field])throw new Error(`Reset source mismatch: ${id}.${field}`);
    if(p.reset.state==='completed'&&expected.latestReset.state!=='reported')throw new Error(`Unconfirmed completion: ${id}`);
-   if(p.reset.state==='announced'&&expected.latestReset.state!=='announced')throw new Error(`Outdated countdown: ${id}`);
+   const compound=expected.latestReset.state==='reported'&&expected.latestReset.nextResetNotice==='tomorrow-eod';
+   if(p.reset.state==='announced'&&compound&&(p.reset.resetAt!=null||p.reset.deadlineText!=='tomorrow by EOD'))throw new Error(`Compound reset time mismatch: ${id}`);
+   if(p.reset.state==='announced'&&expected.latestReset.state!=='announced'&&!compound)throw new Error(`Outdated countdown: ${id}`);
    if(p.reset.state==='announced'&&(p.reset.resetAt??null)!==(expected.latestReset.resetAt??null))throw new Error(`Countdown mismatch: ${id}`);
   }
  }
