@@ -3879,8 +3879,15 @@
       "texts": {},
       "fullText": "Global reset tomorrow around 4pm PST. We're so back",
       "fullTexts": {}
+    },
+    "2127987172976529572": {
+      "excerpt": "Tomorrow, we reset again.",
+      "contentHash": "0d6db50f7534c9037ad24e038f428d7a1ca9b8d745ec2b0b8dc88f119f5c202f",
+      "texts": {},
+      "fullText": "Took a while longer to propagate, but all done. Tomorrow, we reset again. Will just say that it will by by EOD and not a specific time to give a little more flexibility.",
+      "fullTexts": {}
     }
   },
-  "pending": 471,
-  "lastAttemptAt": "2026-12-01T22:37:26.971Z"
+  "pending": 479,
+  "lastAttemptAt": "2026-12-02T05:06:59.101Z"
 }
