@@ -1,5 +1,22 @@
 [
   {
+    "id": "2128395632465576043",
+    "author": "thsottiaux",
+    "platform": "codex",
+    "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
+    "publishedAt": "2026-12-03T07:47:17.115Z",
+    "verifiedAt": "2026-12-03T09:58:23.314Z",
+    "excerpt": "My dot just confirmed that the reset is done",
+    "fullText": "My dot just confirmed that the reset is done",
+    "truncated": false,
+    "provenance": "x-oembed",
+    "rulesVersion": "1.4.35",
+    "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1",
+    "kind": "global",
+    "state": "reported",
+    "reason": "reviewed-standalone-completion"
+  },
+  {
     "id": "2127987172976529572",
     "kind": "global",
     "state": "reported",
