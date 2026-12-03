@@ -121,6 +121,10 @@ export const isBankedOnline = event => event?.id===bankedOnline.id && event.auth
 // receipt, a global reset instant or a reset-credit redemption deadline.
 export const businessBankedReset = {id:'2125299248782778588',author:'thsottiaux',sourceUrl:'https://x.com/thsottiaux/status/2125299248782778588',publishedAt:'2026-11-24T18:43:21.717Z',contentHash:'bcb8ce248b321738ed05b130c0e20af2c6faf9dc9856e6e9d1b0638bec1a563e',fullText:'To all the ChatGPT Business teams out there. We have two small things for you, a banked reset and fast mode at no extra charge through Dec 31. Have fun!'};
 export const isBusinessBankedReset = event => event?.id===businessBankedReset.id && event.author?.toLowerCase()===businessBankedReset.author && event.fullText===businessBankedReset.fullText && !event.truncated;
+// Reviewed standalone follow-up to the untimed Dec 2 notice. Without an
+// explicit scope or reset instant, keep only the official completion report.
+const dec3Completion = {id:'2128395632465576043',author:'thsottiaux',publishedAt:'2026-12-03T07:47:17.115Z',text:'My dot just confirmed that the reset is done',hash:'2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1'};
+const isDec3Completion = (text,{id,author,publishedAt}) => id===dec3Completion.id && author?.toLowerCase()===dec3Completion.author && publishedAt===dec3Completion.publishedAt && text===dec3Completion.text;
 const reviewedProUsage = "Saw some confusions, but all Pro plans have no 5-hour limits, and give the following usage compared to Plus.\n\n✅ Pro 100 = 10X\n✅ Pro 200 = 20X\n✅ Pro 500 = 50X, access to ultrafast";
 export function classify(text, { id, truncated = false, author = '', publishedAt, resetContext } = {}) {
   const value = text.replace(/[’‘]/g, "'").replace(/\bwe've\b/gi,'we have').replace(/\bwe'll\b/gi,'we will').replace(/\bwe're\b/gi,'we are').replace(/\s+/g, ' ').trim();
@@ -130,6 +134,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   if(isReviewedResetSource({id,author}) && !reviewed)return {...unknown,reason:truncated?'truncated':'reviewed-source-changed'};
   if (!isRelevant(value, {author}) && !linked) return { kind: 'other', state: 'information', reason: 'unrelated' };
   if (truncated) return { ...unknown, reason: 'truncated' };
+  if (isDec3Completion(text,{id,author,publishedAt})) return {kind:'global',state:'reported',reason:'reviewed-standalone-completion'};
   if (isBankedOnline({id,author,fullText:text,truncated}) && publishedAt===bankedOnline.publishedAt) return {kind:'banked',state:'reported',reason:'reviewed-bank-online'};
   if (isBankedActivation({id,author,fullText:text,truncated})) return {kind:'banked',state:'announced',reason:'reviewed-bank-rollout'};
   if (isManualResetGrant({id,author,fullText:text,truncated})) return {kind:'banked',state:'reported',reason:'reviewed-manual-grant'};
@@ -247,6 +252,7 @@ export function validateEvent(event) {
   if (event.reason==='reviewed-manual-grant' && (event.kind!=='banked' || event.state!=='reported' || !isManualResetGrant(event))) throw new Error('Manual reset grant needs its exact reviewed identity and complete text');
   if (event.reason==='reviewed-bank-grant' && (event.kind!=='banked' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-bank-grant')) throw new Error('Bank grant needs its pinned source and verified editorial context');
   if (event.reason==='reviewed-completion' && (event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-completion')) throw new Error('Reviewed completion needs its pinned source and verified editorial context');
+  if (event.reason==='reviewed-standalone-completion' && (event.kind!=='global' || event.state!=='reported' || event.truncated || !isDec3Completion(event.fullText,event) || event.contentHash!==dec3Completion.hash || !['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance) || event.resetAt!=null || event.eligiblePlans!==undefined || event.resetContext!==undefined)) throw new Error('Standalone completion needs its exact reviewed source without timing, scope or a formal post relation');
   return true;
 }
 
