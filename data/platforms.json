@@ -7,44 +7,44 @@
       "state": "completed",
       "resetAt": null,
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
-      "verifiedAt": "2026-12-03T09:58:23.314Z",
+      "verifiedAt": "2026-12-03T10:02:20.936Z",
       "publishedAt": "2026-12-03T07:47:17.115Z"
     },
     "gifts": [],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "latest": {
       "id": "2128395632465576043",
+      "kind": "global",
+      "state": "reported",
+      "reason": "reviewed-standalone-completion",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-03T09:58:23.314Z",
+      "verifiedAt": "2026-12-03T10:02:20.936Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
       "provenance": "x-oembed",
       "rulesVersion": "1.4.35",
-      "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1",
-      "kind": "global",
-      "state": "reported",
-      "reason": "reviewed-standalone-completion"
+      "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1"
     },
     "lastReset": {
       "id": "2128395632465576043",
+      "kind": "global",
+      "state": "reported",
+      "reason": "reviewed-standalone-completion",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-03T09:58:23.314Z",
+      "verifiedAt": "2026-12-03T10:02:20.936Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
       "provenance": "x-oembed",
       "rulesVersion": "1.4.35",
-      "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1",
-      "kind": "global",
-      "state": "reported",
-      "reason": "reviewed-standalone-completion"
+      "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1"
     },
     "discoveryMode": "profile-relay",
     "latestGift": {
@@ -66,20 +66,20 @@
     },
     "latestReset": {
       "id": "2128395632465576043",
+      "kind": "global",
+      "state": "reported",
+      "reason": "reviewed-standalone-completion",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-03T09:58:23.314Z",
+      "verifiedAt": "2026-12-03T10:02:20.936Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
       "provenance": "x-oembed",
       "rulesVersion": "1.4.35",
-      "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1",
-      "kind": "global",
-      "state": "reported",
-      "reason": "reviewed-standalone-completion"
+      "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1"
     },
     "accountReports": [
       {
@@ -127,7 +127,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-03T00:43:58.114Z",
+        "verifiedAt": "2026-12-03T10:02:39.177Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -146,7 +146,7 @@
     "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-03T00:43:58.114Z",
+      "checkedAt": "2026-12-03T10:02:39.177Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
@@ -158,7 +158,7 @@
       "platform": "claude",
       "sourceUrl": "https://x.com/ClaudeDevs/status/2125315493771059685",
       "publishedAt": "2026-11-24T19:47:54.824Z",
-      "verifiedAt": "2026-12-03T00:43:45.089Z",
+      "verifiedAt": "2026-12-03T10:02:20.936Z",
       "excerpt": "Building the app and any calls it makes to Claude count toward your usage limits.",
       "fullText": "You don't have to package or sign the app, or set up an API key. Building the app and any calls it makes to Claude count toward your usage limits.\n\nIt's in beta on all plans in Claude Desktop (on Enterprise, an owner needs to switch it on first).",
       "truncated": false,
