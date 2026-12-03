@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-03T10:02:20.936Z",
-  "lastSuccessAt": "2026-12-03T10:02:20.936Z",
-  "discoveryAt": "2026-12-03T10:02:20.936Z",
+  "lastAttemptAt": "2026-12-03T19:30:50.689Z",
+  "lastSuccessAt": "2026-12-03T19:30:50.689Z",
+  "discoveryAt": "2026-12-03T19:30:50.689Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -21,14 +21,20 @@
     },
     {
       "name": "@OpenAIDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
       "author": "OpenAIDevs",
       "platform": "codex",
       "ok": true,
-      "candidates": 12,
+      "candidates": 10,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -36,20 +42,14 @@
     },
     {
       "name": "@OpenAI timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
       "author": "OpenAI",
       "platform": "codex",
       "ok": true,
-      "candidates": 14,
+      "candidates": 15,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -103,13 +103,13 @@
       "author": "claudeai",
       "platform": "claude",
       "ok": true,
-      "candidates": 15
+      "candidates": 18
     },
     {
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 10,
+      "checked": 11,
       "failed": 0
     }
   ],
@@ -117,11 +117,11 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-03T10:02:20.936Z",
+      "lastAttemptAt": "2026-12-03T19:30:50.689Z",
       "status": "ok",
-      "checked": 7,
+      "checked": 8,
       "failed": 0,
-      "discovered": 46,
+      "discovered": 45,
       "authors": [
         {
           "author": "thsottiaux",
@@ -136,14 +136,14 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-03T10:02:20.936Z"
+      "lastSuccessAt": "2026-12-03T19:30:50.689Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-03T10:02:20.936Z",
+      "lastAttemptAt": "2026-12-03T19:30:50.689Z",
       "status": "ok",
       "checked": 3,
       "failed": 0,
-      "discovered": 54,
+      "discovered": 57,
       "authors": [
         {
           "author": "ClaudeDevs",
@@ -158,7 +158,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-03T10:02:20.936Z"
+      "lastSuccessAt": "2026-12-03T19:30:50.689Z"
     }
   }
 }
