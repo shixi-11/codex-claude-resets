@@ -18,7 +18,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-04T10:00:13.506Z",
+      "verifiedAt": "2026-12-04T19:02:07.992Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -35,7 +35,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-04T10:00:13.506Z",
+      "verifiedAt": "2026-12-04T19:02:07.992Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -70,7 +70,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-04T10:00:13.506Z",
+      "verifiedAt": "2026-12-04T19:02:07.992Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -124,7 +124,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-04T10:00:21.134Z",
+        "verifiedAt": "2026-12-04T19:02:13.253Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -143,7 +143,7 @@
     "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-04T10:00:21.134Z",
+      "checkedAt": "2026-12-04T19:02:13.253Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
@@ -155,7 +155,7 @@
       "platform": "claude",
       "sourceUrl": "https://x.com/ClaudeDevs/status/2125315493771059685",
       "publishedAt": "2026-11-24T19:47:54.824Z",
-      "verifiedAt": "2026-12-04T10:00:13.506Z",
+      "verifiedAt": "2026-12-04T19:02:07.992Z",
       "excerpt": "Building the app and any calls it makes to Claude count toward your usage limits.",
       "fullText": "You don't have to package or sign the app, or set up an API key. Building the app and any calls it makes to Claude count toward your usage limits.\n\nIt's in beta on all plans in Claude Desktop (on Enterprise, an owner needs to switch it on first).",
       "truncated": false,
