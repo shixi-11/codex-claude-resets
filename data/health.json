@@ -1,25 +1,19 @@
 {
-  "lastAttemptAt": "2026-12-06T23:19:57.961Z",
-  "lastSuccessAt": "2026-12-06T23:19:57.961Z",
-  "discoveryAt": "2026-12-06T23:19:57.961Z",
+  "lastAttemptAt": "2026-12-07T04:37:11.151Z",
+  "lastSuccessAt": "2026-12-07T04:37:11.151Z",
+  "discoveryAt": "2026-12-07T04:37:11.151Z",
   "mode": "profile-relay",
   "sources": [
     {
       "name": "@thsottiaux timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
       "author": "thsottiaux",
       "platform": "codex",
       "ok": true,
-      "candidates": 20,
+      "candidates": 21,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -78,7 +72,7 @@
     },
     {
       "name": "@AnthropicAI timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
       "author": "AnthropicAI",
       "platform": "claude",
       "ok": true,
@@ -86,12 +80,6 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -109,7 +97,7 @@
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 9,
+      "checked": 10,
       "failed": 0
     }
   ],
@@ -117,11 +105,11 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-06T23:19:57.961Z",
+      "lastAttemptAt": "2026-12-07T04:37:11.151Z",
       "status": "ok",
-      "checked": 7,
+      "checked": 8,
       "failed": 0,
-      "discovered": 43,
+      "discovered": 44,
       "authors": [
         {
           "author": "thsottiaux",
@@ -136,10 +124,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-06T23:19:57.961Z"
+      "lastSuccessAt": "2026-12-07T04:37:11.151Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-06T23:19:57.961Z",
+      "lastAttemptAt": "2026-12-07T04:37:11.151Z",
       "status": "ok",
       "checked": 2,
       "failed": 0,
@@ -158,7 +146,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-06T23:19:57.961Z"
+      "lastSuccessAt": "2026-12-07T04:37:11.151Z"
     }
   }
 }
