@@ -1,19 +1,25 @@
 {
-  "lastAttemptAt": "2026-12-08T05:26:46.981Z",
-  "lastSuccessAt": "2026-12-08T05:26:46.981Z",
-  "discoveryAt": "2026-12-08T05:26:46.981Z",
+  "lastAttemptAt": "2026-12-08T13:27:26.554Z",
+  "lastSuccessAt": "2026-12-08T13:27:26.554Z",
+  "discoveryAt": "2026-12-08T13:27:26.554Z",
   "mode": "profile-relay",
   "sources": [
     {
       "name": "@thsottiaux timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
       "author": "thsottiaux",
       "platform": "codex",
       "ok": true,
-      "candidates": 21,
+      "candidates": 18,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -42,7 +48,7 @@
     },
     {
       "name": "@OpenAI timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
       "author": "OpenAI",
       "platform": "codex",
       "ok": true,
@@ -50,6 +56,12 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -57,20 +69,14 @@
     },
     {
       "name": "@ClaudeDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:2024518793679294464/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
       "author": "ClaudeDevs",
       "platform": "claude",
       "ok": true,
-      "candidates": 19,
+      "candidates": 21,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:2024518793679294464/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -103,13 +109,13 @@
       "author": "claudeai",
       "platform": "claude",
       "ok": true,
-      "candidates": 18
+      "candidates": 17
     },
     {
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 9,
+      "checked": 7,
       "failed": 0
     }
   ],
@@ -117,11 +123,11 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-08T05:26:46.981Z",
+      "lastAttemptAt": "2026-12-08T13:27:26.554Z",
       "status": "ok",
-      "checked": 7,
+      "checked": 5,
       "failed": 0,
-      "discovered": 46,
+      "discovered": 43,
       "authors": [
         {
           "author": "thsottiaux",
@@ -136,14 +142,14 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-08T05:26:46.981Z"
+      "lastSuccessAt": "2026-12-08T13:27:26.554Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-08T05:26:46.981Z",
+      "lastAttemptAt": "2026-12-08T13:27:26.554Z",
       "status": "ok",
       "checked": 2,
       "failed": 0,
-      "discovered": 58,
+      "discovered": 59,
       "authors": [
         {
           "author": "ClaudeDevs",
@@ -158,7 +164,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-08T05:26:46.981Z"
+      "lastSuccessAt": "2026-12-08T13:27:26.554Z"
     }
   }
 }
