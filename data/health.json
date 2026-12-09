@@ -1,12 +1,12 @@
 {
-  "lastAttemptAt": "2026-12-09T02:34:13.045Z",
-  "lastSuccessAt": "2026-12-09T02:34:13.045Z",
-  "discoveryAt": "2026-12-09T02:34:13.045Z",
+  "lastAttemptAt": "2026-12-09T15:06:58.110Z",
+  "lastSuccessAt": "2026-12-09T15:06:58.110Z",
+  "discoveryAt": "2026-12-09T15:06:58.110Z",
   "mode": "profile-relay",
   "sources": [
     {
       "name": "@thsottiaux timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
       "author": "thsottiaux",
       "platform": "codex",
       "ok": true,
@@ -14,6 +14,12 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -21,14 +27,20 @@
     },
     {
       "name": "@OpenAIDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
       "author": "OpenAIDevs",
       "platform": "codex",
       "ok": true,
-      "candidates": 8,
+      "candidates": 7,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -111,11 +123,11 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-09T02:34:13.045Z",
+      "lastAttemptAt": "2026-12-09T15:06:58.110Z",
       "status": "ok",
       "checked": 5,
       "failed": 0,
-      "discovered": 44,
+      "discovered": 43,
       "authors": [
         {
           "author": "thsottiaux",
@@ -130,10 +142,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-09T02:34:13.045Z"
+      "lastSuccessAt": "2026-12-09T15:06:58.110Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-09T02:34:13.045Z",
+      "lastAttemptAt": "2026-12-09T15:06:58.110Z",
       "status": "ok",
       "checked": 2,
       "failed": 0,
@@ -152,7 +164,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-09T02:34:13.045Z"
+      "lastSuccessAt": "2026-12-09T15:06:58.110Z"
     }
   }
 }
