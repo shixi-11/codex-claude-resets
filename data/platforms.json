@@ -8,7 +8,7 @@
       "resetAt": null
     },
     "gifts": [],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "latest": {
       "id": "2128395632465576043",
       "kind": "global",
@@ -18,7 +18,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-10T22:33:09.970Z",
+      "verifiedAt": "2026-12-11T11:48:00.711Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -35,7 +35,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-10T22:33:09.970Z",
+      "verifiedAt": "2026-12-11T11:48:00.711Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -43,7 +43,7 @@
       "rulesVersion": "1.4.35",
       "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1"
     },
-    "discoveryMode": "community-discovery",
+    "discoveryMode": "profile-relay",
     "latestGift": {
       "id": "2125853628250599730",
       "kind": "banked",
@@ -70,7 +70,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-10T22:33:09.970Z",
+      "verifiedAt": "2026-12-11T11:48:00.711Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -124,7 +124,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-10T22:34:07.284Z",
+        "verifiedAt": "2026-12-11T11:48:05.431Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -140,10 +140,10 @@
         "isResetCard": false
       }
     ],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-10T22:34:07.284Z",
+      "checkedAt": "2026-12-11T11:48:05.431Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
@@ -180,7 +180,7 @@
       "rulesVersion": "1.4.35",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     },
-    "discoveryMode": "community-discovery",
+    "discoveryMode": "profile-relay",
     "latestGift": {
       "id": "2120275296637321476",
       "kind": "banked",

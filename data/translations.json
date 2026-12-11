@@ -3855,46 +3855,148 @@
     "2125299248782778588": {
       "excerpt": "We have two small things for you, a banked reset and fast mode at no extra charge through Dec 31.",
       "contentHash": "bcb8ce248b321738ed05b130c0e20af2c6faf9dc9856e6e9d1b0638bec1a563e",
-      "texts": {},
+      "texts": {
+        "zh": "致所有使用 ChatGPT Business 的团队：我们为大家准备了两项小福利——一次可保留的重置机会，以及截至 12 月 31 日免费使用快速模式。",
+        "ja": "ChatGPT Businessをご利用のすべてのチームへ。",
+        "es": "A todos los equipos de ChatGPT Business: tenemos dos cositas para ustedes, un reinicio acumulado y el modo rápido sin coste adicional hasta el 31 de diciembre.",
+        "fr": "On a deux petites choses pour vous : un réinitialisation en réserve et le mode rapide sans frais supplémentaires jusqu’au 31 décembre.",
+        "de": "Wir haben zwei kleine Dinge für euch: einen angesparten Reset und den Schnellmodus bis zum 31.",
+        "ar": "لدينا أمران بسيطان لكم: إعادة ضبط محفوظة ووضع سريع دون أي رسوم إضافية حتى 31 ديسمبر."
+      },
       "fullText": "To all the ChatGPT Business teams out there. We have two small things for you, a banked reset and fast mode at no extra charge through Dec 31. Have fun!",
-      "fullTexts": {}
+      "fullTexts": {
+        "zh": "致所有使用 ChatGPT Business 的团队：我们为大家准备了两项小福利——一次可保留的重置机会，以及截至 12 月 31 日免费使用快速模式。玩得开心！",
+        "ja": "ChatGPT Businessをご利用のすべてのチームへ。ささやかなプレゼントを2つご用意しました。リセット回数の繰り越しと、12月31日まで追加料金なしで使える高速モードです。お楽しみください！",
+        "es": "A todos los equipos de ChatGPT Business: tenemos dos cositas para ustedes, un reinicio acumulado y el modo rápido sin coste adicional hasta el 31 de diciembre. ¡Que lo disfruten!",
+        "fr": "À toutes les équipes ChatGPT Business. On a deux petites choses pour vous : un réinitialisation en réserve et le mode rapide sans frais supplémentaires jusqu’au 31 décembre. Amusez-vous bien !",
+        "de": "An alle ChatGPT Business-Teams da draußen. Wir haben zwei kleine Dinge für euch: einen angesparten Reset und den Schnellmodus bis zum 31. Dezember ohne Aufpreis. Viel Spaß!",
+        "ar": "إلى جميع فرق ChatGPT Business. لدينا أمران بسيطان لكم: إعادة ضبط محفوظة ووضع سريع دون أي رسوم إضافية حتى 31 ديسمبر. استمتعوا!"
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-11T11:48:31.131Z"
     },
     "2125784147889393806": {
       "excerpt": "As a small token to apologize for the mistake, we’ll be adding one banked reset for everyone on Go, Plus, Pro, and Business.",
       "contentHash": "45ddfe4069b408ef591f84e29ec24008513cbcc353cce623bd43a13b8c489991",
-      "texts": {},
+      "texts": {
+        "zh": "我们现已修复此问题，因此完成同样的工作将消耗更多的套餐用量额度。",
+        "ja": "2 AstraとSolの利用量が誤って少なく計算されていました。",
+        "ko": "2 출시 당시 과금 오류가 발생해 대부분의 사용자에게 GPT-6.",
+        "es": "2 que aplicó descuentos incorrectos al uso de GPT-6.",
+        "fr": "2 qui a accordé à tort des réductions sur l’utilisation de GPT-6.",
+        "de": "2 einen Abrechnungsfehler begangen, der die Nutzung von GPT-6.",
+        "ar": "2، أدى إلى احتساب استخدام GPT-6."
+      },
       "fullText": "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users. \n\nWe’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol. You should still see these go further in usage compared to 6 Astra and 6.1 Sol. Other models weren’t affected, and we won’t charge you for the difference on past usage.\n\nAs a small token to apologize for the mistake, we’ll be adding one banked reset for everyone on Go, Plus, Pro, and Business.",
-      "fullTexts": {}
+      "fullTexts": {
+        "zh": "我们在 GPT-6.2 上线时出现了计费错误，导致大多数用户使用 GPT-6.2 Astra 和 Sol 时被错误地打折。\n\n我们现已修复此问题，因此完成同样的工作将消耗更多的套餐用量额度。与上周相比，你使用 GPT-6.2 Astra 会提前 40% 达到用量上限，使用 Sol 则会提前 25%。不过，与 6 Astra 和 6.1 Sol 相比，你应该仍会发现这些模型的用量额度能支持更多工作。其他模型未受影响，我们也不会就过去的用量向你收取差额费用。\n\n作为对这次错误的小小歉意，我们将为所有 Go、Plus、Pro 和 Business 用户额外增加一次可累积的用量重置额度。",
+        "ja": "GPT-6.2のリリース時に請求の誤りがあり、ほとんどのユーザーでGPT-6.2 AstraとSolの利用量が誤って少なく計算されていました。\n\n現在は修正済みです。そのため、同じ作業でもプランの利用枠をより多く消費するようになります。先週と比べると、GPT-6.2 Astraでは40%、Solでは25%早く利用上限に達します。それでも、6 Astraや6.1 Solと比べれば、同じ利用枠でより多くの作業ができるはずです。他のモデルへの影響はありません。また、過去の利用分について、差額を請求することはありません。\n\nこの誤りをお詫びするささやかな気持ちとして、Go、Plus、Pro、Businessをご利用のすべての方に、利用枠のリセットを1回分追加します。",
+        "ko": "GPT-6.2 출시 당시 과금 오류가 발생해 대부분의 사용자에게 GPT-6.2 Astra와 Sol 사용량이 잘못 할인 적용되었습니다.\n\n현재 이 문제를 수정했으므로, 앞으로는 같은 작업을 하는 데 요금제 사용량 한도가 더 많이 소진됩니다. 지난주와 비교하면 GPT-6.2 Astra는 40% 더 빨리, Sol은 25% 더 빨리 사용량 한도에 도달하게 됩니다. 다만 6 Astra와 6.1 Sol보다는 여전히 같은 사용량으로 더 많은 작업을 할 수 있을 것입니다. 다른 모델에는 영향이 없었으며, 과거 사용량에 대한 차액은 청구하지 않습니다.\n\n이번 실수에 대한 사과로 작은 보답의 의미에서 Go, Plus, Pro, Business 이용자 모두에게 사용량 한도 초기화 1회를 추가로 적립해 드리겠습니다.",
+        "es": "Cometimos un error de facturación al lanzar GPT-6.2 que aplicó descuentos incorrectos al uso de GPT-6.2 Astra y Sol para la mayoría de los usuarios.\n\nYa lo hemos corregido, así que el mismo trabajo consumirá más de la cuota de uso de tu plan. En comparación con la semana pasada, alcanzarás tus límites un 40 % más rápido con GPT-6.2 Astra y un 25 % más rápido con Sol. Aun así, deberías poder hacer más con esa cuota de uso en comparación con 6 Astra y 6.1 Sol. Otros modelos no se vieron afectados y no te cobraremos la diferencia por el uso anterior.\n\nComo pequeño gesto para disculparnos por el error, añadiremos un restablecimiento acumulado para todos los usuarios de Go, Plus, Pro y Business.",
+        "fr": "Nous avons commis une erreur de facturation au lancement de GPT-6.2 qui a accordé à tort des réductions sur l’utilisation de GPT-6.2 Astra et Sol pour la plupart des utilisateurs.\n\nNous avons maintenant corrigé le problème : le même travail consommera donc davantage de votre quota d’utilisation. Par rapport à la semaine dernière, vous atteindrez vos limites 40 % plus vite avec GPT-6.2 Astra et 25 % plus vite avec Sol. Ces modèles devraient toutefois vous permettre de faire davantage d’utilisation que 6 Astra et 6.1 Sol. Les autres modèles n’ont pas été affectés, et nous ne vous facturerons pas la différence pour l’utilisation passée.\n\nPour nous excuser de cette erreur, nous allons offrir à tous les utilisateurs de Go, Plus, Pro et Business un réinitialisation de quota supplémentaire à mettre de côté.",
+        "de": "Wir haben bei der Einführung von GPT-6.2 einen Abrechnungsfehler begangen, der die Nutzung von GPT-6.2 Astra und Sol für die meisten Benutzer falsch rabattiert hat.\n\nWir haben das jetzt behoben, sodass dieselbe Arbeit mehr von Ihrem Plan-Nutzungskontingent verbrauchen wird. Im Vergleich zur Vorwoche werden Sie Ihre Limits bei GPT-6.2 Astra 40 % schneller erreichen und bei Sol 25 % schneller. Sie sollten dennoch sehen, dass diese im Vergleich zu 6 Astra und 6.1 Sol weiter reichen. Andere Modelle waren nicht betroffen, und wir werden Sie nicht für den Unterschied bei früherer Nutzung berechnen.\n\nAls kleine Aufmerksamkeit, um uns für den Fehler zu entschuldigen, werden wir jedem auf Go, Plus, Pro und Business einen gebuchten Reset hinzufügen.",
+        "ar": "ارتكبنا خطأً في الفوترة عند إطلاق GPT-6.2، أدى إلى احتساب استخدام GPT-6.2 Astra وSol بشكل خاطئ بخصم غير صحيح لمعظم المستخدمين.\n\nلقد أصلحنا هذا الآن، لذا سيستهلك العمل نفسه حصة استخدام أكبر من حصتك في خطتك. مقارنةً بالأسبوع الماضي، ستصل إلى حدود استخدامك أسرع بنسبة 40% على GPT-6.2 Astra وأسرع بنسبة 25% على Sol. ومع ذلك، يُفترض أن يتيح لك ذلك استخدامًا أطول مقارنةً بـ 6 Astra و6.1 Sol. لم تتأثر النماذج الأخرى، ولن نفرض عليك رسومًا مقابل الفرق في الاستخدام السابق.\n\nكبادرة رمزية صغيرة للاعتذار عن الخطأ، سنضيف إعادة ضبط واحدة محفوظة للرصيد للجميع على خطط Go وPlus وPro وBusiness."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-11T11:48:23.865Z"
     },
     "2125853628250599730": {
       "excerpt": "Banked reset is online",
       "contentHash": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc",
-      "texts": {},
+      "texts": {
+        "zh": "Banked重置已上线",
+        "ja": "バンクドリセットがオンラインになった",
+        "ko": "뱅크드 리셋이 온라인입니다",
+        "es": "Reinicio bancado está en línea",
+        "de": "Banked Reset ist online",
+        "ar": "إعادة التعيين المخزنة متاحة الآن"
+      },
       "fullText": "Banked reset is online",
-      "fullTexts": {}
+      "fullTexts": {
+        "zh": "Banked重置已上线",
+        "ja": "バンクドリセットがオンラインになった",
+        "ko": "뱅크드 리셋이 온라인입니다",
+        "es": "Reinicio bancado está en línea",
+        "de": "Banked Reset ist online",
+        "ar": "إعادة التعيين المخزنة متاحة الآن"
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-11T11:48:20.467Z"
     },
     "2127647342405054646": {
       "excerpt": "Global reset tomorrow around 4pm PST.",
       "contentHash": "d9425fa3943bbad5b13749d6027ddd0e004d283522e93b173970d8bf04dcba48",
-      "texts": {},
+      "texts": {
+        "zh": "全球重置将于明天太平洋标准时间下午4点左右进行。",
+        "zh-Hant": "全球重置將於明天太平洋標準時間下午 4 點左右進行。",
+        "ja": "明日、太平洋標準時の午後4時頃にグローバルリセット。",
+        "ko": "내일 오후 4시 PST쯤 글로벌 리셋.",
+        "es": "Reinicio global mañana alrededor de las 4 p.",
+        "fr": "Réinitialisation globale demain vers 16h PST.",
+        "de": "Globaler Reset morgen gegen 4 Uhr nachmittags PST.",
+        "ar": "إعادة ضبط عالمية غدًا حوالي الساعة 4 مساءً بتوقيت المحيط الهادئ القياسي."
+      },
       "fullText": "Global reset tomorrow around 4pm PST. We're so back",
-      "fullTexts": {}
+      "fullTexts": {
+        "zh": "全球重置将于明天太平洋标准时间下午4点左右进行。我们又回来了",
+        "zh-Hant": "全球重置將於明天太平洋標準時間下午 4 點左右進行。我們回來了",
+        "ja": "明日、太平洋標準時の午後4時頃にグローバルリセット。完全復活だ",
+        "ko": "내일 오후 4시 PST쯤 글로벌 리셋. 우린 다시 돌아왔어",
+        "es": "Reinicio global mañana alrededor de las 4 p. m. PST. Estamos de vuelta",
+        "fr": "Réinitialisation globale demain vers 16h PST. On est tellement de retour",
+        "de": "Globaler Reset morgen gegen 4 Uhr nachmittags PST. Wir sind wieder da",
+        "ar": "إعادة ضبط عالمية غدًا حوالي الساعة 4 مساءً بتوقيت المحيط الهادئ القياسي. عدنا بقوة"
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-11T11:48:16.618Z"
     },
     "2127987172976529572": {
       "excerpt": "Took a while longer to propagate, but all done. Tomorrow, we reset again.",
       "contentHash": "0d6db50f7534c9037ad24e038f428d7a1ca9b8d745ec2b0b8dc88f119f5c202f",
-      "texts": {},
+      "texts": {
+        "zh": "明天，我们再重置一次。",
+        "zh-Hant": "明天我們會再次重置。",
+        "ja": "明日はまたリセットします。",
+        "ko": "내일 다시 리셋합니다.",
+        "es": "Mañana volvemos a reiniciar."
+      },
       "fullText": "Took a while longer to propagate, but all done. Tomorrow, we reset again. Will just say that it will by by EOD and not a specific time to give a little more flexibility.",
-      "fullTexts": {}
+      "fullTexts": {
+        "zh": "传播花了更长一点时间，但都搞定了。明天，我们再重置一次。只是想说，会在当天结束前完成，而不是指定具体时间，这样能多留一点余地。",
+        "zh-Hant": "傳播花了比較久一點，但都完成了。明天我們會再次重置。只會說會在當日結束前完成，不會指定確切時間，這樣會有多一點彈性。",
+        "ja": "反映されるまでもう少し時間がかかりましたが、すべて完了しました。明日はまたリセットします。多少の余裕を持たせるため、具体的な時刻ではなく、その日の終わりまでには完了するとだけお伝えします。",
+        "ko": "전파되는 데 시간이 좀 더 걸렸지만, 이제 다 됐습니다. 내일 다시 리셋합니다. 구체적인 시간 대신 당일 업무 종료 전까지라고만 말씀드릴게요. 조금 더 유연하게 진행할 수 있도록요.",
+        "es": "Tardó un poco más en propagarse, pero ya está todo listo. Mañana volvemos a reiniciar. Solo diré que será antes de que termine el día y no a una hora concreta para tener un poco más de flexibilidad."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-11T11:48:12.135Z"
     },
     "2128395632465576043": {
       "excerpt": "My dot just confirmed that the reset is done",
       "contentHash": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1",
-      "texts": {},
+      "texts": {
+        "zh": "我的dot刚刚确认重置已经完成了",
+        "ja": "私のドットが、リセットが完了したことを確認したばかりだ",
+        "ko": "내 닷이 방금 리셋이 끝났다고 확인해 줬어",
+        "es": "Mi Dot acaba de confirmar que el reinicio está hecho",
+        "fr": "Mon point vient de confirmer que la réinitialisation est terminée.",
+        "de": "Mein Punkt hat gerade bestätigt, dass der Reset abgeschlossen ist.",
+        "ar": "أكّد لي دوت للتو أن إعادة الضبط اكتملت."
+      },
       "fullText": "My dot just confirmed that the reset is done",
-      "fullTexts": {}
+      "fullTexts": {
+        "zh": "我的dot刚刚确认重置已经完成了",
+        "ja": "私のドットが、リセットが完了したことを確認したばかりだ",
+        "ko": "내 닷이 방금 리셋이 끝났다고 확인해 줬어",
+        "es": "Mi Dot acaba de confirmar que el reinicio está hecho",
+        "fr": "Mon point vient de confirmer que la réinitialisation est terminée.",
+        "de": "Mein Punkt hat gerade bestätigt, dass der Reset abgeschlossen ist.",
+        "ar": "أكّد لي دوت للتو أن إعادة الضبط اكتملت."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-11T11:48:09.387Z"
     }
   },
-  "pending": 487,
-  "lastAttemptAt": "2026-12-10T22:35:06.042Z"
+  "pending": 448,
+  "lastAttemptAt": "2026-12-11T11:48:42.163Z"
 }
