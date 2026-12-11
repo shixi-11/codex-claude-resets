@@ -18,7 +18,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-11T11:48:00.711Z",
+      "verifiedAt": "2026-12-11T18:24:39.285Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -35,7 +35,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-11T11:48:00.711Z",
+      "verifiedAt": "2026-12-11T18:24:39.285Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -70,7 +70,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2128395632465576043",
       "publishedAt": "2026-12-03T07:47:17.115Z",
-      "verifiedAt": "2026-12-11T11:48:00.711Z",
+      "verifiedAt": "2026-12-11T18:24:39.285Z",
       "excerpt": "My dot just confirmed that the reset is done",
       "fullText": "My dot just confirmed that the reset is done",
       "truncated": false,
@@ -124,7 +124,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-11T11:48:05.431Z",
+        "verifiedAt": "2026-12-11T18:24:55.712Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -140,10 +140,10 @@
         "isResetCard": false
       }
     ],
-    "trackingState": "timeline-checked",
+    "trackingState": "partial-coverage",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-11T11:48:05.431Z",
+      "checkedAt": "2026-12-11T18:24:55.712Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
