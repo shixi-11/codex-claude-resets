@@ -7,70 +7,70 @@
       "state": "completed",
       "resetAt": null,
       "sourceUrl": "https://x.com/thsottiaux/status/2131602423676641488",
-      "verifiedAt": "2026-12-12T06:58:09.778Z",
+      "verifiedAt": "2026-12-12T07:02:05.544Z",
       "publishedAt": "2026-12-12T04:09:55.719Z"
     },
     "gifts": [],
     "trackingState": "timeline-checked",
     "latest": {
       "id": "2131602423676641488",
+      "kind": "global",
+      "state": "reported",
+      "reason": "reviewed-deadline-completion",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2131602423676641488",
       "publishedAt": "2026-12-12T04:09:55.719Z",
-      "verifiedAt": "2026-12-12T06:58:09.778Z",
-      "truncated": false,
+      "verifiedAt": "2026-12-12T07:02:05.544Z",
+      "excerpt": "Reset landed.",
       "fullText": "Happy GPT-6.3 Astra day. Reset landed.",
-      "provenance": "manual-primary",
+      "truncated": false,
+      "provenance": "x-oembed",
       "resetContext": {
         "id": "2131494304573215049",
         "author": "thsottiaux",
         "sourceUrl": "https://x.com/thsottiaux/status/2131494304573215049",
-        "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy.",
+        "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy. https://t.co/tEHTZRENg4",
         "publishedAt": "2026-12-11T21:00:18.116Z",
-        "verifiedAt": "2026-12-12T03:05:58.243Z",
+        "verifiedAt": "2026-12-12T07:02:05.544Z",
         "truncated": false,
         "provenance": "x-oembed",
-        "contentHash": "1c65762ca0d9a2c77d3c185ed8f374514f60615398f0fcaf761d83d598382da6",
         "relation": "quote",
-        "relationProvenance": "fxembed"
+        "relationProvenance": "fxembed",
+        "contentHash": "6abd6651827c452516d4b010575d7292835009478920b4de625c705751a82035"
       },
       "rulesVersion": "1.4.35",
-      "contentHash": "a2439845af992e8d622a5402bf576664ce34ebe9036a6b4bab678c9714a9458c",
-      "excerpt": "Reset landed.",
-      "kind": "global",
-      "state": "reported",
-      "reason": "reviewed-deadline-completion"
+      "contentHash": "a2439845af992e8d622a5402bf576664ce34ebe9036a6b4bab678c9714a9458c"
     },
     "lastReset": {
       "id": "2131602423676641488",
+      "kind": "global",
+      "state": "reported",
+      "reason": "reviewed-deadline-completion",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2131602423676641488",
       "publishedAt": "2026-12-12T04:09:55.719Z",
-      "verifiedAt": "2026-12-12T06:58:09.778Z",
-      "truncated": false,
+      "verifiedAt": "2026-12-12T07:02:05.544Z",
+      "excerpt": "Reset landed.",
       "fullText": "Happy GPT-6.3 Astra day. Reset landed.",
-      "provenance": "manual-primary",
+      "truncated": false,
+      "provenance": "x-oembed",
       "resetContext": {
         "id": "2131494304573215049",
         "author": "thsottiaux",
         "sourceUrl": "https://x.com/thsottiaux/status/2131494304573215049",
-        "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy.",
+        "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy. https://t.co/tEHTZRENg4",
         "publishedAt": "2026-12-11T21:00:18.116Z",
-        "verifiedAt": "2026-12-12T03:05:58.243Z",
+        "verifiedAt": "2026-12-12T07:02:05.544Z",
         "truncated": false,
         "provenance": "x-oembed",
-        "contentHash": "1c65762ca0d9a2c77d3c185ed8f374514f60615398f0fcaf761d83d598382da6",
         "relation": "quote",
-        "relationProvenance": "fxembed"
+        "relationProvenance": "fxembed",
+        "contentHash": "6abd6651827c452516d4b010575d7292835009478920b4de625c705751a82035"
       },
       "rulesVersion": "1.4.35",
-      "contentHash": "a2439845af992e8d622a5402bf576664ce34ebe9036a6b4bab678c9714a9458c",
-      "excerpt": "Reset landed.",
-      "kind": "global",
-      "state": "reported",
-      "reason": "reviewed-deadline-completion"
+      "contentHash": "a2439845af992e8d622a5402bf576664ce34ebe9036a6b4bab678c9714a9458c"
     },
     "discoveryMode": "profile-relay",
     "latestGift": {
@@ -92,33 +92,33 @@
     },
     "latestReset": {
       "id": "2131602423676641488",
+      "kind": "global",
+      "state": "reported",
+      "reason": "reviewed-deadline-completion",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2131602423676641488",
       "publishedAt": "2026-12-12T04:09:55.719Z",
-      "verifiedAt": "2026-12-12T06:58:09.778Z",
-      "truncated": false,
+      "verifiedAt": "2026-12-12T07:02:05.544Z",
+      "excerpt": "Reset landed.",
       "fullText": "Happy GPT-6.3 Astra day. Reset landed.",
-      "provenance": "manual-primary",
+      "truncated": false,
+      "provenance": "x-oembed",
       "resetContext": {
         "id": "2131494304573215049",
         "author": "thsottiaux",
         "sourceUrl": "https://x.com/thsottiaux/status/2131494304573215049",
-        "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy.",
+        "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy. https://t.co/tEHTZRENg4",
         "publishedAt": "2026-12-11T21:00:18.116Z",
-        "verifiedAt": "2026-12-12T03:05:58.243Z",
+        "verifiedAt": "2026-12-12T07:02:05.544Z",
         "truncated": false,
         "provenance": "x-oembed",
-        "contentHash": "1c65762ca0d9a2c77d3c185ed8f374514f60615398f0fcaf761d83d598382da6",
         "relation": "quote",
-        "relationProvenance": "fxembed"
+        "relationProvenance": "fxembed",
+        "contentHash": "6abd6651827c452516d4b010575d7292835009478920b4de625c705751a82035"
       },
       "rulesVersion": "1.4.35",
-      "contentHash": "a2439845af992e8d622a5402bf576664ce34ebe9036a6b4bab678c9714a9458c",
-      "excerpt": "Reset landed.",
-      "kind": "global",
-      "state": "reported",
-      "reason": "reviewed-deadline-completion"
+      "contentHash": "a2439845af992e8d622a5402bf576664ce34ebe9036a6b4bab678c9714a9458c"
     },
     "accountReports": [
       {
@@ -166,7 +166,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-12T03:06:13.439Z",
+        "verifiedAt": "2026-12-12T07:02:19.138Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -182,10 +182,10 @@
         "isResetCard": false
       }
     ],
-    "trackingState": "timeline-checked",
+    "trackingState": "partial-coverage",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-12T03:06:13.439Z",
+      "checkedAt": "2026-12-12T07:02:19.138Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {

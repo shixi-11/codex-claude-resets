@@ -4005,7 +4005,8 @@
         "ja": "3 Astraの利用枠が3倍になると、リセットのダメージも3倍になるんだよね 👀",
         "ko": "3 Astra의 사용량이 3배라는 건 리셋 때 3배 더 아프다는 뜻이기도 해요 👀",
         "es": "3 Astra, el uso se multiplica por 3, así que los reinicios duelen 3 veces más 👀",
-        "de": "3 Astra bedeutet 3X-Nutzung, dass die Zurücksetzungen 3X härter zuschlagen 👀"
+        "de": "3 Astra bedeutet 3X-Nutzung, dass die Zurücksetzungen 3X härter zuschlagen 👀",
+        "fr": "3 Astra, les quotas sont multipliés par 3, ce qui veut dire que les réinitialisations font 3X plus mal 👀"
       },
       "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy.",
       "fullTexts": {
@@ -4014,10 +4015,11 @@
         "ja": "豆知識、GPT-6.3 Astraの利用枠が3倍になると、リセットのダメージも3倍になるんだよね 👀\n\nもう一つの豆知識、今日はOpenAIの11周年。日付は12月11日。ツイートは11:11に投稿された。\n\nお祝いする理由が2つ。リセットは太平洋標準時の午後8時までに反映される。楽しんで。",
         "ko": "재밌는 사실, GPT-6.3 Astra의 사용량이 3배라는 건 리셋 때 3배 더 아프다는 뜻이기도 해요 👀\n\n또 하나 재밌는 사실, 오늘은 OpenAI의 11번째 생일이에요. 12월 11일이죠. 트윗은 11:11에 올라갔어요.\n\n축하할 이유가 두 가지네요. 리셋은 태평양 표준시 기준 오후 8시까지 적용돼요. 즐기세요.",
         "es": "Dato curioso: con GPT-6.3 Astra, el uso se multiplica por 3, así que los reinicios duelen 3 veces más 👀\n\nOtro dato curioso: hoy es el 11.º cumpleaños de OpenAI. Es 11 de diciembre. El tuit se publicó a las 11:11.\n\nDos motivos para celebrar. El reinicio llega a más tardar a las 8 p. m. PST. Disfrútalo.",
-        "de": "Wusstest du schon: Bei GPT-6.3 Astra bedeutet 3X-Nutzung, dass die Zurücksetzungen 3X härter zuschlagen 👀\n\nNoch ein interessanter Fakt: Heute hat OpenAI Geburtstag – zum 11. Mal. Es ist der 11. Dezember. Der Tweet ging um 11:11 Uhr raus.\n\nZwei Gründe zum Feiern. Die Zurücksetzung erfolgt bis 20 Uhr PST. Viel Spaß."
+        "de": "Wusstest du schon: Bei GPT-6.3 Astra bedeutet 3X-Nutzung, dass die Zurücksetzungen 3X härter zuschlagen 👀\n\nNoch ein interessanter Fakt: Heute hat OpenAI Geburtstag – zum 11. Mal. Es ist der 11. Dezember. Der Tweet ging um 11:11 Uhr raus.\n\nZwei Gründe zum Feiern. Die Zurücksetzung erfolgt bis 20 Uhr PST. Viel Spaß.",
+        "fr": "Fait amusant : avec GPT-6.3 Astra, les quotas sont multipliés par 3, ce qui veut dire que les réinitialisations font 3X plus mal 👀\n\nAutre fait amusant : aujourd’hui, c’est l’anniversaire des 11 ans d’OpenAI. On est le 11 décembre. Le tweet est sorti à 11 h 11.\n\nDeux raisons de faire la fête. La réinitialisation a lieu au plus tard à 20 h PST. Profitez-en."
       },
       "provider": "FxEmbed",
-      "translatedAt": "2026-12-12T03:06:18.328Z"
+      "translatedAt": "2026-12-12T07:02:20.246Z"
     },
     "2131602423676641488": {
       "excerpt": "Reset landed.",
@@ -4047,6 +4049,6 @@
       "fullText": "Happy GPT-6.3 Astra day. Reset landed."
     }
   },
-  "pending": 450,
-  "lastAttemptAt": "2026-12-12T03:07:05.721Z"
+  "pending": 449,
+  "lastAttemptAt": "2026-12-12T07:02:53.555Z"
 }
