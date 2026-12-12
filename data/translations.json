@@ -3997,21 +3997,29 @@
       "translatedAt": "2026-12-11T11:48:09.387Z"
     },
     "2131494304573215049": {
-      "excerpt": "Reset lands by 8pm PST. Enjoy.",
-      "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy.",
+      "excerpt": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 Another fun fact, today is OpenAI's 11th birthday.",
       "contentHash": "1c65762ca0d9a2c77d3c185ed8f374514f60615398f0fcaf761d83d598382da6",
       "texts": {
-        "zh": "重置将在太平洋标准时间晚上 8 点前到来。玩得开心。",
-        "zh-Hant": "重置將在太平洋標準時間晚上 8 點前到來。玩得開心。"
+        "zh": "3 Astra 的用量额度是原来的 3 倍，这意味着额度重置时，你能多爽 3 倍 👀",
+        "zh-Hant": "3 Astra 的用量變成 3 倍，重置時的衝擊也會變成 3 倍 👀",
+        "ja": "3 Astraの利用枠が3倍になると、リセットのダメージも3倍になるんだよね 👀",
+        "ko": "3 Astra의 사용량이 3배라는 건 리셋 때 3배 더 아프다는 뜻이기도 해요 👀",
+        "es": "3 Astra, el uso se multiplica por 3, así que los reinicios duelen 3 veces más 👀",
+        "de": "3 Astra bedeutet 3X-Nutzung, dass die Zurücksetzungen 3X härter zuschlagen 👀"
       },
+      "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy.",
       "fullTexts": {
-        "zh": "说个有意思的事：GPT-6.3 Astra 的可用量是原来的 3 倍，所以重置也更有分量了 👀\n\n再说一件：今天是 OpenAI 的 11 岁生日。今天是 12 月 11 日，这条推文在 11:11 发出。\n\n两件事都值得庆祝。重置将在太平洋标准时间晚上 8 点前到来。玩得开心。",
-        "zh-Hant": "說件有意思的事：GPT-6.3 Astra 的可用量是原來的 3 倍，所以重置也更有分量了 👀\n\n再說一件：今天是 OpenAI 的 11 歲生日。今天是 12 月 11 日，這則貼文在 11:11 發出。\n\n兩件事都值得慶祝。重置將在太平洋標準時間晚上 8 點前到來。玩得開心。"
+        "zh": "有趣的是，GPT-6.3 Astra 的用量额度是原来的 3 倍，这意味着额度重置时，你能多爽 3 倍 👀\n\n另一个有趣的事实是，今天是 OpenAI 的 11 岁生日。今天是 12 月 11 日。这条推文在 11:11 发出。\n\n两个值得庆祝的理由。额度将在太平洋标准时间晚上 8 点前重置。好好享受吧。",
+        "zh-Hant": "有趣的是，GPT-6.3 Astra 的用量變成 3 倍，重置時的衝擊也會變成 3 倍 👀\n\n另一個有趣的事實是，今天是 OpenAI 的 11 歲生日。今天是 12 月 11 日。推文在 11:11 發出。\n\n兩個慶祝的理由。重置會在太平洋標準時間晚上 8 點前完成。好好享受吧。",
+        "ja": "豆知識、GPT-6.3 Astraの利用枠が3倍になると、リセットのダメージも3倍になるんだよね 👀\n\nもう一つの豆知識、今日はOpenAIの11周年。日付は12月11日。ツイートは11:11に投稿された。\n\nお祝いする理由が2つ。リセットは太平洋標準時の午後8時までに反映される。楽しんで。",
+        "ko": "재밌는 사실, GPT-6.3 Astra의 사용량이 3배라는 건 리셋 때 3배 더 아프다는 뜻이기도 해요 👀\n\n또 하나 재밌는 사실, 오늘은 OpenAI의 11번째 생일이에요. 12월 11일이죠. 트윗은 11:11에 올라갔어요.\n\n축하할 이유가 두 가지네요. 리셋은 태평양 표준시 기준 오후 8시까지 적용돼요. 즐기세요.",
+        "es": "Dato curioso: con GPT-6.3 Astra, el uso se multiplica por 3, así que los reinicios duelen 3 veces más 👀\n\nOtro dato curioso: hoy es el 11.º cumpleaños de OpenAI. Es 11 de diciembre. El tuit se publicó a las 11:11.\n\nDos motivos para celebrar. El reinicio llega a más tardar a las 8 p. m. PST. Disfrútalo.",
+        "de": "Wusstest du schon: Bei GPT-6.3 Astra bedeutet 3X-Nutzung, dass die Zurücksetzungen 3X härter zuschlagen 👀\n\nNoch ein interessanter Fakt: Heute hat OpenAI Geburtstag – zum 11. Mal. Es ist der 11. Dezember. Der Tweet ging um 11:11 Uhr raus.\n\nZwei Gründe zum Feiern. Die Zurücksetzung erfolgt bis 20 Uhr PST. Viel Spaß."
       },
-      "provider": "editorial-review",
-      "reviewedAt": "2026-12-12T02:58:00.000Z"
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-12T03:06:18.328Z"
     }
   },
-  "pending": 448,
-  "lastAttemptAt": "2026-12-11T18:25:13.905Z"
+  "pending": 450,
+  "lastAttemptAt": "2026-12-12T03:07:05.721Z"
 }
