@@ -4047,8 +4047,31 @@
         "ar": "يوم سعيد بمناسبة GPT-6.3 Astra. تمت إعادة ضبط حد الاستخدام."
       },
       "fullText": "Happy GPT-6.3 Astra day. Reset landed."
+    },
+    "2131850404975788448": {
+      "excerpt": "Talking about 5h limit on Plus 20 plan?",
+      "contentHash": "dde9c00fb0773b339cd5042b2d85681eca03aed40eb83fa4eedae7a4762863e3",
+      "texts": {
+        "zh-Hant": "是在說 Plus 20 方案的 5 小時限制嗎？",
+        "zh": "说的是 Plus 20 套餐的 5 小时限制吗？",
+        "ko": "Plus 20 요금제의 5시간 제한 얘기하는 거야?",
+        "ja": "Plus 20プランの5時間制限の話？",
+        "es": "¿Hablando del límite de 5 h en el plan Plus 20?",
+        "fr": "Tu parles de la limite de 5 h sur le forfait Plus 20 ?"
+      },
+      "fullText": "Talking about 5h limit on Plus 20 plan?",
+      "fullTexts": {
+        "zh-Hant": "是在說 Plus 20 方案的 5 小時限制嗎？",
+        "zh": "说的是 Plus 20 套餐的 5 小时限制吗？",
+        "ko": "Plus 20 요금제의 5시간 제한 얘기하는 거야?",
+        "ja": "Plus 20プランの5時間制限の話？",
+        "es": "¿Hablando del límite de 5 h en el plan Plus 20?",
+        "fr": "Tu parles de la limite de 5 h sur le forfait Plus 20 ?"
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-12T22:03:05.644Z"
     }
   },
-  "pending": 449,
-  "lastAttemptAt": "2026-12-12T17:02:58.366Z"
+  "pending": 451,
+  "lastAttemptAt": "2026-12-12T22:03:41.031Z"
 }

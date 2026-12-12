@@ -13,34 +13,21 @@
     "gifts": [],
     "trackingState": "timeline-checked",
     "latest": {
-      "id": "2131602423676641488",
-      "kind": "global",
-      "state": "reported",
-      "reason": "reviewed-deadline-completion",
+      "id": "2131850404975788448",
+      "kind": "signal",
+      "state": "unconfirmed",
+      "reason": "ambiguous",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2131602423676641488",
-      "publishedAt": "2026-12-12T04:09:55.719Z",
-      "verifiedAt": "2026-12-12T17:02:26.608Z",
-      "excerpt": "Reset landed.",
-      "fullText": "Happy GPT-6.3 Astra day. Reset landed.",
+      "sourceUrl": "https://x.com/thsottiaux/status/2131850404975788448",
+      "publishedAt": "2026-12-12T20:35:19.068Z",
+      "verifiedAt": "2026-12-12T22:02:55.959Z",
+      "excerpt": "Talking about 5h limit on Plus 20 plan?",
+      "fullText": "Talking about 5h limit on Plus 20 plan?",
       "truncated": false,
       "provenance": "x-oembed",
-      "resetContext": {
-        "id": "2131494304573215049",
-        "author": "thsottiaux",
-        "sourceUrl": "https://x.com/thsottiaux/status/2131494304573215049",
-        "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy. https://t.co/tEHTZRENg4",
-        "publishedAt": "2026-12-11T21:00:18.116Z",
-        "verifiedAt": "2026-12-12T17:02:26.608Z",
-        "truncated": false,
-        "provenance": "x-oembed",
-        "relation": "quote",
-        "relationProvenance": "fxembed",
-        "contentHash": "6abd6651827c452516d4b010575d7292835009478920b4de625c705751a82035"
-      },
       "rulesVersion": "1.4.35",
-      "contentHash": "a2439845af992e8d622a5402bf576664ce34ebe9036a6b4bab678c9714a9458c"
+      "contentHash": "dde9c00fb0773b339cd5042b2d85681eca03aed40eb83fa4eedae7a4762863e3"
     },
     "lastReset": {
       "id": "2131602423676641488",
@@ -166,7 +153,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-12T17:02:31.456Z",
+        "verifiedAt": "2026-12-12T22:03:02.538Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -185,7 +172,7 @@
     "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-12T17:02:31.456Z",
+      "checkedAt": "2026-12-12T22:03:02.538Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {

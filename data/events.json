@@ -1,5 +1,22 @@
 [
   {
+    "id": "2131850404975788448",
+    "kind": "signal",
+    "state": "unconfirmed",
+    "reason": "ambiguous",
+    "author": "thsottiaux",
+    "platform": "codex",
+    "sourceUrl": "https://x.com/thsottiaux/status/2131850404975788448",
+    "publishedAt": "2026-12-12T20:35:19.068Z",
+    "verifiedAt": "2026-12-12T22:02:55.959Z",
+    "excerpt": "Talking about 5h limit on Plus 20 plan?",
+    "fullText": "Talking about 5h limit on Plus 20 plan?",
+    "truncated": false,
+    "provenance": "x-oembed",
+    "rulesVersion": "1.4.35",
+    "contentHash": "dde9c00fb0773b339cd5042b2d85681eca03aed40eb83fa4eedae7a4762863e3"
+  },
+  {
     "id": "2131602423676641488",
     "kind": "global",
     "state": "reported",
