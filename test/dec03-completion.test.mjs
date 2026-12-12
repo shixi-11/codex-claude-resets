@@ -14,14 +14,15 @@ test('verified Dec 3 report closes the untimed next reset without guessing time 
  const now=Date.parse('2026-12-03T08:00:00Z');
  const before=syncPlatformState({codex:{}},[notice],now).codex;
  assert.equal(before.reset.state,'announced');
- const after=syncPlatformState({codex:{}},records,now);
+ const history=records.filter(e=>Date.parse(e.publishedAt)<=now);
+ const after=syncPlatformState({codex:{}},history,now);
  assert.equal(after.codex.reset.state,'completed');
  assert.equal(after.codex.reset.resetAt,null);
  assert.equal(after.codex.reset.sourceUrl,completion.sourceUrl);
  assert.equal(after.codex.lastReset.id,completion.id);
  assert.equal(completion.eligiblePlans,undefined);
  assert.equal(completion.resetContext,undefined);
- assert.equal(assertTrackingSync(after,records),true);
+ assert.equal(assertTrackingSync(after,history),true);
  const newer={...notice,kind:'global',state:'announced',id:'synthetic-new-cycle',publishedAt:'2026-12-03T07:55:00Z'};
  assert.equal(syncPlatformState({codex:{}},[completion,newer],now).codex.latestReset.id,newer.id);
 });

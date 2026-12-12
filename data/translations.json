@@ -3995,6 +3995,21 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-11T11:48:09.387Z"
+    },
+    "2131494304573215049": {
+      "excerpt": "Reset lands by 8pm PST. Enjoy.",
+      "fullText": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 \n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy.",
+      "contentHash": "1c65762ca0d9a2c77d3c185ed8f374514f60615398f0fcaf761d83d598382da6",
+      "texts": {
+        "zh": "重置将在太平洋标准时间晚上 8 点前到来。玩得开心。",
+        "zh-Hant": "重置將在太平洋標準時間晚上 8 點前到來。玩得開心。"
+      },
+      "fullTexts": {
+        "zh": "说个有意思的事：GPT-6.3 Astra 的可用量是原来的 3 倍，所以重置也更有分量了 👀\n\n再说一件：今天是 OpenAI 的 11 岁生日。今天是 12 月 11 日，这条推文在 11:11 发出。\n\n两件事都值得庆祝。重置将在太平洋标准时间晚上 8 点前到来。玩得开心。",
+        "zh-Hant": "說件有意思的事：GPT-6.3 Astra 的可用量是原來的 3 倍，所以重置也更有分量了 👀\n\n再說一件：今天是 OpenAI 的 11 歲生日。今天是 12 月 11 日，這則貼文在 11:11 發出。\n\n兩件事都值得慶祝。重置將在太平洋標準時間晚上 8 點前到來。玩得開心。"
+      },
+      "provider": "editorial-review",
+      "reviewedAt": "2026-12-12T02:58:00.000Z"
     }
   },
   "pending": 448,

@@ -1,4 +1,7 @@
 import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset} from './announcement-time.mjs';
+// Reviewed original: a public quota reset deadline, not confirmation or plan scope.
+const dec12AnnouncementId = '2131494304573215049';
+const dec12AnnouncementBody = "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 Another fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11. Two reasons to celebrate. Reset lands by 8pm PST. Enjoy.";
 export const RULES_VERSION = '1.4.35';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
@@ -134,6 +137,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   if(isReviewedResetSource({id,author}) && !reviewed)return {...unknown,reason:truncated?'truncated':'reviewed-source-changed'};
   if (!isRelevant(value, {author}) && !linked) return { kind: 'other', state: 'information', reason: 'unrelated' };
   if (truncated) return { ...unknown, reason: 'truncated' };
+  if (author.toLowerCase()==='thsottiaux' && id===dec12AnnouncementId && publishedAt==='2026-12-11T21:00:18.116Z' && value===dec12AnnouncementBody) return {kind:'global',state:'announced',reason:'reviewed-reset-deadline'};
   if (isDec3Completion(text,{id,author,publishedAt})) return {kind:'global',state:'reported',reason:'reviewed-standalone-completion'};
   if (isBankedOnline({id,author,fullText:text,truncated}) && publishedAt===bankedOnline.publishedAt) return {kind:'banked',state:'reported',reason:'reviewed-bank-online'};
   if (isBankedActivation({id,author,fullText:text,truncated})) return {kind:'banked',state:'announced',reason:'reviewed-bank-rollout'};
