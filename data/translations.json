@@ -4018,6 +4018,33 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-12T03:06:18.328Z"
+    },
+    "2131602423676641488": {
+      "excerpt": "Reset landed.",
+      "contentHash": "a2439845af992e8d622a5402bf576664ce34ebe9036a6b4bab678c9714a9458c",
+      "texts": {
+        "zh": "额度已重置。",
+        "zh-Hant": "額度已重置。",
+        "ja": "利用枠がリセットされました。",
+        "ko": "사용 한도가 초기화됐습니다.",
+        "es": "La cuota de uso ya se ha restablecido.",
+        "fr": "Le quota d’utilisation a été réinitialisé.",
+        "de": "Das Nutzungslimit wurde zurückgesetzt.",
+        "ar": "تمت إعادة ضبط حد الاستخدام."
+      },
+      "provider": "editorial-review",
+      "reviewedAt": "2026-12-12T06:58:09.778Z",
+      "fullTexts": {
+        "zh": "祝大家 GPT-6.3 Astra 日快乐。额度已重置。",
+        "zh-Hant": "祝大家 GPT-6.3 Astra 日快樂。額度已重置。",
+        "ja": "GPT-6.3 Astra の日、おめでとう。利用枠がリセットされました。",
+        "ko": "GPT-6.3 Astra의 날을 축하합니다. 사용 한도가 초기화됐습니다.",
+        "es": "Feliz día de GPT-6.3 Astra. La cuota de uso ya se ha restablecido.",
+        "fr": "Bonne journée GPT-6.3 Astra ! Le quota d’utilisation a été réinitialisé.",
+        "de": "Frohen GPT-6.3-Astra-Tag! Das Nutzungslimit wurde zurückgesetzt.",
+        "ar": "يوم سعيد بمناسبة GPT-6.3 Astra. تمت إعادة ضبط حد الاستخدام."
+      },
+      "fullText": "Happy GPT-6.3 Astra day. Reset landed."
     }
   },
   "pending": 450,
