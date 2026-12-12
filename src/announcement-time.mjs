@@ -13,6 +13,17 @@ export function announcementTime(text, publishedAt, {truncated=false,author=""}=
  if(author.toLowerCase()==='thsottiaux'&&isBeforeTenPacificDeadline(text))return {resetAt:null,sourceTimezone:'PST',deadlineText:'tomorrow before 10am PST',timeBasis:'source-timezone-ambiguous',timeKind:'deadline',approximate:true};
  if(author.toLowerCase()==='thsottiaux'&&/^Landing sometime today by EOD PST[.!]?$/i.test(text.trim()))return {resetAt:null,sourceTimezone:'PST',deadlineText:'sometime today by EOD PST',timeBasis:'literal-source-offset',timeKind:'deadline',approximate:true};
  if(author.toLowerCase()==='thsottiaux'&&/^Global reset (?:is )?landing by EOD PST time[.!]?(?:\s+Enjoy[.!]?)?$/i.test(text.trim()))return {resetAt:null,sourceTimezone:'PST',deadlineText:'by EOD PST time',timeBasis:'literal-source-offset',timeKind:'deadline',approximate:true};
+ // An explicit "by" clock is a deadline on the source-local posting date.
+ const byClock=author.toLowerCase()==='thsottiaux' && text.match(/\bReset lands by (1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\s*(PST|PDT)\.\s*(?:Enjoy\.\s*)?$/i);
+ if (byClock) {
+  const published=Date.parse(publishedAt);
+  if (!Number.isFinite(published)) return null;
+  const sourceTimezone=byClock[4].toUpperCase(), offset=(sourceTimezone==='PST'?-8:-7)*3600000;
+  const local=new Date(published+offset);
+  const deadline=Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),local.getUTCDate(),Number(byClock[1])%12+(byClock[3].toLowerCase()==='pm'?12:0),Number(byClock[2]||0))-offset;
+  if (deadline<published) return null;
+  return {resetAt:new Date(deadline).toISOString(),sourceTimezone,approximate:false,timeBasis:'literal-source-offset',timeKind:'deadline'};
+ }
  const leadingDay=(author.toLowerCase()==='thsottiaux'&&shortGlobalReset(text))||text.match(/\b(?:lands?|landing)\s+(today|tomorrow)\s+(around\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*(PST|PDT|UTC|GMT)\b/i);
  const match=leadingDay ? [leadingDay[0],leadingDay[2],leadingDay[3],leadingDay[4],leadingDay[5],leadingDay[6],leadingDay[1]] : text.match(/\b(?:lands?|landing|reset.{0,30}(?:at|around))\s+(around\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*(PST|PDT|UTC|GMT)\s*(today|tomorrow)?\b/i);
  if(!match) {
