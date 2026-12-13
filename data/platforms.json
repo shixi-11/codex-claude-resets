@@ -4,11 +4,8 @@
     "profileUrl": "https://x.com/thsottiaux",
     "usageUrl": "https://chatgpt.com/codex/settings/usage",
     "reset": {
-      "state": "completed",
-      "resetAt": null,
-      "sourceUrl": "https://x.com/thsottiaux/status/2131602423676641488",
-      "verifiedAt": "2026-12-12T17:02:26.608Z",
-      "publishedAt": "2026-12-12T04:09:55.719Z"
+      "state": "unknown",
+      "resetAt": null
     },
     "gifts": [],
     "trackingState": "timeline-checked",
@@ -21,7 +18,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2131850404975788448",
       "publishedAt": "2026-12-12T20:35:19.068Z",
-      "verifiedAt": "2026-12-12T22:02:55.959Z",
+      "verifiedAt": "2026-12-13T09:39:49.977Z",
       "excerpt": "Talking about 5h limit on Plus 20 plan?",
       "fullText": "Talking about 5h limit on Plus 20 plan?",
       "truncated": false,
@@ -153,7 +150,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-12T22:03:02.538Z",
+        "verifiedAt": "2026-12-13T09:39:53.925Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -172,7 +169,7 @@
     "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-12T22:03:02.538Z",
+      "checkedAt": "2026-12-13T09:39:53.925Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
