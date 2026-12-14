@@ -1,7 +1,8 @@
 {
-  "checkedAt": "2026-12-14T02:05:40.489Z",
+  "checkedAt": "2026-12-14T16:24:10.587Z",
   "openKeys": [
-    "coverage:codex",
-    "stale:codex"
+    "collection-gap",
+    "coverage:claude",
+    "stale:claude"
   ]
 }
