@@ -132,6 +132,8 @@ export const isBusinessBankedReset = event => event?.id===businessBankedReset.id
 const dec3Completion = {id:'2128395632465576043',author:'thsottiaux',publishedAt:'2026-12-03T07:47:17.115Z',text:'My dot just confirmed that the reset is done',hash:'2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1'};
 const isDec3Completion = (text,{id,author,publishedAt}) => id===dec3Completion.id && author?.toLowerCase()===dec3Completion.author && publishedAt===dec3Completion.publishedAt && text===dec3Completion.text;
 const reviewedProUsage = "Saw some confusions, but all Pro plans have no 5-hour limits, and give the following usage compared to Plus.\n\n✅ Pro 100 = 10X\n✅ Pro 200 = 20X\n✅ Pro 500 = 50X, access to ultrafast";
+const reviewedAstraWeeklyUsage = 'Hey Stefano. The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus. On Pro plans, there is no 5h limit.';
+const reviewedPlusLimitQuestion = 'Talking about 5h limit on Plus 20 plan?';
 export function classify(text, { id, truncated = false, author = '', publishedAt, resetContext } = {}) {
   const value = text.replace(/[’‘]/g, "'").replace(/\bwe've\b/gi,'we have').replace(/\bwe'll\b/gi,'we will').replace(/\bwe're\b/gi,'we are').replace(/\s+/g, ' ').trim();
   const unknown = { kind: 'signal', state: 'unconfirmed', reason: 'ambiguous' };
@@ -156,6 +158,10 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   if (isBusinessBankedReset({id,author,fullText:text,truncated})) return {kind:'banked',state:'announced',reason:'reviewed-business-bank'};
   // Complete, reviewed plan comparison: no new reset or reset time.
   if (author.toLowerCase()==='thsottiaux' && id==='2119296267545419987' && text===reviewedProUsage) return {kind:'usage',state:'information',reason:'reviewed-plan-usage'};
+  // The complete, source-verified replies describe or ask about plan limits,
+  // without announcing a reset, a rollout, or a reset time.
+  if (author.toLowerCase()==='thsottiaux' && id==='2132177882277662828' && text===reviewedAstraWeeklyUsage) return {kind:'usage',state:'information',reason:'reviewed-plan-usage'};
+  if (author.toLowerCase()==='thsottiaux' && id==='2131850404975788448' && text===reviewedPlusLimitQuestion) return {kind:'commentary',state:'information',reason:'reviewed-product-commentary'};
   // Primary parent: https://x.com/ForwardEditor/status/2119185994326905218.
   // Match raw complete text: changed, truncated or other identities stay guarded.
   if (isProductCommentarySource({id,author}) && text===productCommentary.text) return {kind:'commentary',state:'information',reason:'reviewed-product-commentary'};
