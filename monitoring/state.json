@@ -1,9 +1,7 @@
 {
-  "checkedAt": "2026-12-14T02:03:13.579Z",
+  "checkedAt": "2026-12-14T02:05:40.489Z",
   "openKeys": [
-    "coverage:claude",
     "coverage:codex",
-    "stale:claude",
     "stale:codex"
   ]
 }
