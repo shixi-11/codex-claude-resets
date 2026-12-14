@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-14T01:21:47.135Z",
+  "lastAttemptAt": "2026-12-14T02:01:37.933Z",
   "lastSuccessAt": "2026-12-13T16:15:09.436Z",
-  "discoveryAt": "2026-12-14T01:21:47.135Z",
+  "discoveryAt": "2026-12-14T02:01:37.933Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -10,7 +10,7 @@
       "author": "thsottiaux",
       "platform": "codex",
       "ok": true,
-      "candidates": 21,
+      "candidates": 20,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
@@ -124,11 +124,11 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-14T01:21:47.135Z",
+      "lastAttemptAt": "2026-12-14T02:01:37.933Z",
       "status": "degraded",
       "checked": 5,
       "failed": 0,
-      "discovered": 34,
+      "discovered": 33,
       "authors": [
         {
           "author": "thsottiaux",
@@ -146,7 +146,7 @@
       "lastSuccessAt": "2026-12-13T16:15:09.436Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-14T01:21:47.135Z",
+      "lastAttemptAt": "2026-12-14T02:01:37.933Z",
       "status": "degraded",
       "checked": 10,
       "failed": 0,

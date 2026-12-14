@@ -11,14 +11,14 @@
     "trackingState": "partial-coverage",
     "latest": {
       "id": "2132177882277662828",
-      "kind": "signal",
-      "state": "unconfirmed",
-      "reason": "ambiguous",
+      "kind": "usage",
+      "state": "information",
+      "reason": "reviewed-plan-usage",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2132177882277662828",
       "publishedAt": "2026-12-13T18:16:35.741Z",
-      "verifiedAt": "2026-12-14T01:21:47.135Z",
+      "verifiedAt": "2026-12-14T02:01:37.933Z",
       "excerpt": "The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus.",
       "fullText": "Hey Stefano. The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus. On Pro plans, there is no 5h limit.",
       "truncated": false,
@@ -150,7 +150,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-14T01:22:02.457Z",
+        "verifiedAt": "2026-12-14T02:01:50.613Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -169,7 +169,7 @@
     "trackingState": "partial-coverage",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-14T01:22:02.457Z",
+      "checkedAt": "2026-12-14T02:01:50.613Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
