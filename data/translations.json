@@ -4070,8 +4070,33 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-12T22:03:05.644Z"
+    },
+    "2132177882277662828": {
+      "excerpt": "The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus.",
+      "contentHash": "7dfb4b216b1289fe31f0ee69823eb8a316acee8ba6449372f30ec26022170ea3",
+      "texts": {
+        "zh-Hant": "3 倍額度適用於每週上限，而 Plus 方案的 5 小時上限維持不變。",
+        "zh": "3 倍额度适用于每周限额，而 Plus 套餐的 5 小时限额保持不变。",
+        "ko": "3배 한도는 주간 한도에 적용되며, Plus에서는 5시간 한도가 그대로 유지됩니다.",
+        "ja": "3倍になるのは週間の上限で、Plusプランの5時間の上限は変わりません。",
+        "es": "El 3X se aplica al límite semanal, mientras que el límite de 5 h sigue sin cambios en Plus.",
+        "fr": "Le 3X s’applique à la limite hebdomadaire, tandis que la limite de 5 h reste inchangée sur Plus.",
+        "de": "Die 3X-Regel gilt für das wöchentliche Limit, während das 5-Stunden-Limit bei Plus unverändert bleibt."
+      },
+      "fullText": "Hey Stefano. The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus. On Pro plans, there is no 5h limit.",
+      "fullTexts": {
+        "zh-Hant": "嗨，Stefano。3 倍額度適用於每週上限，而 Plus 方案的 5 小時上限維持不變。Pro 方案則沒有 5 小時上限。",
+        "zh": "嘿，Stefano。3 倍额度适用于每周限额，而 Plus 套餐的 5 小时限额保持不变。Pro 套餐没有 5 小时限额。",
+        "ko": "안녕하세요, 스테파노. 3배 한도는 주간 한도에 적용되며, Plus에서는 5시간 한도가 그대로 유지됩니다. Pro 요금제에는 5시간 한도가 없습니다.",
+        "ja": "やあ、ステファノ。3倍になるのは週間の上限で、Plusプランの5時間の上限は変わりません。Proプランには5時間の上限はありません。",
+        "es": "Hola, Stefano. El 3X se aplica al límite semanal, mientras que el límite de 5 h sigue sin cambios en Plus. En los planes Pro, no hay límite de 5 h.",
+        "fr": "Salut Stefano. Le 3X s’applique à la limite hebdomadaire, tandis que la limite de 5 h reste inchangée sur Plus. Sur les forfaits Pro, il n’y a pas de limite de 5 h.",
+        "de": "Hey Stefano. Die 3X-Regel gilt für das wöchentliche Limit, während das 5-Stunden-Limit bei Plus unverändert bleibt. Bei Pro-Tarifen gibt es kein 5-Stunden-Limit."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-14T01:22:06.229Z"
     }
   },
-  "pending": 451,
-  "lastAttemptAt": "2026-12-13T16:15:46.756Z"
+  "pending": 452,
+  "lastAttemptAt": "2026-12-14T01:22:42.534Z"
 }

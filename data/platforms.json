@@ -8,23 +8,23 @@
       "resetAt": null
     },
     "gifts": [],
-    "trackingState": "timeline-checked",
+    "trackingState": "partial-coverage",
     "latest": {
-      "id": "2131850404975788448",
+      "id": "2132177882277662828",
       "kind": "signal",
       "state": "unconfirmed",
       "reason": "ambiguous",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2131850404975788448",
-      "publishedAt": "2026-12-12T20:35:19.068Z",
-      "verifiedAt": "2026-12-13T16:15:09.436Z",
-      "excerpt": "Talking about 5h limit on Plus 20 plan?",
-      "fullText": "Talking about 5h limit on Plus 20 plan?",
+      "sourceUrl": "https://x.com/thsottiaux/status/2132177882277662828",
+      "publishedAt": "2026-12-13T18:16:35.741Z",
+      "verifiedAt": "2026-12-14T01:21:47.135Z",
+      "excerpt": "The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus.",
+      "fullText": "Hey Stefano. The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus. On Pro plans, there is no 5h limit.",
       "truncated": false,
       "provenance": "x-oembed",
       "rulesVersion": "1.4.35",
-      "contentHash": "dde9c00fb0773b339cd5042b2d85681eca03aed40eb83fa4eedae7a4762863e3"
+      "contentHash": "7dfb4b216b1289fe31f0ee69823eb8a316acee8ba6449372f30ec26022170ea3"
     },
     "lastReset": {
       "id": "2131602423676641488",
@@ -150,7 +150,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-13T16:15:13.957Z",
+        "verifiedAt": "2026-12-14T01:22:02.457Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -166,10 +166,10 @@
         "isResetCard": false
       }
     ],
-    "trackingState": "timeline-checked",
+    "trackingState": "partial-coverage",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-13T16:15:13.957Z",
+      "checkedAt": "2026-12-14T01:22:02.457Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
