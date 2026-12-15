@@ -150,7 +150,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-14T17:43:23.726Z",
+        "verifiedAt": "2026-12-15T13:01:17.255Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -166,10 +166,10 @@
         "isResetCard": false
       }
     ],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-14T17:43:23.726Z",
+      "checkedAt": "2026-12-15T13:01:17.255Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
