@@ -34,3 +34,15 @@ test('a hanging handle request leaves time for a real ID fallback within the sha
  const result=await readAuthorTimeline('thsottiaux',{budgetMs:1800,fetcher:async(url,{signal})=>{n++;if(n===1)return new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));if(n===2)return new Response('',{status:404});assert.ok(url.includes('id:'+TIBO_ID));return payload([own]);},sleep:async()=>{}});
  assert.equal(n,3);assert.equal(result.posts.length,1);assert.ok(Date.now()-start<2000);
 });
+
+test('repeated handle 5xx tries identity-checked numeric route without marking earlier attempts successful', async()=>{
+ const calls=[];
+ const result=await readAuthorTimeline('thsottiaux',{fetcher:async url=>{calls.push(url);return calls.length<=2?new Response('',{status:calls.length===1?500:502}):payload([own]);},sleep:async()=>{}});
+ assert.ok(!calls[0].includes('id:')&&!calls[1].includes('id:')&&calls[2].includes('id:'+TIBO_ID));
+ assert.deepEqual(result.attempts.map(x=>[x.status,x.ok]),[[500,false],[502,false],[200,true]]);
+ assert.deepEqual(result.posts.map(x=>x.relay.id),[own.id]);
+ for(const final of [new Response('',{status:500}),payload([{...own,author:{...own.author,id:'9'}}])]){
+  let n=0;
+  await assert.rejects(readAuthorTimeline('thsottiaux',{fetcher:async()=>++n<3?new Response('',{status:500}):final,sleep:async()=>{}}),e=>e.timelineAttempts.length===3&&e.timelineAttempts.every(a=>!a.ok));
+ }
+});
