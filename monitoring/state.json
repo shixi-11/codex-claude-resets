@@ -1,7 +1,6 @@
 {
-  "checkedAt": "2026-12-16T14:22:32.220Z",
+  "checkedAt": "2026-12-16T17:37:56.551Z",
   "openKeys": [
-    "coverage:claude",
-    "stale:claude"
+    "collection-gap"
   ]
 }
