@@ -4095,8 +4095,35 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-14T01:22:06.229Z"
+    },
+    "2133268232807358505": {
+      "excerpt": "Auto-review doesn’t count against your usage limits when you sign in with ChatGPT.",
+      "contentHash": "0b762e4b0ec877609be732b975bd3c6293a9d244ade62740d3232070a288d945",
+      "texts": {
+        "zh-Hant": "使用 ChatGPT 登入時，自動審查不會計入你的用量上限。",
+        "zh": "使用 ChatGPT 登录时，自动审查不会占用你的使用额度。",
+        "ja": "ChatGPTでサインインしている場合、自動レビューは使用量の上限にはカウントされません。",
+        "ko": "ChatGPT로 로그인하면 자동 검토는 사용량 한도에 포함되지 않습니다.",
+        "es": "La revisión automática no se contabiliza en tus límites de uso cuando inicias sesión con ChatGPT.",
+        "fr": "L’examen automatique n’est pas décompté de vos limites d’utilisation lorsque vous vous connectez avec ChatGPT.",
+        "de": "Die automatische Überprüfung wird nicht auf deine Nutzungslimits angerechnet, wenn du dich mit ChatGPT anmeldest.",
+        "ar": "لا تُحتسب المراجعة التلقائية ضمن حدود استخدامك عند تسجيل الدخول باستخدام ChatGPT."
+      },
+      "fullText": "Starting today, “Approve for me” is the default approval setting in the Codex desktop app.\n\nIf you or your ChatGPT Business or Enterprise admin already chose an approval setting, it won’t change.\n\nAuto-review doesn’t count against your usage limits when you sign in with ChatGPT.",
+      "fullTexts": {
+        "zh-Hant": "從今天起，「為我核准」將成為 Codex 桌面應用程式的預設核准設定。\n\n如果你或你的 ChatGPT Business 或 Enterprise 管理員已選擇核准設定，該設定不會改變。\n\n使用 ChatGPT 登入時，自動審查不會計入你的用量上限。",
+        "zh": "从今天起，“为我批准”将成为 Codex 桌面应用的默认审批设置。\n\n如果你或你的 ChatGPT Business 或 Enterprise 管理员已经选择了审批设置，该设置不会改变。\n\n使用 ChatGPT 登录时，自动审查不会占用你的使用额度。",
+        "ja": "本日より、Codexデスクトップアプリの承認設定のデフォルトは「自分に代わって承認」になります。\n\nあなたまたはChatGPT BusinessやEnterpriseの管理者がすでに承認設定を選択している場合、その設定は変更されません。\n\nChatGPTでサインインしている場合、自動レビューは使用量の上限にはカウントされません。",
+        "ko": "오늘부터 Codex 데스크톱 앱의 기본 승인 설정은 “나를 대신해 승인”입니다.\n\n본인 또는 ChatGPT Business나 Enterprise 관리자가 이미 승인 설정을 선택한 경우, 해당 설정은 변경되지 않습니다.\n\nChatGPT로 로그인하면 자동 검토는 사용량 한도에 포함되지 않습니다.",
+        "es": "A partir de hoy, «Aprobar por mí» es la configuración de aprobación predeterminada en la aplicación de escritorio de Codex.\n\nSi tú o el administrador de tu cuenta de ChatGPT Business o Enterprise ya habíais elegido una configuración de aprobación, no cambiará.\n\nLa revisión automática no se contabiliza en tus límites de uso cuando inicias sesión con ChatGPT.",
+        "fr": "À partir d’aujourd’hui, « Approuver pour moi » est le paramètre d’approbation par défaut dans l’application de bureau Codex.\n\nSi vous ou l’administrateur de votre compte ChatGPT Business ou Enterprise avez déjà choisi un paramètre d’approbation, celui-ci ne changera pas.\n\nL’examen automatique n’est pas décompté de vos limites d’utilisation lorsque vous vous connectez avec ChatGPT.",
+        "de": "Ab heute ist „Für mich genehmigen“ die Standardgenehmigungseinstellung in der Codex-Desktop-App.\n\nWenn du oder dein ChatGPT-Business- oder Enterprise-Administrator bereits eine Genehmigungseinstellung ausgewählt habt, ändert sich diese nicht.\n\nDie automatische Überprüfung wird nicht auf deine Nutzungslimits angerechnet, wenn du dich mit ChatGPT anmeldest.",
+        "ar": "بدءًا من اليوم، أصبح «الموافقة نيابةً عني» الإعداد الافتراضي للموافقة في تطبيق Codex لسطح المكتب.\n\nإذا كنت قد اخترت إعداد موافقة بالفعل، أو اختاره مسؤول حساب ChatGPT للأعمال أو المؤسسات، فلن يتغير.\n\nلا تُحتسب المراجعة التلقائية ضمن حدود استخدامك عند تسجيل الدخول باستخدام ChatGPT."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-16T23:35:17.176Z"
     }
   },
   "pending": 452,
-  "lastAttemptAt": "2026-12-16T17:37:19.526Z"
+  "lastAttemptAt": "2026-12-16T23:36:06.665Z"
 }

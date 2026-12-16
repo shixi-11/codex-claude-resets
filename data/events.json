@@ -1,5 +1,22 @@
 [
   {
+    "id": "2133268232807358505",
+    "kind": "signal",
+    "state": "unconfirmed",
+    "reason": "ambiguous",
+    "author": "OpenAIDevs",
+    "platform": "codex",
+    "sourceUrl": "https://x.com/OpenAIDevs/status/2133268232807358505",
+    "publishedAt": "2026-12-16T18:29:15.565Z",
+    "verifiedAt": "2026-12-16T23:35:03.761Z",
+    "excerpt": "Auto-review doesn’t count against your usage limits when you sign in with ChatGPT.",
+    "fullText": "Starting today, “Approve for me” is the default approval setting in the Codex desktop app.\n\nIf you or your ChatGPT Business or Enterprise admin already chose an approval setting, it won’t change.\n\nAuto-review doesn’t count against your usage limits when you sign in with ChatGPT.",
+    "truncated": false,
+    "provenance": "x-oembed",
+    "rulesVersion": "1.4.35",
+    "contentHash": "0b762e4b0ec877609be732b975bd3c6293a9d244ade62740d3232070a288d945"
+  },
+  {
     "id": "2132177882277662828",
     "kind": "usage",
     "state": "information",

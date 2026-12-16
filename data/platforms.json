@@ -10,21 +10,21 @@
     "gifts": [],
     "trackingState": "timeline-checked",
     "latest": {
-      "id": "2132177882277662828",
-      "kind": "usage",
-      "state": "information",
-      "reason": "reviewed-plan-usage",
-      "author": "thsottiaux",
+      "id": "2133268232807358505",
+      "kind": "signal",
+      "state": "unconfirmed",
+      "reason": "ambiguous",
+      "author": "OpenAIDevs",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2132177882277662828",
-      "publishedAt": "2026-12-13T18:16:35.741Z",
-      "verifiedAt": "2026-12-14T17:43:02.943Z",
-      "excerpt": "The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus.",
-      "fullText": "Hey Stefano. The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus. On Pro plans, there is no 5h limit.",
+      "sourceUrl": "https://x.com/OpenAIDevs/status/2133268232807358505",
+      "publishedAt": "2026-12-16T18:29:15.565Z",
+      "verifiedAt": "2026-12-16T23:35:03.761Z",
+      "excerpt": "Auto-review doesn’t count against your usage limits when you sign in with ChatGPT.",
+      "fullText": "Starting today, “Approve for me” is the default approval setting in the Codex desktop app.\n\nIf you or your ChatGPT Business or Enterprise admin already chose an approval setting, it won’t change.\n\nAuto-review doesn’t count against your usage limits when you sign in with ChatGPT.",
       "truncated": false,
       "provenance": "x-oembed",
       "rulesVersion": "1.4.35",
-      "contentHash": "7dfb4b216b1289fe31f0ee69823eb8a316acee8ba6449372f30ec26022170ea3"
+      "contentHash": "0b762e4b0ec877609be732b975bd3c6293a9d244ade62740d3232070a288d945"
     },
     "lastReset": {
       "id": "2131602423676641488",
@@ -150,7 +150,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-16T17:36:21.011Z",
+        "verifiedAt": "2026-12-16T23:35:10.878Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -169,7 +169,7 @@
     "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-16T17:36:21.011Z",
+      "checkedAt": "2026-12-16T23:35:10.878Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
