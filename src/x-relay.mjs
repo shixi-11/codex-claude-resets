@@ -39,7 +39,7 @@ export async function readAuthorTimeline(author,{budgetMs=18000,fetcher=fetch,no
   const posts=timelineCandidates(payload,author);if(!posts.length)throw Error('No matching author posts returned');
   return {posts,url:original};
  }
- const deadline=now()+budgetMs,attempts=[];let useId=false,lastError;
+ const deadline=now()+budgetMs,attempts=[];let useId=false,lastError,handleServerFailures=0;
  for(let i=0;i<3;i++){
   const remaining=deadline-now();if(remaining<=0)break;
   const url=endpoint(useId?'id:'+pinnedId:author),attempt={url,ok:false};let retryAfter=null,emptyRecoverableHandle=false;attempts.push(attempt);
@@ -72,7 +72,11 @@ export async function readAuthorTimeline(author,{budgetMs=18000,fetcher=fetch,no
   }catch(error){
    lastError=error;attempt.error=error.message;
    const status=attempt.status;
-   if(status===404||emptyRecoverableHandle)useId=true;
+   // Keep one handle retry for transient server errors. If both attempts
+   // fail at the relay, try its existing numeric route once, without
+   // changing the delay, request budget, or identity checks.
+   if(!useId)handleServerFailures=[500,502,503,504].includes(status)?handleServerFailures+1:0;
+   if(status===404||emptyRecoverableHandle||handleServerFailures>=2)useId=true;
    const retryable=emptyRecoverableHandle||[404,429,500,502,503,504].includes(status)||['TypeError','TimeoutError','AbortError'].includes(error.name);
    if(!retryable||i===2)break;
    const wait=retryAfter===null?Math.min(1500,500*2**i):/^\d+(?:\.\d+)?$/.test(retryAfter)?Number(retryAfter)*1000:Math.max(0,Date.parse(retryAfter)-now());
