@@ -41,61 +41,61 @@ function row(ev,lang,base) {const t=locales[lang];return `<article class="event-
 // countdowns, lastReset, and the official RSS feed.
 const communityReportCopy={
   "en": [
-    "Community reports · Dec 15–16, 2026",
-    "Some Codex users reported unexpected quota recovery on Dec 15–16, while others saw no change. OpenAI has not confirmed the cause, exact timing, or which accounts were affected.",
-    "User discussion",
-    "Another report"
+    "Community reports · Dec 5, 2026",
+    "Multiple users reported unexpected Codex quota recovery, including a Pro account. A further report described a second recovery later that day. These are account observations, not an official announcement; timing and plan coverage remain unconfirmed.",
+    "Earlier reports",
+    "Later report"
   ],
   "zh": [
-    "社区反馈 · 2026年12月15–16日",
-    "12月15日至16日，有 Codex 用户发现额度意外恢复，也有人没有看到变化。原因、确切时间和涉及哪些账户，OpenAI 尚未确认。",
-    "用户讨论",
-    "另一则反馈"
+    "社区反馈 · 2026年12月5日",
+    "多位用户报告 Codex 额度意外恢复，其中包括 Pro 账户。当天稍后又有用户报告第二次恢复。此为账户观察，并非官方公告；确切时间及套餐覆盖范围仍待确认。",
+    "较早反馈",
+    "稍后反馈"
   ],
   "zh-Hant": [
-    "社群回報 · 2026年12月15–16日",
-    "12月15日至16日，有 Codex 使用者發現額度意外恢復，也有人未看到變化。原因、確切時間及涉及哪些帳戶，OpenAI 尚未確認。",
-    "使用者討論",
-    "另一則回報"
+    "社群回報 · 2026年12月5日",
+    "多位使用者回報 Codex 額度意外恢復，其中包括 Pro 帳戶。當天稍後又有使用者回報第二次恢復。此為帳戶觀察，並非官方公告；確切時間及方案涵蓋範圍仍待確認。",
+    "較早回報",
+    "稍後回報"
   ],
   "ja": [
-    "コミュニティ報告 · 2026年12月15〜16日",
-    "12月15日から16日にかけて、Codex の利用枠が予期せず回復したという報告がある一方、変化がなかったという声もあります。OpenAI は、原因や正確な時刻、対象となったアカウントを確認していません。",
-    "ユーザーの議論",
-    "別の報告"
+    "コミュニティ報告 · 2026年12月5日",
+    "Pro アカウントを含む複数の利用者が Codex の利用枠の予期しない回復を報告。同日後刻に2回目の回復報告もありました。公式発表ではなく、正確な時刻と対象プランは未確認です。",
+    "先の報告",
+    "後の報告"
   ],
   "ko": [
-    "커뮤니티 제보 · 2026년 12월 15~16일",
-    "12월 15~16일 일부 Codex 사용자는 사용 한도가 예기치 않게 복구됐다고 제보했고, 다른 사용자는 변화가 없었다고 했습니다. OpenAI는 원인과 정확한 시각, 영향을 받은 계정을 확인하지 않았습니다.",
-    "사용자 토론",
-    "다른 제보"
+    "커뮤니티 제보 · 2026년 12월 5일",
+    "Pro 계정을 포함한 여러 사용자가 Codex 사용량 한도가 예기치 않게 복구되었다고 제보했습니다. 같은 날 두 번째 복구 제보도 있었습니다. 공식 발표가 아니며 정확한 시각과 적용 요금제는 확인되지 않았습니다.",
+    "이전 제보",
+    "이후 제보"
   ],
   "es": [
-    "Informes de la comunidad · 15–16 dic 2026",
-    "Algunos usuarios de Codex informaron que su cuota se restableció de forma inesperada entre el 15 y el 16 de diciembre, mientras que otros no notaron cambios. OpenAI no ha confirmado el motivo, la hora exacta ni qué cuentas se vieron afectadas.",
-    "Debate entre usuarios",
-    "Otro informe"
+    "Informes de la comunidad · 5 dic 2026",
+    "Varios usuarios informaron de una recuperación inesperada de la cuota de Codex, incluida una cuenta Pro. Otro informe describió una segunda recuperación ese día. No es un anuncio oficial; la hora exacta y los planes afectados no están confirmados.",
+    "Informes anteriores",
+    "Informe posterior"
   ],
   "fr": [
-    "Signalements de la communauté · 15–16 déc. 2026",
-    "Les 15 et 16 décembre, des utilisateurs de Codex ont signalé que leur quota avait été rétabli de façon inattendue, alors que d’autres n’ont constaté aucun changement. OpenAI n’a confirmé ni la cause, ni l’heure exacte, ni les comptes concernés.",
-    "Discussion entre utilisateurs",
-    "Autre signalement"
+    "Signalements de la communauté · 5 déc. 2026",
+    "Plusieurs utilisateurs, dont un compte Pro, ont signalé une restauration inattendue du quota Codex. Un autre témoignage décrit une seconde restauration le même jour. Il ne s’agit pas d’une annonce officielle ; l’heure exacte et les offres concernées restent inconnues.",
+    "Premiers signalements",
+    "Signalement ultérieur"
   ],
   "de": [
-    "Community-Berichte · 15.–16. Dez. 2026",
-    "Einige Codex-Nutzer meldeten am 15. und 16. Dezember, dass ihr Kontingent unerwartet wieder aufgefüllt wurde. Andere bemerkten keine Änderung. OpenAI hat weder die Ursache noch den genauen Zeitpunkt oder die betroffenen Konten bestätigt.",
-    "Diskussion unter Nutzern",
-    "Weiterer Bericht"
+    "Community-Berichte · 5. Dez. 2026",
+    "Mehrere Nutzer meldeten eine unerwartete Wiederherstellung des Codex-Kontingents, darunter ein Pro-Konto. Ein weiterer Bericht beschreibt eine zweite Wiederherstellung am selben Tag. Dies ist keine offizielle Ankündigung; genauer Zeitpunkt und betroffene Tarife sind unbestätigt.",
+    "Frühere Berichte",
+    "Späterer Bericht"
   ],
   "ar": [
-    "بلاغات المجتمع · 15–16 ديسمبر 2026",
-    "أفاد بعض مستخدمي Codex بأن حصتهم تجددت بشكل غير متوقع يومي 15 و16 ديسمبر، بينما لم يلاحظ آخرون أي تغيير. ولم تؤكد OpenAI السبب أو التوقيت الدقيق أو الحسابات التي شملها ذلك.",
-    "نقاش المستخدمين",
-    "بلاغ آخر"
+    "بلاغات المجتمع · 5 ديسمبر 2026",
+    "أبلغ عدة مستخدمين عن استعادة غير متوقعة لحصة Codex، بما في ذلك حساب Pro. وأفاد بلاغ آخر باستعادة ثانية في اليوم نفسه. هذه ملاحظات على الحسابات وليست إعلانًا رسميًا؛ ولم يتأكد التوقيت الدقيق أو الخطط المشمولة.",
+    "البلاغات الأولى",
+    "البلاغ اللاحق"
   ]
 };
-function communityReport(lang){const [title,body,discussion,other]=communityReportCopy[lang]||communityReportCopy.en;return `<section class="source-health" aria-label="${e(title)}"><h2>${e(title)}</h2><p>${e(body)}</p><p><a href="https://www.reddit.com/r/codex/comments/1yl1d27/i_just_got_a_free_reset_check_your_app/" target="_blank" rel="noopener noreferrer">${e(discussion)} ↗</a> · <a href="https://www.reddit.com/r/codex/comments/1ym3to2/my_codex_weekly_limit_automatically_has_been/" target="_blank" rel="noopener noreferrer">${e(other)} ↗</a></p></section>`;}
+function communityReport(lang){const [title,body,early,late]=communityReportCopy[lang]||communityReportCopy.en;return `<section class="source-health" aria-label="${e(title)}"><h2>${e(title)}</h2><p>${e(body)}</p><p><a href="https://www.reddit.com/r/codex/comments/1uu2c1g/comment/19tn88hny1twi/" target="_blank" rel="noopener noreferrer">${e(early)} ↗</a> · <a href="https://www.reddit.com/r/codex/comments/1uu2c1g/comment/19tnogb9tkrz7/" target="_blank" rel="noopener noreferrer">${e(late)} ↗</a></p></section>`;}
 function render(lang,ev=null){
 const t={...locales[lang],a1:platformCopy[lang].accountNote,a3:platformCopy[lang].clockNote,a4:platformCopy[lang].sourceNote};const path=ev?eventPath(lang,ev.id):localePath(lang);const base=ev?'../../../':'../';const url=CANONICAL+path;const title=ev?`${kindLabel(ev,t)} · ${eventStateLabel(ev,lang)} | Codex & Claude Resets`:bookmarkNames[lang];
 const options=Object.entries(names).map(([code,name])=>`<option value="${base}${ev?eventPath(code,ev.id):localePath(code)}" ${lang===code?'selected':''}>${name}</option>`).join('');

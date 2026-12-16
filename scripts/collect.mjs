@@ -54,6 +54,13 @@ try {
     }
     health.mode=candidates.length?'profile-relay':'community-discovery';
     // Independent public pages are discovery indexes only. Never accept their classifications or text as evidence.
+    // Reserve time to verify known URLs (including a relay detail lookup for
+    // incomplete evidence). Optional indexes share the same cutoff.
+    const retained=existing.filter(event=>event.truncated&&Date.parse(event.publishedAt)>Date.now()-14*86400000);
+    const discoveryDeadline=collectionDeadline-(candidates.length||retained.length?36000:0);
+    const primaryIds=new Set([...candidates,...retained.map(event=>({url:event.sourceUrl}))]
+      .filter(candidate=>!candidate.relay&&!candidate.discoveryOnly).map(candidate=>parsePostUrl(candidate.url)?.id));
+    const discover=(url,format)=>collectionRequest(url,{format,budgetMs:Math.min(5000,discoveryDeadline-Date.now())});
     for (const source of [
       { name: 'Codex Reset Monitor · discovery only', url: 'https://codexreset.org/' },
       { name: 'Codex Resets · discovery only', url: 'https://codex-resets.com/' },
@@ -61,7 +68,7 @@ try {
     ]) {
       if(health.sources.filter(source=>source.name.endsWith('timeline via FxEmbed')&&source.ok).length===ALLOWED_AUTHORS.length)break;
       try {
-        const html = await request(source.url, {}, 'text');
+        const html = await discover(source.url,'text');
         const urls = [...new Set(html.match(/https:\/\/(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/g) || [])].filter(url => parsePostUrl(url));
         if (!urls.length) throw new Error('No allowed source links');
         candidates.push(...urls.map(url => ({ url, discoveryOnly:true })));
@@ -72,7 +79,7 @@ try {
       const url='https://www.codexrunway.com/api/status.json';
       const name='CodexRunway · discovery only';
       try {
-        const feed=await request(url);
+        const feed=await discover(url,'json');
         const checked=Date.parse(feed.lastSuccessfulCheckAt);
         if (!Array.isArray(feed.events) || !Number.isFinite(checked) || Date.now() - checked > 3 * 3600000 || checked > Date.now() + 300000) throw new Error('Fallback discovery is stale');
         const urls=[...new Set(JSON.stringify(feed).match(/https:\/\/(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/g) || [])].filter(url=>parsePostUrl(url));
@@ -86,8 +93,8 @@ try {
       }
     }
     candidates=mergeDiscoveryCandidates(candidates,health.sources.filter(source=>source.author&&source.ok).map(source=>source.author));
-    for(const event of existing.filter(event=>event.truncated&&Date.parse(event.publishedAt)>Date.now()-14*86400000))if(!candidates.some(post=>parsePostUrl(post.url)?.id===event.id))candidates.push({url:event.sourceUrl});
-    const sorted = [...new Map(candidates.map(post => [parsePostUrl(post.url).id, post])).values()].sort((a,b) => {const x=BigInt(parsePostUrl(a.url).id),y=BigInt(parsePostUrl(b.url).id);return x===y?0:x>y?-1:1;});
+    for(const event of retained)if(!candidates.some(post=>parsePostUrl(post.url)?.id===event.id))candidates.push({url:event.sourceUrl});
+    const sorted = [...new Map(candidates.map(post => [parsePostUrl(post.url).id, post])).values()].sort((a,b) => {const x=parsePostUrl(a.url).id,y=parsePostUrl(b.url).id;return Number(primaryIds.has(y))-Number(primaryIds.has(x))||(x===y?0:BigInt(x)>BigInt(y)?-1:1);});
     candidates = sorted; // Do not let busy accounts crowd out another author's posts.
     health.discoveryAt = now;
   }
