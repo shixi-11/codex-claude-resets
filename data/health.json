@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-17T03:33:12.844Z",
+  "lastAttemptAt": "2026-12-17T08:37:41.882Z",
   "lastSuccessAt": "2026-12-16T23:35:03.761Z",
-  "discoveryAt": "2026-12-17T03:33:12.844Z",
+  "discoveryAt": "2026-12-17T08:37:41.882Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -10,7 +10,7 @@
       "author": "thsottiaux",
       "platform": "codex",
       "ok": true,
-      "candidates": 22,
+      "candidates": 18,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
@@ -21,7 +21,7 @@
     },
     {
       "name": "@OpenAIDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
       "author": "OpenAIDevs",
       "platform": "codex",
       "ok": true,
@@ -29,6 +29,12 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -36,7 +42,7 @@
     },
     {
       "name": "@OpenAI timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
       "author": "OpenAI",
       "platform": "codex",
       "ok": true,
@@ -45,11 +51,11 @@
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
           "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
+          "status": 500,
+          "error": "HTTP 500"
         },
         {
-          "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
+          "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -115,7 +121,7 @@
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 16,
+      "checked": 15,
       "failed": 0
     }
   ],
@@ -123,11 +129,11 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-17T03:33:12.844Z",
+      "lastAttemptAt": "2026-12-17T08:37:41.882Z",
       "status": "ok",
-      "checked": 5,
+      "checked": 4,
       "failed": 0,
-      "discovered": 43,
+      "discovered": 39,
       "authors": [
         {
           "author": "thsottiaux",
@@ -142,10 +148,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-17T03:33:12.844Z"
+      "lastSuccessAt": "2026-12-17T08:37:41.882Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-17T03:33:12.844Z",
+      "lastAttemptAt": "2026-12-17T08:37:41.882Z",
       "status": "degraded",
       "checked": 11,
       "failed": 0,
