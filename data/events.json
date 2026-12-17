@@ -1,9 +1,9 @@
 [
   {
     "id": "2133268232807358505",
-    "kind": "signal",
-    "state": "unconfirmed",
-    "reason": "ambiguous",
+    "kind": "usage",
+    "state": "information",
+    "reason": "reviewed-auto-review-usage",
     "author": "OpenAIDevs",
     "platform": "codex",
     "sourceUrl": "https://x.com/OpenAIDevs/status/2133268232807358505",

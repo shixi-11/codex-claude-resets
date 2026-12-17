@@ -134,6 +134,8 @@ const isDec3Completion = (text,{id,author,publishedAt}) => id===dec3Completion.i
 const reviewedProUsage = "Saw some confusions, but all Pro plans have no 5-hour limits, and give the following usage compared to Plus.\n\n✅ Pro 100 = 10X\n✅ Pro 200 = 20X\n✅ Pro 500 = 50X, access to ultrafast";
 const reviewedAstraWeeklyUsage = 'Hey Stefano. The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus. On Pro plans, there is no 5h limit.';
 const reviewedPlusLimitQuestion = 'Talking about 5h limit on Plus 20 plan?';
+// Verified desktop approval default: the reviewer is excluded from usage, not a balance change.
+const reviewedAutoReviewUsage = "Starting today, “Approve for me” is the default approval setting in the Codex desktop app.\n\nIf you or your ChatGPT Business or Enterprise admin already chose an approval setting, it won’t change.\n\nAuto-review doesn’t count against your usage limits when you sign in with ChatGPT.";
 export function classify(text, { id, truncated = false, author = '', publishedAt, resetContext } = {}) {
   const value = text.replace(/[’‘]/g, "'").replace(/\bwe've\b/gi,'we have').replace(/\bwe'll\b/gi,'we will').replace(/\bwe're\b/gi,'we are').replace(/\s+/g, ' ').trim();
   const unknown = { kind: 'signal', state: 'unconfirmed', reason: 'ambiguous' };
@@ -162,6 +164,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   // without announcing a reset, a rollout, or a reset time.
   if (author.toLowerCase()==='thsottiaux' && id==='2132177882277662828' && text===reviewedAstraWeeklyUsage) return {kind:'usage',state:'information',reason:'reviewed-plan-usage'};
   if (author.toLowerCase()==='thsottiaux' && id==='2131850404975788448' && text===reviewedPlusLimitQuestion) return {kind:'commentary',state:'information',reason:'reviewed-product-commentary'};
+  if (author.toLowerCase()==='openaidevs' && id==='2133268232807358505' && publishedAt==='2026-12-16T18:29:15.565Z' && text===reviewedAutoReviewUsage) return {kind:'usage',state:'information',reason:'reviewed-auto-review-usage'};
   // Primary parent: https://x.com/ForwardEditor/status/2119185994326905218.
   // Match raw complete text: changed, truncated or other identities stay guarded.
   if (isProductCommentarySource({id,author}) && text===productCommentary.text) return {kind:'commentary',state:'information',reason:'reviewed-product-commentary'};
@@ -265,6 +268,7 @@ export function validateEvent(event) {
   if (event.nextResetNotice && (event.nextResetNotice!=='tomorrow-eod' || event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).nextResetNotice!==event.nextResetNotice || event.resetAt)) throw new Error('Next reset notice needs a verified compound completion without an exact time');
   if (event.reason==='linked-announcement' && !validResetContext(event.resetContext,event.author,event.publishedAt,{allowDaySignal:true})) throw new Error('Announcement needs verified reset context');
   if (event.reason==='linked-completion' && !validResetContext(event.resetContext,event.author,event.publishedAt)) throw new Error('Completion needs verified reset context');
+  if (event.reason==='reviewed-auto-review-usage' && (event.kind!=='usage' || event.state!=='information' || classify(event.fullText||'',event).reason!==event.reason || event.resetAt!=null || event.eligiblePlans!==undefined || event.nextResetNotice!==undefined)) throw new Error('Auto-review usage needs its exact reviewed source without a quota reset');
   if (event.reason==='reviewed-plan-usage' && (event.kind!=='usage' || event.state!=='information' || classify(event.fullText||'',event).reason!=='reviewed-plan-usage')) throw new Error('Plan usage needs its exact reviewed identity and complete text');
   if (event.reason==='reviewed-product-commentary' && (event.kind!=='commentary' || event.state!=='information' || classify(event.fullText||'',event).reason!=='reviewed-product-commentary')) throw new Error('Product commentary needs its exact reviewed identity and complete text');
   if (event.reason==='reviewed-business-bank' && (event.kind!=='banked' || event.state!=='announced' || !isBusinessBankedReset(event) || event.sourceUrl!==businessBankedReset.sourceUrl || event.contentHash!==businessBankedReset.contentHash || event.publishedAt!==businessBankedReset.publishedAt)) throw new Error('Business bank needs its exact reviewed identity and complete text');
