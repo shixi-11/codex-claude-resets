@@ -1,25 +1,19 @@
 {
-  "lastAttemptAt": "2026-12-17T10:33:27.360Z",
-  "lastSuccessAt": "2026-12-17T10:33:27.360Z",
-  "discoveryAt": "2026-12-17T10:33:27.360Z",
+  "lastAttemptAt": "2026-12-17T16:56:40.654Z",
+  "lastSuccessAt": "2026-12-17T16:56:40.654Z",
+  "discoveryAt": "2026-12-17T16:56:40.654Z",
   "mode": "profile-relay",
   "sources": [
     {
       "name": "@thsottiaux timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
       "author": "thsottiaux",
       "platform": "codex",
       "ok": true,
-      "candidates": 17,
+      "candidates": 18,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -57,20 +51,14 @@
     },
     {
       "name": "@ClaudeDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:2024518793679294464/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
       "author": "ClaudeDevs",
       "platform": "claude",
       "ok": true,
-      "candidates": 20,
+      "candidates": 21,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:2024518793679294464/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -84,12 +72,6 @@
       "ok": true,
       "candidates": 14,
       "attempts": [
-        {
-          "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
         {
           "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
           "ok": true,
@@ -109,7 +91,7 @@
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 5,
+      "checked": 6,
       "failed": 0
     }
   ],
@@ -117,11 +99,11 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-17T10:33:27.360Z",
+      "lastAttemptAt": "2026-12-17T16:56:40.654Z",
       "status": "ok",
-      "checked": 3,
+      "checked": 4,
       "failed": 0,
-      "discovered": 38,
+      "discovered": 39,
       "authors": [
         {
           "author": "thsottiaux",
@@ -136,14 +118,14 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-17T10:33:27.360Z"
+      "lastSuccessAt": "2026-12-17T16:56:40.654Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-17T10:33:27.360Z",
+      "lastAttemptAt": "2026-12-17T16:56:40.654Z",
       "status": "ok",
       "checked": 2,
       "failed": 0,
-      "discovered": 54,
+      "discovered": 55,
       "authors": [
         {
           "author": "ClaudeDevs",
@@ -158,7 +140,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-17T10:33:27.360Z"
+      "lastSuccessAt": "2026-12-17T16:56:40.654Z"
     }
   }
 }
