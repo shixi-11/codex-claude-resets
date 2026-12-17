@@ -11,14 +11,14 @@
     "trackingState": "timeline-checked",
     "latest": {
       "id": "2133268232807358505",
-      "kind": "signal",
-      "state": "unconfirmed",
-      "reason": "ambiguous",
+      "kind": "usage",
+      "state": "information",
+      "reason": "reviewed-auto-review-usage",
       "author": "OpenAIDevs",
       "platform": "codex",
       "sourceUrl": "https://x.com/OpenAIDevs/status/2133268232807358505",
       "publishedAt": "2026-12-16T18:29:15.565Z",
-      "verifiedAt": "2026-12-17T16:56:40.654Z",
+      "verifiedAt": "2026-12-17T17:20:28.457Z",
       "excerpt": "Auto-review doesn’t count against your usage limits when you sign in with ChatGPT.",
       "fullText": "Starting today, “Approve for me” is the default approval setting in the Codex desktop app.\n\nIf you or your ChatGPT Business or Enterprise admin already chose an approval setting, it won’t change.\n\nAuto-review doesn’t count against your usage limits when you sign in with ChatGPT.",
       "truncated": false,
@@ -150,7 +150,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-17T16:56:47.880Z",
+        "verifiedAt": "2026-12-17T17:20:37.207Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -169,7 +169,7 @@
     "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-17T16:56:47.880Z",
+      "checkedAt": "2026-12-17T17:20:37.207Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
