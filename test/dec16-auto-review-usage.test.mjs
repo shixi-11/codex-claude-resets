@@ -24,8 +24,10 @@ test('the exact OpenAI Developers notice describes usage accounting, not a reset
 });
 
 test('this usage item does not affect the current reset, countdown, or grant',()=>{
- const state=items=>syncPlatformState({codex:{},claude:{}},reclassifyEvents(items),Date.parse('2026-12-17T16:00:00Z'));
- const before=state(events.filter(e=>e.id!==id)),after=state(events);
+ const asOf=Date.parse('2026-12-17T16:00:00Z');
+ const snapshot=events.filter(e=>Date.parse(e.publishedAt)<=asOf);
+ const state=items=>syncPlatformState({codex:{},claude:{}},reclassifyEvents(items),asOf);
+ const before=state(snapshot.filter(e=>e.id!==id)),after=state(snapshot);
  assert.equal(after.codex.latestReset.id,'2131602423676641488');
  for(const platform of ['codex','claude'])
   for(const key of ['latestReset','lastReset','reset','latestGift'])

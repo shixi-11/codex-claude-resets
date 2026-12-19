@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { announcementTime } from '../src/announcement-time.mjs';
 import { readAuthorTimeline, timelineCandidates, mergeDiscoveryCandidates, corroborateRelay, resolveResetContext, shouldCheckCandidate } from '../src/x-relay.mjs';
 import {collectionRequest} from '../src/collection-request.mjs';
-import { ALLOWED_AUTHORS, reclassifyEvents, RULES_VERSION, parsePostUrl, extractEmbed, classify, evidenceExcerpt, mergeEvents, postPlatform, needsResetContext } from '../src/evidence.mjs';
+import { ALLOWED_AUTHORS, reclassifyEvents, RULES_VERSION, parsePostUrl, extractEmbed, classify, evidenceExcerpt, mergeEvents, postPlatform, needsResetContext, validateEvent } from '../src/evidence.mjs';
 
 import {syncPlatformState} from '../src/platform-state.mjs';
 
@@ -135,7 +135,9 @@ try {
       if (classification.kind === 'other') { if(!source.truncated)rejected.add(post.id); return; }
       const schedule = classification.kind==='global' && classification.state==='announced' ? announcementTime(source.text,publishedAt,source) : null;
       const eligiblePlans=classification.kind==='banked'&&!source.truncated&&/for all Plus, Pro and Business users/i.test(source.text)&&!/not for all Plus/i.test(source.text)?['Plus','Pro','Business']:null;
-      fresh.push({ id: post.id, kind: classification.kind, state: classification.state, reason: classification.reason, author: post.author, platform:postPlatform(post.author), sourceUrl: post.url, publishedAt, verifiedAt: now, excerpt: evidenceExcerpt(source.text,source), ...(!source.truncated?{fullText:source.text}:{}), truncated: source.truncated, provenance, ...(resetContext?{resetContext}:{}), ...(source.relayUrl?{relayUrl:source.relayUrl}:{}), ...(eligiblePlans?{eligiblePlans}:{}), rulesVersion: RULES_VERSION, contentHash: createHash('sha256').update(source.text).digest('hex'), ...(schedule||{}) });
+      const event = { id: post.id, kind: classification.kind, state: classification.state, reason: classification.reason, author: post.author, platform:postPlatform(post.author), sourceUrl: post.url, publishedAt, verifiedAt: now, excerpt: evidenceExcerpt(source.text,source), ...(!source.truncated?{fullText:source.text}:{}), truncated: source.truncated, provenance, ...(resetContext?{resetContext}:{}), ...(source.relayUrl?{relayUrl:source.relayUrl}:{}), ...(eligiblePlans?{eligiblePlans}:{}), rulesVersion: RULES_VERSION, contentHash: createHash('sha256').update(source.text).digest('hex'), ...(schedule||{}) };
+      validateEvent(event); // Isolate failures before strict batch merge.
+      fresh.push(event);
     } catch (error) { failed++; check.failed++;(health.failedPosts||=[]).push({url:post.url,error:error.message.slice(0,120)}); }
   }
   scanCompleted = true;

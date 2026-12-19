@@ -4,6 +4,8 @@ export const isBeforeTenPacificDeadline = text => /^(?:Lands|Landing) tomorrow b
 export const isMidnightPacificDeadline = text => /^(?:Lands )?by midnight PST[.!]?$/i.test(text.trim());
 // The complete short-form announcement can put the relative day before the clock.
 export const shortGlobalReset = text => text.trim().match(/^Global reset (today|tomorrow) (around\s+)?(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\s*(PST|PDT|UTC|GMT)(?:[.!]\s+We['’]re so back[.!]?)?[.!]?$/i);
+// Only the complete first-person wording, not queries or reported completion.
+export const shortResetDeadline = text => text.trim().match(/^(?:OK fine\.\s+)?Reset landing (today|tomorrow) by (1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\s*(PST|PDT)[.!](?:\s+Merry GPT-6\.3 Astra[.!])?(?:\s+https:\/\/t\.co\/[A-Za-z0-9]+)?$/i);
 export function announcementTime(text, publishedAt, {truncated=false,author=""}={}) {
  if(truncated) return null;
  // Preserve literal PST when daylight-time usage makes the intended offset ambiguous.
@@ -14,6 +16,17 @@ export function announcementTime(text, publishedAt, {truncated=false,author=""}=
  if(author.toLowerCase()==='thsottiaux'&&/^Landing sometime today by EOD PST[.!]?$/i.test(text.trim()))return {resetAt:null,sourceTimezone:'PST',deadlineText:'sometime today by EOD PST',timeBasis:'literal-source-offset',timeKind:'deadline',approximate:true};
  if(author.toLowerCase()==='thsottiaux'&&/^Global reset (?:is )?landing by EOD PST time[.!]?(?:\s+Enjoy[.!]?)?$/i.test(text.trim()))return {resetAt:null,sourceTimezone:'PST',deadlineText:'by EOD PST time',timeBasis:'literal-source-offset',timeKind:'deadline',approximate:true};
  // An explicit "by" clock is a deadline on the source-local posting date.
+ const relativeDeadline=author.toLowerCase()==='thsottiaux'&&shortResetDeadline(text);
+ if(relativeDeadline) {
+  const [,day,hour,minute,half,zone]=relativeDeadline;
+  const published=Date.parse(publishedAt);
+  if(!Number.isFinite(published))return null;
+  const sourceTimezone=zone.toUpperCase(),offset=(sourceTimezone==='PST'?-8:-7)*3600000;
+  const local=new Date(published+offset);
+  const deadline=Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),local.getUTCDate()+(day.toLowerCase()==='tomorrow'?1:0),Number(hour)%12+(half.toLowerCase()==='pm'?12:0),Number(minute||0))-offset;
+  if(deadline<published)return null;
+  return {resetAt:new Date(deadline).toISOString(),sourceTimezone,approximate:false,timeBasis:'literal-source-offset',timeKind:'deadline'};
+ }
  const byClock=author.toLowerCase()==='thsottiaux' && text.match(/\bReset lands by (1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\s*(PST|PDT)\.\s*(?:Enjoy\.\s*)?$/i);
  if (byClock) {
   const published=Date.parse(publishedAt);
