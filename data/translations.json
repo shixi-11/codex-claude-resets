@@ -4122,8 +4122,46 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-16T23:35:17.176Z"
+    },
+    "2134162240869916889": {
+      "excerpt": "Reset landing tomorrow by 4pm PST.",
+      "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955",
+      "texts": {
+        "zh": "重置落地时间改为明天太平洋标准时间下午4点前。",
+        "zh-Hant": "明天太平洋標準時間下午 4 點前重置降落。",
+        "ko": "내일 오후 4시 PST까지 착륙 리셋.",
+        "es": "Reinicio el aterrizaje mañana a más tardar a las 4 p.",
+        "fr": "Réinitialisation de l'atterrissage demain avant 16 h PST.",
+        "ar": "إعادة ضبط الهبوط غدًا بحلول الساعة 4 مساءً بتوقيت المحيط الهادئ القياسي."
+      },
+      "fullText": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.",
+      "fullTexts": {
+        "zh": "好吧，行。重置落地时间改为明天太平洋标准时间下午4点前。Merry GPT-6.3 Astra。",
+        "zh-Hant": "好吧，沒問題。明天太平洋標準時間下午 4 點前重置降落。GPT-6.3 Astra 聖誕快樂。",
+        "ko": "알겠어, 좋아. 내일 오후 4시 PST까지 착륙 리셋. GPT-6.3 Astra 즐거운 명절 보내.",
+        "es": "Vale, está bien. Reinicio el aterrizaje mañana a más tardar a las 4 p. m. PST. Feliz GPT-6.3 Astra.",
+        "fr": "OK, d'accord. Réinitialisation de l'atterrissage demain avant 16 h PST. Joyeux GPT-6.3 Astra.",
+        "ar": "حسنًا، اتفقنا. إعادة ضبط الهبوط غدًا بحلول الساعة 4 مساءً بتوقيت المحيط الهادئ القياسي. مري GPT-6.3 Astra."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-19T10:02:35.824Z"
+    },
+    "2133960985832759588": {
+      "excerpt": "To use live video, start a voice conversation in ChatGPT on iOS or Android and tap the video icon in the top right. Once…",
+      "contentHash": "edcb36e0e67b6dd579d1d41118e32ab5b0dcfc5ba30d40e7f22d2133e2943051",
+      "texts": {
+        "ko": "실시간 영상을 사용하려면 iOS 또는 Android에서 ChatGPT로 음성 대화를 시작한 다음, 오른쪽 상단의 영상 아이콘을 탭하세요.",
+        "ar": "لاستخدام الفيديو المباشر، ابدأ محادثة صوتية في ChatGPT على iOS أو Android، ثم انقر على أيقونة الفيديو في الزاوية العلوية اليمنى."
+      },
+      "fullText": "To use live video, start a voice conversation in ChatGPT on iOS or Android and tap the video icon in the top right.\n\nOnce the session has started, you can have a conversation with ChatGPT about anything your camera sees.\n\nTurning on video won’t use up your allowance any faster for Plus, Pro, and Business users.",
+      "fullTexts": {
+        "ko": "실시간 영상을 사용하려면 iOS 또는 Android에서 ChatGPT로 음성 대화를 시작한 다음, 오른쪽 상단의 영상 아이콘을 탭하세요.\n\n세션이 시작되면 카메라에 비치는 무엇이든 ChatGPT와 대화할 수 있습니다.\n\nPlus, Pro, Business 사용자는 영상을 켜도 사용 한도를 더 빨리 소진하지 않습니다.",
+        "ar": "لاستخدام الفيديو المباشر، ابدأ محادثة صوتية في ChatGPT على iOS أو Android، ثم انقر على أيقونة الفيديو في الزاوية العلوية اليمنى.\n\nبمجرد بدء الجلسة، يمكنك إجراء محادثة مع ChatGPT حول أي شيء تراه كاميرتك.\n\nلن يؤدي تشغيل الفيديو إلى استهلاك حصتك من الاستخدام بمعدل أسرع لمستخدمي Plus وPro وBusiness."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-19T10:02:38.975Z"
     }
   },
-  "pending": 452,
-  "lastAttemptAt": "2026-12-18T12:38:44.265Z"
+  "pending": 460,
+  "lastAttemptAt": "2026-12-19T10:03:02.791Z"
 }
