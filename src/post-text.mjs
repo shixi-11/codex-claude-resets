@@ -43,6 +43,22 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ const resetDeadline='Reset landing tomorrow by 4pm PST.';
+ if(event?.id==='2134162240869916889'&&event.author==='thsottiaux'&&event.contentHash==='aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955'&&event.excerpt===resetDeadline&&event.fullText==='OK fine. '+resetDeadline+' Merry GPT-6.3 Astra.'){
+  const texts={
+   zh:'重置最迟将于明天下午 4 点（太平洋标准时间）生效。',
+   'zh-Hant':'重置最遲將於明天下午 4 點（太平洋標準時間）生效。',
+   ja:'リセットは明日の午後4時（太平洋標準時）までに反映されます。',
+   ko:'리셋은 내일 오후 4시(태평양 표준시)까지 적용됩니다.',
+   es:'El restablecimiento se aplicará mañana a más tardar a las 4 p. m. (hora estándar del Pacífico).',
+   fr:'La réinitialisation prendra effet demain au plus tard à 16 h (heure normale du Pacifique).',
+   de:'Der Reset tritt morgen bis spätestens 16 Uhr (Pazifische Standardzeit) in Kraft.',
+   ar:'ستتم إعادة تعيين حدود الاستخدام غدًا بحلول الساعة الرابعة مساءً بتوقيت المحيط الهادئ القياسي.',
+  };
+  const intro={zh:'好吧。','zh-Hant':'好吧。',ja:'わかりました。',ko:'좋아요. ',es:'Vale. ',fr:'D’accord. ',de:'Na gut. ',ar:'حسنًا. '};
+  const outro={zh:'祝大家 GPT-6.3 Astra 快乐！','zh-Hant':'祝大家 GPT-6.3 Astra 快樂！',ja:'メリー GPT-6.3 Astra！',ko:'메리 GPT-6.3 Astra!',es:' ¡Feliz GPT-6.3 Astra!',fr:' Joyeux GPT-6.3 Astra !',de:' Frohes GPT-6.3 Astra!',ar:' GPT-6.3 Astra سعيدًا للجميع!'};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:Object.fromEntries(translationLanguages.map(lang=>[lang,intro[lang]+texts[lang]+outro[lang]])),provider:'editorial-review'};
+ }
  if(event?.id==='2117035794678546764'&&event.author==='thsottiaux'&&event.contentHash==='2ce701372e9688500219169fcf0bb23c23b07bcf9c8ade9a05cd5b6b3179b96f'&&event.fullText==='Day 28/ Banked 2/2'&&event.excerpt===event.fullText){
   const texts={zh:'第 28 天 / 已储存 2/2','zh-Hant':'第 28 天 / 已儲存 2/2',ja:'28日目 / ストック済み 2/2',ko:'28일째 / 적립 완료 2/2',es:'Día 28/ Guardado 2/2',fr:'Jour 28/ Mis en réserve 2/2',de:'Tag 28/ Gespeichert 2/2',ar:'اليوم 28/ تم الادخار 2/2'};
   return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};
