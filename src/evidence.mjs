@@ -1,4 +1,4 @@
-import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset} from './announcement-time.mjs';
+import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset, shortResetDeadline} from './announcement-time.mjs';
 // Reviewed original: a public quota reset deadline, not confirmation or plan scope.
 const dec12AnnouncementId = '2131494304573215049';
 const dec12AnnouncementBody = "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 Another fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11. Two reasons to celebrate. Reset lands by 8pm PST. Enjoy.";
@@ -209,7 +209,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   // a reset without claiming execution, eligibility or an exact instant.
   if (author.toLowerCase()==='thsottiaux' && /^Day 23\/ Much requested iCloud Main & Calendar plugins\. Just kidding, today is a reset\. Still much requested though!$/.test(value)) return {kind:'global',state:'announced',reason:'explicit-announcement'};
   // Require a complete, direct official statement with an explicit named offset.
-  if (author.toLowerCase()==='thsottiaux' && shortGlobalReset(text)) return {kind:'global',state:'announced',reason:'explicit-announcement'};
+  if (author.toLowerCase()==='thsottiaux' && (shortGlobalReset(text)||shortResetDeadline(text))) return {kind:'global',state:'announced',reason:'explicit-announcement'};
   // EOD states a deadline but does not establish a timezone or an exact clock time.
   if (author.toLowerCase()==='thsottiaux' && /^Global reset (?:is )?landing by EOD PST time[.!]?(?:\s+Enjoy[.!]?)?$/i.test(value)) return {kind:'global',state:'announced',reason:'explicit-announcement'};
   if (author.toLowerCase()==='thsottiaux' && /^Global reset by (?:EOD|end of (?:the )?day)[.!](?:\s+May the tokens do good things for you[.!])?$/i.test(value)) return {kind:'global',state:'announced',reason:'explicit-announcement'};
@@ -246,7 +246,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
 
 export function evidenceExcerpt(text,source={}) {
   const sentences = text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/);
-  const sentence = isResetCompletionAndNext(text)?sentences.slice(0,2).join(' '):sentences.find(part => /(?:global reset|banked reset|reset usage|reset (?:has|will)|usage.{0,45}(?:improv|less|reduc))/i.test(part)) || sentences.find(part => /reset|usage|quota|limit/i.test(part)) || (needsResetContext(text,source)||isReviewedResetSource(source)||isCacheAllowanceUpdate(text)?text:'');
+  const sentence = isResetCompletionAndNext(text)?sentences.slice(0,2).join(' '):sentences.find(part => /(?:global reset|banked reset|reset usage|reset (?:has|will)|usage.{0,45}(?:improv|less|reduc))/i.test(part)) || sentences.find(part => /reset|usage|quota|limit/i.test(part)) || text;
   const words = sentence.trim().split(/\s+/).filter(Boolean);
   return words.slice(0, 24).join(' ') + (words.length > 24 ? '…' : '');
 }

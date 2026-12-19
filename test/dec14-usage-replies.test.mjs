@@ -29,9 +29,10 @@ test('only the two exact official replies are reclassified as non-reset informat
 });
 
 test('usage replies cannot replace the December 12 completion, set a countdown, or grant a credit',()=>{
- const unrelated=events.filter(e=>!expected.has(e.id));
- const state=items=>syncPlatformState({codex:{},claude:{}},items,Date.parse('2026-12-14T02:00:00Z'));
- const baseline=state(reclassifyEvents(unrelated)),fixed=state(reclassifyEvents(events));
+ const asOf=Date.parse('2026-12-14T02:00:00Z');
+ const snapshot=events.filter(e=>Date.parse(e.publishedAt)<=asOf);
+ const state=items=>syncPlatformState({codex:{},claude:{}},items,asOf);
+ const baseline=state(reclassifyEvents(snapshot.filter(e=>!expected.has(e.id)))),fixed=state(reclassifyEvents(snapshot));
  assert.equal(fixed.codex.latestReset.id,'2131602423676641488');
  for(const platform of ['codex','claude'])
   for(const key of ['latestReset','lastReset','reset','latestGift'])

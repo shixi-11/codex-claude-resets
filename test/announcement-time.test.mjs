@@ -10,3 +10,11 @@ test('no fabricated schedule from missing timezone, invalid hours or truncated c
  for(const text of ['Lands 6pm today.','Lands 18pm PST today.','Lands in 2 hours.'])assert.equal(announcementTime(text,'2026-09-07T19:24:57Z'),null);
  assert.equal(announcementTime('Lands 6pm PST today.','2026-09-07T19:24:57Z',{truncated:true}),null);
 });
+test('a winter Pacific tomorrow-by deadline remains a deadline across the UTC date boundary',()=>{
+ const published='2026-12-19T05:41:43.000Z',author='thsottiaux';
+ const text='OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra. https://t.co/iOBNi47gWr';
+ assert.deepEqual(announcementTime(text,published,{author}),{resetAt:'2026-12-20T00:00:00.000Z',sourceTimezone:'PST',approximate:false,timeBasis:'literal-source-offset',timeKind:'deadline'});
+ assert.equal(announcementTime(text,published,{author,truncated:true}),null);
+ assert.equal(announcementTime(text,published,{author:'OpenAI'}),null);
+ assert.equal(announcementTime('Reset landing today by 4pm PST.',published,{author}),null);
+});
