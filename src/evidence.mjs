@@ -5,7 +5,7 @@ const dec12AnnouncementBody = "Fun fact, 3X usage for GPT-6.3 Astra means that t
 const dec12CompletionId = '2131602423676641488';
 const dec12CompletionBody = 'Happy GPT-6.3 Astra day. Reset landed.';
 const isDec12Completion = (text, {id,author}={}) => id===dec12CompletionId && author?.toLowerCase()==='thsottiaux' && (text===dec12CompletionBody || text===dec12CompletionBody+' https://t.co/OX5wriCWkq');
-export const RULES_VERSION = '1.4.35';
+export const RULES_VERSION = '1.4.36';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -74,6 +74,11 @@ export function isRelevant(text, {author = ''} = {}) {
   if (/\bAPI\b/i.test(value) && /\b(?:dashboard|analytics)\b/i.test(value) &&
       !/\b(?:reset\w*|increas\w*|decreas\w*|doubl\w*|tripl\w*|rais\w*|reduc\w*|lower\w*|higher|lift\w*|remov\w*|chang\w*|grant\w*|credit\w*|restor\w*|replenish\w*|unlimited|extra|more|less)\b|\b\d+(?:\.\d+)?(?:x|%)/i.test(value)) {
     quotaText = value.replace(/\b(?:check|monitor|track|view|inspect)\s+(?:(?:your|the|current)\s+)*(?:(?:usage|rate|weekly|daily|subscription)\s+(?:limits?|quotas?|allowance)|quotas?|allowance|weekly usage)\b/gi, '');
+  }
+  // The mobile camera tutorial says video consumption is unchanged. Only
+  // ignore that clause; any independent quota change still qualifies.
+  if (author.toLowerCase()==='openai') {
+    quotaText = quotaText.replace(/\bTurning on video won['’]t use up your allowance any faster\b/gi, '');
   }
   return /\b(?:usage|rate|weekly|daily|5.hour|5h|subscription)\s+(?:limits?|quotas?|allowance|allocation)\b|\b(?:weekly|subscription)\s+usage\b|\busage\b.{0,60}\b(?:subscription|allocation|allowance)\b|\b(?:quota|allowance)\b|\b(?:codex|claude(?: code)?)(?:'s)?\s+(?:(?:weekly|usage|rate)\s+)?limits?\b|\b(?:usage consumption|usage optimizations)\b/i.test(quotaText);
 }

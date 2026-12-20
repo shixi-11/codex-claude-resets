@@ -4145,21 +4145,6 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-19T10:02:35.824Z"
-    },
-    "2133960985832759588": {
-      "excerpt": "To use live video, start a voice conversation in ChatGPT on iOS or Android and tap the video icon in the top right. Once…",
-      "contentHash": "edcb36e0e67b6dd579d1d41118e32ab5b0dcfc5ba30d40e7f22d2133e2943051",
-      "texts": {
-        "ko": "실시간 영상을 사용하려면 iOS 또는 Android에서 ChatGPT로 음성 대화를 시작한 다음, 오른쪽 상단의 영상 아이콘을 탭하세요.",
-        "ar": "لاستخدام الفيديو المباشر، ابدأ محادثة صوتية في ChatGPT على iOS أو Android، ثم انقر على أيقونة الفيديو في الزاوية العلوية اليمنى."
-      },
-      "fullText": "To use live video, start a voice conversation in ChatGPT on iOS or Android and tap the video icon in the top right.\n\nOnce the session has started, you can have a conversation with ChatGPT about anything your camera sees.\n\nTurning on video won’t use up your allowance any faster for Plus, Pro, and Business users.",
-      "fullTexts": {
-        "ko": "실시간 영상을 사용하려면 iOS 또는 Android에서 ChatGPT로 음성 대화를 시작한 다음, 오른쪽 상단의 영상 아이콘을 탭하세요.\n\n세션이 시작되면 카메라에 비치는 무엇이든 ChatGPT와 대화할 수 있습니다.\n\nPlus, Pro, Business 사용자는 영상을 켜도 사용 한도를 더 빨리 소진하지 않습니다.",
-        "ar": "لاستخدام الفيديو المباشر، ابدأ محادثة صوتية في ChatGPT على iOS أو Android، ثم انقر على أيقونة الفيديو في الزاوية العلوية اليمنى.\n\nبمجرد بدء الجلسة، يمكنك إجراء محادثة مع ChatGPT حول أي شيء تراه كاميرتك.\n\nلن يؤدي تشغيل الفيديو إلى استهلاك حصتك من الاستخدام بمعدل أسرع لمستخدمي Plus وPro وBusiness."
-      },
-      "provider": "FxEmbed",
-      "translatedAt": "2026-12-19T10:02:38.975Z"
     }
   },
   "pending": 460,
