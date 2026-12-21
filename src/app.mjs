@@ -22,13 +22,17 @@ document.querySelector('[data-share]')?.addEventListener('click',async()=>{try{i
 import { offerStatus } from './reset-status.mjs';
 import { platformCopy } from './platform-copy.mjs';
 const platformData = pageData.platforms;
-const publicTick = () => document.querySelectorAll('[data-offer-platform]').forEach(card => {
+const publicTick = () => {
+ const now=Date.now();
+ document.querySelectorAll('[data-holiday-ends]').forEach(item=>{item.hidden=now>=Date.parse(item.dataset.holidayEnds);});
+ document.querySelectorAll('[data-offer-platform]').forEach(card => {
   const copy = platformCopy[lang];
-  const offer = platformData[card.dataset.offerPlatform].gifts[0];
+  const offer = platformData[card.dataset.offerPlatform].gifts.find(g=>!g.offerId);
   const offerLabel = card.querySelector('[data-offer-status]');
   if(offerLabel){let status=offerStatus(offer);if(status==="active"&&platformData[card.dataset.offerPlatform].promotionHealth?.state!=="fresh")status="stale";offerLabel.hidden=status==='active';offerLabel.textContent=status==='active'?'':status==='expired'?copy.expired:copy.staleOffer;card.querySelector('[data-offer]').dataset.state=status;}
 
-});
+ });
+};
 publicTick();setInterval(publicTick,1000);
 
 document.querySelectorAll('[data-platform-filter]').forEach(button=>button.addEventListener('click',()=>{activePlatform=button.dataset.platformFilter;limit=3;document.querySelectorAll('[data-platform-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));filter();}));

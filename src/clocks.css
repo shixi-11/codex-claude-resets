@@ -58,3 +58,4 @@
 .platform-card:not([data-clock-state=announced]) .station-art{margin-inline-start:auto}
 
 .credit-availability{font-size:11px;line-height:1.65;color:#667168;margin:8px 0 0}.badge.expired{background:#f1e7d4;color:#70521f}[data-credit-state=expired]{color:#70521f}
+.offer-holiday{padding:0 0 15px;margin:0 0 15px;border-bottom:1px solid #e5eadb}.offer-holiday .offer-source{display:inline-flex;margin-top:10px}.offer-holiday[hidden]{display:none}
