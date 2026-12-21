@@ -4152,8 +4152,35 @@
       "texts": {},
       "fullText": "Back to 100%. What will you do this weekend?",
       "fullTexts": {}
+    },
+    "2135101202266481127": {
+      "excerpt": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT.",
+      "contentHash": "7137e99185b3d6b5e540b1c9c1f2924f4b6f6c3e23ba6d934d7407519598980a",
+      "texts": {
+        "zh-Hant": "最後一件事：為迎接假期，我們將在符合資格的付費方案中，將使用量上限提高至最高 2 倍，優惠至 1 月 3 日太平洋時間下午 4 點止。",
+        "zh": "最后一件事：为迎接假期，我们将在符合条件的付费套餐中将使用额度最高提升至原来的 2 倍，直至 1 月 3 日太平洋时间下午 4 点。",
+        "ja": "最後にもう1点：年末年始の期間中、対象の有料プランでは、1月3日午後4時（太平洋時間）まで利用上限を最大2倍に引き上げます。",
+        "ko": "연휴 기간 동안 1월 3일 오후 4시(태평양 시간)까지 대상 유료 요금제의 사용 한도를 최대 2배로 늘립니다.",
+        "es": "Una última cosa: por las fiestas, estamos aumentando los límites de uso hasta 2 veces en los planes de pago elegibles hasta el 3 de enero a las 16:00 PT.",
+        "fr": "Une dernière chose : pour les fêtes, nous augmentons les limites d’utilisation jusqu’à 2x sur les abonnements payants éligibles jusqu’au 3 janvier à 16 h PT.",
+        "de": "Noch eine letzte Sache: Zu den Feiertagen erhöhen wir die Nutzungslimits für berechtigte kostenpflichtige Tarife bis zum 3.",
+        "ar": "شيء أخير: بمناسبة العطلات، نرفع حدود الاستخدام إلى الضعف على الخطط المدفوعة المؤهلة حتى 3 يناير، الساعة 4 مساءً بتوقيت المحيط الهادئ."
+      },
+      "fullText": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT. Details and terms below.",
+      "fullTexts": {
+        "zh-Hant": "最後一件事：為迎接假期，我們將在符合資格的付費方案中，將使用量上限提高至最高 2 倍，優惠至 1 月 3 日太平洋時間下午 4 點止。詳情與條款如下。https://x.com/ClaudeDevs/status/2135099285721289000?a=6Za1y3EQqGqleUfpr3w&s=20",
+        "zh": "最后一件事：为迎接假期，我们将在符合条件的付费套餐中将使用额度最高提升至原来的 2 倍，直至 1 月 3 日太平洋时间下午 4 点。详情和条款见下方。https://x.com/ClaudeDevs/status/2135099285721289000?a=6Za1y3EQqGqleUfpr3w&s=20",
+        "ja": "最後にもう1点：年末年始の期間中、対象の有料プランでは、1月3日午後4時（太平洋時間）まで利用上限を最大2倍に引き上げます。詳細と利用規約は以下をご覧ください。https://x.com/ClaudeDevs/status/2135099285721289000?a=6Za1y3EQqGqleUfpr3w&s=20",
+        "ko": "마지막으로 한 가지 안내드립니다. 연휴 기간 동안 1월 3일 오후 4시(태평양 시간)까지 대상 유료 요금제의 사용 한도를 최대 2배로 늘립니다. 자세한 내용과 이용 약관은 아래를 참고해 주세요. https://x.com/ClaudeDevs/status/2135099285721289000?a=6Za1y3EQqGqleUfpr3w&s=20",
+        "es": "Una última cosa: por las fiestas, estamos aumentando los límites de uso hasta 2 veces en los planes de pago elegibles hasta el 3 de enero a las 16:00 PT. Detalles y condiciones a continuación. https://x.com/ClaudeDevs/status/2135099285721289000?a=6Za1y3EQqGqleUfpr3w&s=20",
+        "fr": "Une dernière chose : pour les fêtes, nous augmentons les limites d’utilisation jusqu’à 2x sur les abonnements payants éligibles jusqu’au 3 janvier à 16 h PT. Détails et conditions ci-dessous. https://x.com/ClaudeDevs/status/2135099285721289000?a=6Za1y3EQqGqleUfpr3w&s=20",
+        "de": "Noch eine letzte Sache: Zu den Feiertagen erhöhen wir die Nutzungslimits für berechtigte kostenpflichtige Tarife bis zum 3. Januar um bis zu 2x. Details und Bedingungen unten. https://x.com/ClaudeDevs/status/2135099285721289000?a=6Za1y3EQqGqleUfpr3w&s=20",
+        "ar": "شيء أخير: بمناسبة العطلات، نرفع حدود الاستخدام إلى الضعف على الخطط المدفوعة المؤهلة حتى 3 يناير، الساعة 4 مساءً بتوقيت المحيط الهادئ. التفاصيل والشروط أدناه. https://x.com/ClaudeDevs/status/2135099285721289000?a=6Za1y3EQqGqleUfpr3w&s=20"
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-21T20:08:43.845Z"
     }
   },
   "pending": 462,
-  "lastAttemptAt": "2026-12-21T17:54:12.458Z"
+  "lastAttemptAt": "2026-12-21T20:09:00.121Z"
 }
