@@ -38,12 +38,27 @@ test('saved completion closes deadline without inventing reset time or scope, an
  for(const p of [{resetAt:done.publishedAt},{eligiblePlans:['Pro']},{nextResetNotice:'tomorrow-eod'},{contentHash:'0'.repeat(64)}])assert.throws(()=>validateEvent({...done,...p}));
 });
 
-test('context retrieval failure cannot drop the already verified matching completion',()=>{
- const done=records.find(x=>x.id===e.id);
- const {resetContext,...base}=done;
- const fullText=body+' https://t.co/gjEoQM5ZWq';
- const fresh={...base,kind:'signal',state:'unconfirmed',reason:'ambiguous',verifiedAt:'2026-12-21T04:00:00.000Z',fullText,contentHash:createHash('sha256').update(fullText).digest('hex')};
- assert.deepEqual(mergeEvents([done],[fresh]),[done]);
- const changed={...fresh,fullText:body+' Correction.'};
- assert.equal(mergeEvents([done],[changed])[0].state,'unconfirmed');
+// Keep the ordering in this fixture independent of live collector refreshes.
+const reviewedCompletion={
+ ...records.find(x=>x.id===e.id),
+ verifiedAt:'2026-12-21T04:30:00.000Z',
+};
+function completionWithoutContext(fullText,verifiedAt='2026-12-21T04:31:00.000Z'){
+ const {resetContext,...base}=reviewedCompletion;
+ return {...base,kind:'signal',state:'unconfirmed',reason:'ambiguous',verifiedAt,fullText,contentHash:createHash('sha256').update(fullText).digest('hex')};
+}
+
+test('newer matching completion without quote context preserves the verified record',()=>{
+ const fresh=completionWithoutContext(body+' https://t.co/gjEoQM5ZWq');
+ assert.deepEqual(mergeEvents([reviewedCompletion],[fresh]),[reviewedCompletion]);
+});
+
+test('newer changed wording without context cannot inherit confirmation',()=>{
+ const changed=completionWithoutContext(body+' Correction.');
+ assert.deepEqual(mergeEvents([reviewedCompletion],[changed]),[changed]);
+});
+
+test('older changed wording cannot replace the verified completion',()=>{
+ const stale=completionWithoutContext(body+' Correction.','2026-12-21T04:00:00.000Z');
+ assert.deepEqual(mergeEvents([reviewedCompletion],[stale]),[reviewedCompletion]);
 });
