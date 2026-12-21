@@ -177,6 +177,26 @@
         "scope": "Claude Code weekly limits",
         "permanent": true,
         "isResetCard": false
+      },
+      {
+        "type": "holiday-usage-promotion",
+        "offerId": "claude-holiday-2026-half-rate",
+        "sourceUrl": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+        "verifiedAt": "2026-12-21T20:00:21.751Z",
+        "startsAt": "2026-12-21T19:00:00.000Z",
+        "eligibilityCutoff": "2026-12-21T18:00:00.000Z",
+        "endsAt": "2027-01-04T00:00:00.000Z",
+        "isResetCard": false
+      },
+      {
+        "type": "holiday-manual-reset",
+        "offerId": "claude-holiday-2026-manual-reset",
+        "sourceUrl": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+        "verifiedAt": "2026-12-21T20:00:21.751Z",
+        "startsAt": "2026-12-21T19:00:00.000Z",
+        "eligibilityCutoff": "2026-12-21T18:00:00.000Z",
+        "endsAt": "2026-12-25T07:59:00.000Z",
+        "isResetCard": true
       }
     ],
     "trackingState": "partial-coverage",

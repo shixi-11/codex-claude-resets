@@ -1,0 +1,25 @@
+import {escapeHtml as e} from './shared.mjs';
+import {platformCopy} from './platform-copy.mjs';
+import {visitorCopy} from './visitor-copy.mjs';
+
+const copy={
+ en:['Holiday usage counts half as fast','On eligible Pro, Max, Ultra, Team and seat-based Enterprise plans, only new usage counts at half rate. No automatic reset. Applies to Claude and Claude Code, not API or usage credits. Only accounts or organizations created before the cutoff qualify.','One free manual reset','Most eligible plans or seats that started before the cutoff qualify. If available, use it in Settings → Usage. It clears eligible usage without moving your usual reset times.','Eligibility cutoff'],
+ zh:['假期用量按一半计入','符合条件的 Pro、Max、Ultra、Team 和按席位计费的 Enterprise，新用量按一半计入额度。不会自动重置。适用于 Claude 和 Claude Code，不含 API 或用量积分。账号或组织须在资格截止前创建。','一次免费手动重置','多数在截止前开通的合资格套餐或席位可获赠。若已到账，可到「设置 → 用量」使用；这不会改变平时的重置时间。','资格截止'],
+ 'zh-Hant':['假期用量按一半計入','符合資格的 Pro、Max、Ultra、Team 和按席位計費的 Enterprise，新用量按一半計入額度。不會自動重設。適用於 Claude 和 Claude Code，不含 API 或用量點數。帳號或組織須在資格截止前建立。','一次免費手動重設','多數在截止前開通的合資格方案或席位可獲贈。若已入帳，可在「設定 → 用量」使用；這不會改變平時的重設時間。','資格截止'],
+ ja:['ホリデー期間の使用量は半分として計算','対象の Pro、Max、Ultra、Team、席数課金の Enterprise では、新たな使用量が半分として計算されます。自動リセットはありません。Claude と Claude Code が対象で、API と使用量クレジットは対象外です。アカウントまたは組織は締切前の作成が条件です。','無料の手動リセット1回','期限前に開始した対象プランや席の多くに付与されます。利用可能なら「設定 → 使用量」から適用できます。通常のリセット時刻は変わりません。','対象判定の締切'],
+ ko:['연말 프로모션: 사용량 절반만 차감','대상 Pro, Max, Ultra, Team 및 좌석 기반 Enterprise 요금제의 신규 사용량만 절반으로 집계됩니다. 자동 초기화는 없습니다. Claude와 Claude Code에 적용되며 API와 사용량 크레딧은 제외됩니다. 계정 또는 조직이 기준 시각 전에 생성되어야 합니다.','무료 수동 초기화 1회','마감 전에 시작된 대상 요금제나 좌석은 대부분 받을 수 있습니다. 제공된 경우 설정 → 사용량에서 사용하세요. 정기 초기화 시각은 바뀌지 않습니다.','자격 기준 시각'],
+ es:['El uso nuevo cuenta por la mitad durante las fiestas','En los planes Pro, Max, Ultra, Team y Enterprise por plazas que cumplan los requisitos, solo el uso nuevo cuenta por la mitad. No hay restablecimiento automático. Se aplica a Claude y Claude Code, no a la API ni a los créditos de uso. La cuenta u organización debe haberse creado antes de la fecha de corte.','Un restablecimiento manual gratuito','La mayoría de los planes o plazas elegibles activados antes de la fecha de corte lo reciben. Si está disponible, úsalo en Configuración → Uso. No cambia tu horario habitual de restablecimiento.','Fecha de corte'],
+ fr:['Pendant les fêtes, le nouvel usage compte pour moitié','Pour les offres éligibles Pro, Max, Ultra, Team et Enterprise par siège, seul le nouvel usage compte pour moitié. Pas de réinitialisation automatique. Valable sur Claude et Claude Code, hors API et crédits d’utilisation. Le compte ou l’organisation doit avoir été créé avant la date limite.','Une réinitialisation manuelle gratuite','La plupart des offres ou sièges éligibles activés avant la date limite en bénéficient. Si elle est disponible, utilisez-la dans Paramètres → Utilisation. Vos échéances habituelles ne changent pas.','Date limite d’éligibilité'],
+ de:['Neue Nutzung zählt über die Feiertage nur halb','Bei berechtigten Pro-, Max-, Ultra-, Team- und sitzbasierten Enterprise-Tarifen zählt nur neue Nutzung halb. Es gibt keinen automatischen Reset. Das gilt für Claude und Claude Code, nicht für API oder Nutzungsguthaben. Konto oder Organisation müssen vor dem Stichtag erstellt worden sein.','Ein kostenloser manueller Reset','Die meisten berechtigten Tarife oder Plätze, die vor dem Stichtag aktiviert wurden, erhalten einen Reset. Falls verfügbar, lässt er sich unter Einstellungen → Nutzung einlösen. Die regulären Reset-Zeiten bleiben gleich.','Stichtag für die Berechtigung'],
+ ar:['يُحتسب الاستخدام الجديد بالنصف خلال العطلات','يُحتسب الاستخدام الجديد بالنصف على خطط Pro وMax وUltra وTeam وEnterprise المؤهلة التي تُحاسَب حسب المقاعد. لا تُعاد تهيئة الحدود تلقائيًا. يسري العرض على Claude وClaude Code لا على API أو أرصدة الاستخدام. يجب أن يكون الحساب أو المؤسسة قد أُنشئ قبل الموعد المحدد.','إعادة ضبط يدوية مجانية لمرة واحدة','تحصل عليها معظم الخطط أو المقاعد المؤهلة التي بدأت قبل الموعد المحدد. إن كانت متاحة، استخدمها من الإعدادات ← الاستخدام. لا تتغير مواعيد إعادة الضبط المعتادة.','الموعد المحدد للأهلية'],
+};
+
+export function claudeHolidayOffers(gifts,lang,now){
+ const [boost,boostDetail,reset,resetDetail,cutoff]=copy[lang];
+ const time=at=>`<time datetime="${e(at)}">${e(at)}</time>`;
+ return [['holiday-manual-reset',reset,resetDetail],['holiday-usage-promotion',boost,boostDetail]].map(([type,title,detail])=>{
+  const gift=gifts.find(g=>g.type===type);
+  if(!gift||!(Date.parse(gift.startsAt)<=now&&now<Date.parse(gift.endsAt)))return '';
+  return `<section class="offer-holiday" data-holiday-ends="${e(gift.endsAt)}"><h4 class="offer-title">${e(title)}</h4><p class="offer-meaning">${e(detail)}</p><dl class="offer-facts"><div><dt>${e(cutoff)}</dt><dd>${time(gift.eligibilityCutoff)}</dd></div><div><dt>${e(visitorCopy[lang].ends)}</dt><dd>${time(gift.endsAt)}</dd></div></dl><a class="offer-source" href="${e(gift.sourceUrl)}" target="_blank" rel="noopener noreferrer">${e(platformCopy[lang].source)} ↗</a></section>`;
+ }).join('');
+}

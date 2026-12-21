@@ -3,7 +3,7 @@ import { currentClaudePromotion, claudeHelpText } from '../src/claude-promotion.
 const file = new URL('../data/platforms.json',import.meta.url);
 const data = JSON.parse(await readFile(file,'utf8'));
 const at = new Date().toISOString();
-const promotion = data.claude.gifts.find(g=>g.type==='usage-promotion');
+const promotion = data.claude.gifts.find(g=>g.type==='usage-promotion' && g.sourceUrl?.includes('/15910845-'));
 try {
   const response = await fetch(promotion.sourceUrl,{signal:AbortSignal.timeout(20000)});
   if(!response.ok) throw new Error(`Official help center HTTP ${response.status}`);
