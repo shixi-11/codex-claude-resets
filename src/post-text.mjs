@@ -1,3 +1,4 @@
+import {dec19Completion} from './evidence.mjs';
 import {escapeHtml as e} from './shared.mjs';
 
 export const translationLanguages=['zh','zh-Hant','ja','ko','es','fr','de','ar'];
@@ -43,6 +44,17 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ if(event?.id===dec19Completion.id && event.author===dec19Completion.author &&
+    event.excerpt==='Back to 100%.' &&
+    ((event.fullText===dec19Completion.body && event.contentHash===dec19Completion.bodyHash) ||
+     (event.fullText===dec19Completion.body+dec19Completion.quoteSuffix && event.contentHash===dec19Completion.quoteBodyHash))){
+  const texts={
+   zh:'恢复到 100% 了。','zh-Hant':'恢復到 100% 了。',ja:'100%に戻りました。',ko:'100%로 돌아왔어요.',
+   es:'De vuelta al 100 %.',fr:'De retour à 100 %.',de:'Wieder bei 100 %.',ar:'عادت إلى 100٪.',
+  };
+  const outro={zh:'这个周末你打算做什么？','zh-Hant':'這個週末你打算做什麼？',ja:'今週末は何をしますか？',ko:'이번 주말에 뭐 하실 건가요?',es:' ¿Qué vas a hacer este fin de semana?',fr:' Qu’allez-vous faire ce week-end ?',de:' Was machst du dieses Wochenende?',ar:' ماذا ستفعل في عطلة نهاية الأسبوع؟'};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:Object.fromEntries(translationLanguages.map(lang=>[lang,texts[lang]+outro[lang]])),provider:'editorial-review'};
+ }
  const resetDeadline='Reset landing tomorrow by 4pm PST.';
  if(event?.id==='2134162240869916889'&&event.author==='thsottiaux'&&event.contentHash==='aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955'&&event.excerpt===resetDeadline&&event.fullText==='OK fine. '+resetDeadline+' Merry GPT-6.3 Astra.'){
   const texts={

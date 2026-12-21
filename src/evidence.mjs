@@ -5,7 +5,21 @@ const dec12AnnouncementBody = "Fun fact, 3X usage for GPT-6.3 Astra means that t
 const dec12CompletionId = '2131602423676641488';
 const dec12CompletionBody = 'Happy GPT-6.3 Astra day. Reset landed.';
 const isDec12Completion = (text, {id,author}={}) => id===dec12CompletionId && author?.toLowerCase()==='thsottiaux' && (text===dec12CompletionBody || text===dec12CompletionBody+' https://t.co/OX5wriCWkq');
-export const RULES_VERSION = '1.4.36';
+// The short completion has no reset keyword. Accept only this exact post and the
+// confirmed quote of the original deadline, not similar posts or a new rollout.
+export const dec19Completion = {
+  id:'2134413765903069224', author:'thsottiaux', publishedAt:'2026-12-19T22:21:11.938Z',
+  body:'Back to 100%. What will you do this weekend?',
+  quoteSuffix:' https://t.co/gjEoQM5ZWq',
+  bodyHash:'fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed', quoteBodyHash:'9d9564bda5cebbb153d120ec9278924a12fe7ec4ca0bef7e114004d2f5b64abe',
+  announcementId:'2134162240869916889',
+  announcementBody:'OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.',
+  announcementHash:'aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955',
+};
+const isDec19Completion = (text,{id,author}={}) =>
+  id===dec19Completion.id && author?.toLowerCase()===dec19Completion.author &&
+  (text===dec19Completion.body || text===dec19Completion.body+dec19Completion.quoteSuffix);
+export const RULES_VERSION = '1.4.37';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -106,7 +120,7 @@ export const reviewedResetAnnouncement = ({text='',...source}={}) => source.auth
 export const isLinkedPropagation = text => /^It is (?:all|fully) propagated[.!](?:\s+Enjoy some mad codexing tomorrow[.!])?(?:\s+Fun week ahead(?: too)?[.!])?$/i.test(text.trim());
 // A single official quote can close one cycle and announce the next.
 export const isResetCompletionAndNext = text => /^Took a while longer to propagate, but all done\. Tomorrow, we reset again\. Will just say that it will (?:be by|by by) EOD and not a specific time to give a little more flexibility\.$/i.test(text.replace(/\s+/g,' ').trim());
-export const needsResetContext = (text,source={}) => isDec12Completion(text,source) || isResetCompletionAndNext(text) || isResetTiming(text) || isLinkedPropagation(text) || /^(?:What would you like with your side of reset\?\s+It's done[.!]?|Done and dusted[.!]?|And it's done\. See you tomorrow for some good news\.)$/i.test(text.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim()) || !!reviewedResetAnnouncement({...source,text});
+export const needsResetContext = (text,source={}) => isDec19Completion(text,source) || isDec12Completion(text,source) || isResetCompletionAndNext(text) || isResetTiming(text) || isLinkedPropagation(text) || /^(?:What would you like with your side of reset\?\s+It's done[.!]?|Done and dusted[.!]?|And it's done\. See you tomorrow for some good news\.)$/i.test(text.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim()) || !!reviewedResetAnnouncement({...source,text});
 // Relay raw text retains a trailing media shortlink removed by the official embed.
 const resetDaySignal = text => /^(?:The reports of my reset button being lost are greatly exaggerated\s+)?Day \d+\/\s*(?:Reset|Le limit reset|Rest (?:and|&) reset)[.!]?$/i.test(text.replace(/\s+https:\/\/t\.co\/[A-Za-z0-9]+\s*$/,'').trim());
 export function validResetContext(context,author,publishedAt,{allowDaySignal=false,allowBanked=false,depth=0}={}) {
@@ -158,6 +172,13 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
     classify(resetContext.fullText||'',{id:resetContext.id,author:resetContext.author,publishedAt:resetContext.publishedAt}).reason==='reviewed-reset-deadline' &&
     validResetContext(resetContext,author,publishedAt)
     ? {kind:'global',state:'reported',reason:'reviewed-deadline-completion'} : unknown;
+  if (isDec19Completion(text,{id,author})) return publishedAt===dec19Completion.publishedAt &&
+    resetContext?.id===dec19Completion.announcementId &&
+    resetContext.fullText?.replace(/\s+https:\/\/t\.co\/[A-Za-z0-9]+$/,'')===dec19Completion.announcementBody &&
+    (resetContext.relationProvenance!=='x-web' || resetContext.contentHash===dec19Completion.announcementHash) &&
+    resetContext.relation==='quote' && ['x-web','fxembed'].includes(resetContext.relationProvenance) &&
+    validResetContext(resetContext,author,publishedAt)
+    ? {kind:'global',state:'reported',reason:'reviewed-dec19-completion'} : unknown;
   if (isDec3Completion(text,{id,author,publishedAt})) return {kind:'global',state:'reported',reason:'reviewed-standalone-completion'};
   if (isBankedOnline({id,author,fullText:text,truncated}) && publishedAt===bankedOnline.publishedAt) return {kind:'banked',state:'reported',reason:'reviewed-bank-online'};
   if (isBankedActivation({id,author,fullText:text,truncated})) return {kind:'banked',state:'announced',reason:'reviewed-bank-rollout'};
@@ -250,6 +271,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
 }
 
 export function evidenceExcerpt(text,source={}) {
+  if (isDec19Completion(text,source)) return 'Back to 100%.';
   const sentences = text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/);
   const sentence = isResetCompletionAndNext(text)?sentences.slice(0,2).join(' '):sentences.find(part => /(?:global reset|banked reset|reset usage|reset (?:has|will)|usage.{0,45}(?:improv|less|reduc))/i.test(part)) || sentences.find(part => /reset|usage|quota|limit/i.test(part)) || text;
   const words = sentence.trim().split(/\s+/).filter(Boolean);
@@ -283,6 +305,14 @@ export function validateEvent(event) {
   if (event.reason==='reviewed-bank-grant' && (event.kind!=='banked' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-bank-grant')) throw new Error('Bank grant needs its pinned source and verified editorial context');
   if (event.reason==='reviewed-completion' && (event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-completion')) throw new Error('Reviewed completion needs its pinned source and verified editorial context');
   if (event.reason==='reviewed-deadline-completion' && (event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).reason!==event.reason || event.resetAt!=null || event.eligiblePlans!==undefined || event.nextResetNotice!==undefined)) throw new Error('Deadline completion needs the reviewed quote without timing, scope or a next notice');
+  if ((event.id===dec19Completion.id && event.state==='reported') || event.reason==='reviewed-dec19-completion') {
+    const hash=event.fullText===dec19Completion.body?dec19Completion.bodyHash:dec19Completion.quoteBodyHash;
+    if(event.reason!=='reviewed-dec19-completion' || event.kind!=='global' || event.state!=='reported' ||
+       classify(event.fullText||'',event).reason!==event.reason || event.contentHash!==hash ||
+       event.resetAt!=null || event.eligiblePlans!==undefined || event.nextResetNotice!==undefined) {
+      throw new Error('December 19 completion needs the verified quote without time or eligibility claims');
+    }
+  }
   if (event.reason==='reviewed-standalone-completion' && (event.kind!=='global' || event.state!=='reported' || event.truncated || !isDec3Completion(event.fullText,event) || event.contentHash!==dec3Completion.hash || !['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance) || event.resetAt!=null || event.eligiblePlans!==undefined || event.resetContext!==undefined)) throw new Error('Standalone completion needs its exact reviewed source without timing, scope or a formal post relation');
   return true;
 }
@@ -295,6 +325,9 @@ export function mergeEvents(existing, incoming) {
     if(previous&&Date.parse(previous.verifiedAt)>Date.parse(event.verifiedAt))continue;
     // An unavailable or shorter embed must not overwrite already reviewed complete evidence.
     if (previous && !previous.truncated && event.truncated) continue;
+    // The same complete wording with or without its quote URL is not a retraction.
+    if (previous?.reason==='reviewed-dec19-completion' && event.state==='unconfirmed' &&
+        !event.resetContext && isDec19Completion(event.fullText,event)) continue;
     records.set(event.id, event);
   }
   return [...records.values()].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
