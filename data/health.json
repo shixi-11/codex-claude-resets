@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-21T01:33:33.241Z",
-  "lastSuccessAt": "2026-12-21T01:33:33.241Z",
-  "discoveryAt": "2026-12-21T01:33:33.241Z",
+  "lastAttemptAt": "2026-12-21T03:07:58.660Z",
+  "lastSuccessAt": "2026-12-21T03:07:58.660Z",
+  "discoveryAt": "2026-12-21T03:07:58.660Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -91,7 +91,7 @@
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 5,
+      "checked": 6,
       "failed": 0
     }
   ],
@@ -99,9 +99,9 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-21T01:33:33.241Z",
+      "lastAttemptAt": "2026-12-21T03:07:58.660Z",
       "status": "ok",
-      "checked": 4,
+      "checked": 5,
       "failed": 0,
       "discovered": 41,
       "authors": [
@@ -118,10 +118,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-21T01:33:33.241Z"
+      "lastSuccessAt": "2026-12-21T03:07:58.660Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-21T01:33:33.241Z",
+      "lastAttemptAt": "2026-12-21T03:07:58.660Z",
       "status": "ok",
       "checked": 1,
       "failed": 0,
@@ -140,7 +140,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-21T01:33:33.241Z"
+      "lastSuccessAt": "2026-12-21T03:07:58.660Z"
     }
   }
 }

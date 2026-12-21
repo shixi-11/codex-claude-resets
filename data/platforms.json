@@ -18,26 +18,26 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2134413765903069224",
       "publishedAt": "2026-12-19T22:21:11.938Z",
-      "verifiedAt": "2026-12-21T03:00:35.000Z",
+      "verifiedAt": "2026-12-21T03:07:58.660Z",
       "excerpt": "Back to 100%.",
       "fullText": "Back to 100%. What will you do this weekend?",
       "truncated": false,
-      "provenance": "manual-primary",
-      "rulesVersion": "1.4.37",
-      "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed",
+      "provenance": "x-oembed",
       "resetContext": {
         "id": "2134162240869916889",
         "author": "thsottiaux",
         "sourceUrl": "https://x.com/thsottiaux/status/2134162240869916889",
-        "publishedAt": "2026-12-19T05:41:43.697Z",
-        "verifiedAt": "2026-12-21T01:33:33.241Z",
-        "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955",
         "fullText": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.",
+        "publishedAt": "2026-12-19T05:41:43.697Z",
+        "verifiedAt": "2026-12-21T03:07:58.660Z",
         "truncated": false,
         "provenance": "x-oembed",
         "relation": "quote",
-        "relationProvenance": "x-web"
-      }
+        "relationProvenance": "fxembed",
+        "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
+      },
+      "rulesVersion": "1.4.37",
+      "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "lastReset": {
       "id": "2134413765903069224",
@@ -48,26 +48,26 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2134413765903069224",
       "publishedAt": "2026-12-19T22:21:11.938Z",
-      "verifiedAt": "2026-12-21T03:00:35.000Z",
+      "verifiedAt": "2026-12-21T03:07:58.660Z",
       "excerpt": "Back to 100%.",
       "fullText": "Back to 100%. What will you do this weekend?",
       "truncated": false,
-      "provenance": "manual-primary",
-      "rulesVersion": "1.4.37",
-      "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed",
+      "provenance": "x-oembed",
       "resetContext": {
         "id": "2134162240869916889",
         "author": "thsottiaux",
         "sourceUrl": "https://x.com/thsottiaux/status/2134162240869916889",
-        "publishedAt": "2026-12-19T05:41:43.697Z",
-        "verifiedAt": "2026-12-21T01:33:33.241Z",
-        "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955",
         "fullText": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.",
+        "publishedAt": "2026-12-19T05:41:43.697Z",
+        "verifiedAt": "2026-12-21T03:07:58.660Z",
         "truncated": false,
         "provenance": "x-oembed",
         "relation": "quote",
-        "relationProvenance": "x-web"
-      }
+        "relationProvenance": "fxembed",
+        "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
+      },
+      "rulesVersion": "1.4.37",
+      "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "discoveryMode": "profile-relay",
     "latestGift": {
@@ -96,26 +96,26 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2134413765903069224",
       "publishedAt": "2026-12-19T22:21:11.938Z",
-      "verifiedAt": "2026-12-21T03:00:35.000Z",
+      "verifiedAt": "2026-12-21T03:07:58.660Z",
       "excerpt": "Back to 100%.",
       "fullText": "Back to 100%. What will you do this weekend?",
       "truncated": false,
-      "provenance": "manual-primary",
-      "rulesVersion": "1.4.37",
-      "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed",
+      "provenance": "x-oembed",
       "resetContext": {
         "id": "2134162240869916889",
         "author": "thsottiaux",
         "sourceUrl": "https://x.com/thsottiaux/status/2134162240869916889",
-        "publishedAt": "2026-12-19T05:41:43.697Z",
-        "verifiedAt": "2026-12-21T01:33:33.241Z",
-        "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955",
         "fullText": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.",
+        "publishedAt": "2026-12-19T05:41:43.697Z",
+        "verifiedAt": "2026-12-21T03:07:58.660Z",
         "truncated": false,
         "provenance": "x-oembed",
         "relation": "quote",
-        "relationProvenance": "x-web"
-      }
+        "relationProvenance": "fxembed",
+        "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
+      },
+      "rulesVersion": "1.4.37",
+      "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "accountReports": [
       {
@@ -163,7 +163,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-21T01:33:44.817Z",
+        "verifiedAt": "2026-12-21T03:08:06.975Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -182,7 +182,7 @@
     "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-21T01:33:44.817Z",
+      "checkedAt": "2026-12-21T03:08:06.975Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
