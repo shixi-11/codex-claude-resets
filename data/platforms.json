@@ -163,7 +163,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-22T14:58:49.563Z",
+        "verifiedAt": "2026-12-22T20:50:37.701Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -199,10 +199,10 @@
         "isResetCard": true
       }
     ],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-22T14:58:49.563Z",
+      "checkedAt": "2026-12-22T20:50:37.701Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
@@ -214,7 +214,7 @@
       "platform": "claude",
       "sourceUrl": "https://x.com/claudeai/status/2135101202266481127",
       "publishedAt": "2026-12-21T19:52:49.539Z",
-      "verifiedAt": "2026-12-22T07:02:35.315Z",
+      "verifiedAt": "2026-12-22T20:50:33.457Z",
       "excerpt": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT.",
       "fullText": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT. Details and terms below.",
       "truncated": false,
