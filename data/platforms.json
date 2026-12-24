@@ -8,7 +8,7 @@
       "resetAt": null
     },
     "gifts": [],
-    "trackingState": "timeline-checked",
+    "trackingState": "partial-coverage",
     "latest": {
       "id": "2135894450614550969",
       "kind": "signal",
@@ -35,7 +35,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2134413765903069224",
       "publishedAt": "2026-12-19T22:21:11.938Z",
-      "verifiedAt": "2026-12-22T09:13:35.827Z",
+      "verifiedAt": "2026-12-24T20:52:10.951Z",
       "excerpt": "Back to 100%.",
       "fullText": "Back to 100%. What will you do this weekend?",
       "truncated": false,
@@ -46,7 +46,7 @@
         "sourceUrl": "https://x.com/thsottiaux/status/2134162240869916889",
         "fullText": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.",
         "publishedAt": "2026-12-19T05:41:43.697Z",
-        "verifiedAt": "2026-12-22T09:13:35.827Z",
+        "verifiedAt": "2026-12-24T20:52:10.951Z",
         "truncated": false,
         "provenance": "x-oembed",
         "relation": "quote",
@@ -66,7 +66,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2125853628250599730",
       "publishedAt": "2026-11-26T07:26:16.082Z",
-      "verifiedAt": "2026-12-22T09:13:35.827Z",
+      "verifiedAt": "2026-12-24T20:52:10.951Z",
       "excerpt": "Banked reset is online",
       "fullText": "Banked reset is online",
       "truncated": false,
@@ -83,7 +83,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2134413765903069224",
       "publishedAt": "2026-12-19T22:21:11.938Z",
-      "verifiedAt": "2026-12-22T09:13:35.827Z",
+      "verifiedAt": "2026-12-24T20:52:10.951Z",
       "excerpt": "Back to 100%.",
       "fullText": "Back to 100%. What will you do this weekend?",
       "truncated": false,
@@ -94,7 +94,7 @@
         "sourceUrl": "https://x.com/thsottiaux/status/2134162240869916889",
         "fullText": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.",
         "publishedAt": "2026-12-19T05:41:43.697Z",
-        "verifiedAt": "2026-12-22T09:13:35.827Z",
+        "verifiedAt": "2026-12-24T20:52:10.951Z",
         "truncated": false,
         "provenance": "x-oembed",
         "relation": "quote",
@@ -150,7 +150,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-24T15:41:23.067Z",
+        "verifiedAt": "2026-12-24T20:52:57.462Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -189,7 +189,7 @@
     "trackingState": "partial-coverage",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-24T15:41:23.067Z",
+      "checkedAt": "2026-12-24T20:52:57.462Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
