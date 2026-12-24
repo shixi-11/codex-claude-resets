@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-24T01:25:25.768Z",
-  "lastSuccessAt": "2026-12-24T01:25:25.768Z",
-  "discoveryAt": "2026-12-24T01:25:25.768Z",
+  "lastAttemptAt": "2026-12-24T07:53:11.145Z",
+  "lastSuccessAt": "2026-12-24T07:53:11.145Z",
+  "discoveryAt": "2026-12-24T07:53:11.145Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -12,6 +12,12 @@
       "ok": true,
       "candidates": 22,
       "attempts": [
+        {
+          "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
           "ok": true,
@@ -25,8 +31,14 @@
       "author": "OpenAIDevs",
       "platform": "codex",
       "ok": true,
-      "candidates": 12,
+      "candidates": 7,
       "attempts": [
+        {
+          "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
           "ok": true,
@@ -91,7 +103,7 @@
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 5,
+      "checked": 4,
       "failed": 0
     }
   ],
@@ -99,11 +111,11 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-24T01:25:25.768Z",
+      "lastAttemptAt": "2026-12-24T07:53:11.145Z",
       "status": "ok",
-      "checked": 2,
+      "checked": 1,
       "failed": 0,
-      "discovered": 47,
+      "discovered": 42,
       "authors": [
         {
           "author": "thsottiaux",
@@ -118,10 +130,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-24T01:25:25.768Z"
+      "lastSuccessAt": "2026-12-24T07:53:11.145Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-24T01:25:25.768Z",
+      "lastAttemptAt": "2026-12-24T07:53:11.145Z",
       "status": "ok",
       "checked": 3,
       "failed": 0,
@@ -140,7 +152,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-24T01:25:25.768Z"
+      "lastSuccessAt": "2026-12-24T07:53:11.145Z"
     }
   }
 }
