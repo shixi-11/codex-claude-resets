@@ -4179,8 +4179,33 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-21T20:08:43.845Z"
+    },
+    "2135894450614550969": {
+      "excerpt": "or just for fun (generating one for my reset button right now).",
+      "contentHash": "3f12f83ac3b0f796be787165c281e6494f40184c16dd660fc79b341915d8fce9",
+      "texts": {
+        "zh": "现在，你可以为所有动画作品、游戏开发、播客、视频等生成声音……或者纯粹为了好玩（我现在正在为我的重置按钮生成一个）。",
+        "ko": "그냥 재미로도 좋고요(지금 제 리셋 버튼용으로 하나 만들고 있어요).",
+        "ja": "ただの遊びでもOKです（今、自分のリセットボタン用の音を作っています）。",
+        "es": "o simplemente por diversión (ahora mismo estoy generando uno para mi botón de reinicio).",
+        "fr": ", ou simplement pour vous amuser (j’en génère un pour mon bouton de réinitialisation en ce moment même).",
+        "de": "oder einfach zum Spaß Sound generieren (gerade erstelle ich einen für meinen Reset-Button).",
+        "ar": "أو لمجرد المتعة (أُنشئ الآن صوتًا لزر إعادة الضبط الخاص بي)."
+      },
+      "fullText": "Sound on. You can now generate sound for all your animation work, game dev, podcasts, videos, ... or just for fun (generating one for my reset button right now). Things were weirdly silent before.",
+      "fullTexts": {
+        "zh": "打开声音。现在，你可以为所有动画作品、游戏开发、播客、视频等生成声音……或者纯粹为了好玩（我现在正在为我的重置按钮生成一个）。之前竟然安静得有点奇怪。",
+        "ko": "소리 켜세요. 이제 모든 애니메이션 작업, 게임 개발, 팟캐스트, 영상 등에 소리를 생성할 수 있어요. 그냥 재미로도 좋고요(지금 제 리셋 버튼용으로 하나 만들고 있어요). 전에는 묘하게 조용했거든요.",
+        "ja": "音をオンにして。これで、アニメーション制作、ゲーム開発、ポッドキャスト、動画など、あらゆる制作に音を生成できるようになりました。ただの遊びでもOKです（今、自分のリセットボタン用の音を作っています）。それまでは、妙に静かでした。",
+        "es": "Activa el sonido. Ahora puedes generar sonido para todos tus proyectos de animación, desarrollo de videojuegos, pódcast, vídeos, ... o simplemente por diversión (ahora mismo estoy generando uno para mi botón de reinicio). Antes todo estaba extrañamente silencioso.",
+        "fr": "Activez le son. Vous pouvez désormais générer du son pour tous vos projets d’animation, vos jeux vidéo, vos podcasts, vos vidéos, etc., ou simplement pour vous amuser (j’en génère un pour mon bouton de réinitialisation en ce moment même). C’était étrangement silencieux avant.",
+        "de": "Ton an. Du kannst jetzt für all deine Animationsprojekte, deine Spieleentwicklung, Podcasts, Videos, ... oder einfach zum Spaß Sound generieren (gerade erstelle ich einen für meinen Reset-Button). Vorher war es seltsam still.",
+        "ar": "شغّل الصوت. يمكنك الآن إنشاء أصوات لكل أعمالك في الرسوم المتحركة، وتطوير الألعاب، والبودكاست، ومقاطع الفيديو، ... أو لمجرد المتعة (أُنشئ الآن صوتًا لزر إعادة الضبط الخاص بي). كان كل شيء صامتًا بشكل غريب من قبل."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-24T01:25:36.520Z"
     }
   },
-  "pending": 462,
-  "lastAttemptAt": "2026-12-23T20:56:06.414Z"
+  "pending": 463,
+  "lastAttemptAt": "2026-12-24T01:26:24.971Z"
 }
