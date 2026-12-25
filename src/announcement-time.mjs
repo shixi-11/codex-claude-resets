@@ -8,8 +8,25 @@ export const shortGlobalReset = text => text.trim().match(/^Global reset (today|
 export const shortResetDeadline = text => text.trim().match(/^(?:OK fine\.\s+)?Reset landing (today|tomorrow) by (1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\s*(PST|PDT)[.!](?:\s+Merry GPT-6\.3 Astra[.!])?(?:\s+https:\/\/t\.co\/[A-Za-z0-9]+)?$/i);
 // A complete before-clock announcement gives an upper bound on the source-local posting day.
 export const shortBeforeTodayDeadline = text => text.trim().match(/^Reset lands before (1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\s*(PST|PDT) today\.(?:\s+Hope you have a fabulous day\.)?$/i);
-export function announcementTime(text, publishedAt, {truncated=false,author=""}={}) {
+// Verified Christmas follow-up: mostly propagated describes the previous
+// cycle, while the second reset has its own deadline. Never treat it as a
+// completed reset or inherit the previous deadline.
+export const dec25SecondReset = {
+ id:'2136595292728484104',author:'thsottiaux',publishedAt:'2026-12-25T22:49:48.464Z',
+ body:'Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.',
+ excerpt:'Mostly propagated. Second reset landing tomorrow by 4pm PST.',
+ contentHash:'5705cc55a51460cb2ca2c60062f8ced55bddb522394b27d84b09fb0dc048403f',
+ quoteSuffix:' https://t.co/eERjrvivMD',quoteContentHash:'f7545c0d45af630482f38b27557b0cd2d2aa9ccd260846fa0f496b91a8277e54',
+};
+export const isDec25SecondReset = (text,{id,author='',truncated=false}={}) =>
+ !truncated&&id===dec25SecondReset.id&&author.toLowerCase()===dec25SecondReset.author&&(text===dec25SecondReset.body||text===dec25SecondReset.body+dec25SecondReset.quoteSuffix);
+export const dec25SecondResetHash = text => text===dec25SecondReset.body?dec25SecondReset.contentHash:dec25SecondReset.quoteContentHash;
+export function announcementTime(text, publishedAt, {id,truncated=false,author=""}={}) {
  if(truncated) return null;
+ if(isDec25SecondReset(text,{id,author})&&publishedAt===dec25SecondReset.publishedAt){
+  // 14:49 PST Dec 25 + one local calendar day, 16:00 PST = Dec 27 00:00 UTC.
+  return {resetAt:'2026-12-27T00:00:00.000Z',sourceTimezone:'PST',approximate:false,timeBasis:'literal-source-offset',timeKind:'deadline'};
+ }
  // Preserve literal PST when daylight-time usage makes the intended offset ambiguous.
  if(author.toLowerCase()==='thsottiaux'&&isMidnightPacificDeadline(text))return {resetAt:null,sourceTimezone:'PST',deadlineText:'by midnight PST',timeBasis:'source-timezone-ambiguous',timeKind:'deadline',approximate:true};
  // "Before" gives an upper bound. The author's literal PST during daylight

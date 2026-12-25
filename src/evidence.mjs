@@ -1,4 +1,4 @@
-import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset, shortResetDeadline, shortBeforeTodayDeadline} from './announcement-time.mjs';
+import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset, shortResetDeadline, shortBeforeTodayDeadline,dec25SecondReset,isDec25SecondReset,dec25SecondResetHash} from './announcement-time.mjs';
 // Reviewed original: a public quota reset deadline, not confirmation or plan scope.
 const dec12AnnouncementId = '2131494304573215049';
 const dec12AnnouncementBody = "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 Another fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11. Two reasons to celebrate. Reset lands by 8pm PST. Enjoy.";
@@ -19,7 +19,7 @@ export const dec19Completion = {
 const isDec19Completion = (text,{id,author}={}) =>
   id===dec19Completion.id && author?.toLowerCase()===dec19Completion.author &&
   (text===dec19Completion.body || text===dec19Completion.body+dec19Completion.quoteSuffix);
-export const RULES_VERSION = '1.4.38';
+export const RULES_VERSION = '1.4.39';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -61,6 +61,13 @@ export function extractEmbed(embed, requestedUrl) {
   if (!body) throw new Error('Missing post text');
   let text = decodeHtml(body.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, '').replace(/<[^>]*>/g, '')).trim();
   if (isProductCommentarySource(post) && body===productCommentary.embedBody) text=productCommentary.text;
+  // Keep this exact verified quote link, without treating the first cycle as
+  // the second reset's context. A different link is not the reviewed version.
+  if (post.id===dec25SecondReset.id&&post.author.toLowerCase()===dec25SecondReset.author&&text===dec25SecondReset.body) {
+    const url=dec25SecondReset.quoteSuffix.trim();
+    if(body===dec25SecondReset.body+` <a href="${url}">${url}</a>`)text+=dec25SecondReset.quoteSuffix;
+    else if(body!==dec25SecondReset.body)throw new Error('Second reset embed wording or quote changed');
+  }
   if (!text) throw new Error('Empty post');
   return { ...post, text, truncated: /(?:…|\.\.\.)\s*$/.test(text) };
 }
@@ -106,6 +113,7 @@ export function reclassifyEvents(events) {
     if (result.kind === 'other') return [];
     const {resetAt, approximate, sourceTimezone, timeBasis, timeKind, deadlineText, nextResetNotice, ...record} = event;
     return [{...record, ...result, rulesVersion: RULES_VERSION,
+      ...(result.reason==='reviewed-second-reset-deadline'?{excerpt:dec25SecondReset.excerpt}:{}),
       ...(result.kind==='global' && result.state==='announced' ? (announcementTime(event.fullText,event.publishedAt,event)||(resetAt?{resetAt,approximate,sourceTimezone,timeBasis,timeKind}:{})) : {})}];
   });
 }
@@ -163,6 +171,11 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   if(isReviewedResetSource({id,author}) && !reviewed)return {...unknown,reason:truncated?'truncated':'reviewed-source-changed'};
   if (!isRelevant(value, {author}) && !linked) return { kind: 'other', state: 'information', reason: 'unrelated' };
   if (truncated) return { ...unknown, reason: 'truncated' };
+  // Pin the complete primary wording and identity. The first reset has only
+  // mostly propagated; this is the new cycle's announcement, not completion.
+  if (id===dec25SecondReset.id && author.toLowerCase()===dec25SecondReset.author)
+    return isDec25SecondReset(text,{id,author})&&publishedAt===dec25SecondReset.publishedAt
+      ? {kind:'global',state:'announced',reason:'reviewed-second-reset-deadline'} : unknown;
   if (author.toLowerCase()==='thsottiaux' && id===dec12AnnouncementId && publishedAt==='2026-12-11T21:00:18.116Z' && (value===dec12AnnouncementBody || value===dec12AnnouncementBody+' https://t.co/tEHTZRENg4')) return {kind:'global',state:'announced',reason:'reviewed-reset-deadline'};
   // The exact official completion quotes the earlier deadline. Its post time is
   // not the execution instant and the source gives no plan eligibility.
@@ -272,6 +285,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
 
 export function evidenceExcerpt(text,source={}) {
   if (isDec19Completion(text,source)) return 'Back to 100%.';
+  if (isDec25SecondReset(text,source)) return dec25SecondReset.excerpt;
   const sentences = text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/);
   const sentence = isResetCompletionAndNext(text)?sentences.slice(0,2).join(' '):sentences.find(part => /(?:global reset|banked reset|reset usage|reset (?:has|will)|usage.{0,45}(?:improv|less|reduc))/i.test(part)) || sentences.find(part => /reset|usage|quota|limit/i.test(part)) || text;
   const words = sentence.trim().split(/\s+/).filter(Boolean);
@@ -304,6 +318,14 @@ export function validateEvent(event) {
   if (event.reason==='reviewed-manual-grant' && (event.kind!=='banked' || event.state!=='reported' || !isManualResetGrant(event))) throw new Error('Manual reset grant needs its exact reviewed identity and complete text');
   if (event.reason==='reviewed-bank-grant' && (event.kind!=='banked' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-bank-grant')) throw new Error('Bank grant needs its pinned source and verified editorial context');
   if (event.reason==='reviewed-completion' && (event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-completion')) throw new Error('Reviewed completion needs its pinned source and verified editorial context');
+  if (event.reason==='reviewed-second-reset-deadline' || (event.id===dec25SecondReset.id&&event.kind==='global')) {
+    const schedule=announcementTime(event.fullText||'',event.publishedAt,event);
+    if(event.reason!=='reviewed-second-reset-deadline'||event.kind!=='global'||event.state!=='announced'||
+       classify(event.fullText||'',event).reason!==event.reason||event.contentHash!==dec25SecondResetHash(event.fullText)||
+       event.excerpt!==dec25SecondReset.excerpt||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||
+       event.resetContext!==undefined||!schedule||Object.entries(schedule).some(([key,val])=>event[key]!==val))
+      throw new Error('Second reset needs its reviewed announcement and deadline, without prior completion or plan coverage claims');
+  }
   if (event.reason==='reviewed-deadline-completion' && (event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).reason!==event.reason || event.resetAt!=null || event.eligiblePlans!==undefined || event.nextResetNotice!==undefined)) throw new Error('Deadline completion needs the reviewed quote without timing, scope or a next notice');
   if ((event.id===dec19Completion.id && event.state==='reported') || event.reason==='reviewed-dec19-completion') {
     const hash=event.fullText===dec19Completion.body?dec19Completion.bodyHash:dec19Completion.quoteBodyHash;

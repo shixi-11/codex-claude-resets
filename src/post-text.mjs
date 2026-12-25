@@ -1,4 +1,5 @@
 import {dec19Completion} from './evidence.mjs';
+import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash} from './announcement-time.mjs';
 import {escapeHtml as e} from './shared.mjs';
 
 export const translationLanguages=['zh','zh-Hant','ja','ko','es','fr','de','ar'];
@@ -44,6 +45,20 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ if(event&&isDec25SecondReset(event.fullText,event)&&event.contentHash===dec25SecondResetHash(event.fullText)&&event.excerpt===dec25SecondReset.excerpt){
+  const texts={
+   zh:'本轮重置已基本生效。第二次重置将于明天下午4点（太平洋标准时间）前生效。',
+   'zh-Hant':'本輪重置已基本生效。第二次重置將於明天下午4點（太平洋標準時間）前生效。',
+   ja:'今回のリセットはほぼ反映されました。2回目のリセットは明日の午後4時（太平洋標準時）までに反映されます。',
+   ko:'이번 리셋은 대부분 반영됐습니다. 두 번째 리셋은 내일 오후 4시(태평양 표준시)까지 적용됩니다.',
+   es:'El restablecimiento ya se ha aplicado en su mayor parte. El segundo se aplicará mañana a más tardar a las 4 p. m. (hora estándar del Pacífico).',
+   fr:'La réinitialisation a été déployée en grande partie. La deuxième sera déployée demain au plus tard à 16 h (heure normale du Pacifique).',
+   de:'Der Reset ist größtenteils ausgerollt. Der zweite Reset folgt morgen bis spätestens 16 Uhr (Pazifische Standardzeit).',
+   ar:'تم تطبيق إعادة ضبط حدود الاستخدام إلى حد كبير. ستُطبق المرة الثانية غدًا بحلول الساعة الرابعة مساءً بتوقيت المحيط الهادئ القياسي.',
+  };
+  const outro={zh:'祝大家节日愉快！','zh-Hant':'祝大家佳節愉快！',ja:'よい休暇を。',ko:' 즐거운 연휴 보내세요.',es:' ¡Felices fiestas!',fr:' Bonnes fêtes !',de:' Schöne Feiertage!',ar:' أعياد سعيدة!'};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:Object.fromEntries(translationLanguages.map(lang=>[lang,texts[lang]+outro[lang]])),provider:'editorial-review'};
+ }
  if(event?.id===dec19Completion.id && event.author===dec19Completion.author &&
     event.excerpt==='Back to 100%.' &&
     ((event.fullText===dec19Completion.body && event.contentHash===dec19Completion.bodyHash) ||
