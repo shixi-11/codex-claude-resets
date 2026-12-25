@@ -6,7 +6,10 @@ import {announcementTime} from '../src/announcement-time.mjs';
 import {syncPlatformState} from '../src/platform-state.mjs';
 import {resetStatus} from '../src/reset-status.mjs';
 import {assertTrackingSync} from '../src/tracking-audit.mjs';
-const source=JSON.parse(readFileSync(new URL('../data/events.json',import.meta.url))).find(e=>e.id==='2136547424890200433');
+const stored=JSON.parse(readFileSync(new URL('../data/events.json',import.meta.url))).find(e=>e.id==='2136547424890200433');
+// The collector legitimately advances verifiedAt. Historical-clock tests use the
+// first complete official embed observation, never a later mutable collection timestamp.
+const source={...stored,verifiedAt:'2026-12-25T20:52:36.062Z'};
 const deadline='2026-12-25T21:00:00.000Z';
 test('Christmas official before-clock wording is an announced upper bound, never execution or plan coverage',()=>{
  assert.equal(source.fullText,'Reset lands before 1pm PST today. Hope you have a fabulous day.');
@@ -47,4 +50,13 @@ test('Before-clock time uses an exclusive upper bound and a valid publication da
  assert.equal(announcementTime(source.fullText,'2026-02-30T19:39:35.882Z',source),null);
  assert.equal(announcementTime(source.fullText,undefined,source),null);
  assert.equal(announcementTime('Reset lands before 12:15am PDT today.','2026-06-24T07:01:00Z',source).resetAt,'2026-06-24T07:15:00.000Z');
+});
+
+test('Later collection verification cannot backdate a countdown and still awaits confirmation',()=>{
+ const refreshed='2026-12-25T22:05:00.000Z';
+ const [event]=reclassifyEvents([{...source,verifiedAt:refreshed}]);
+ const earlier=Date.parse('2026-12-25T20:59:59Z'),later=Date.parse(refreshed)+1000;
+ assert.equal(resetStatus(syncPlatformState({codex:{},claude:{}},[event],earlier).codex.reset,earlier).state,'unknown');
+ assert.equal(resetStatus(syncPlatformState({codex:{},claude:{}},[event],later).codex.reset,later).state,'awaitingConfirmation');
+ assert.equal(event.resetAt,deadline);assert.equal(event.state,'announced');
 });
