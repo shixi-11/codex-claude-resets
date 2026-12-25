@@ -1,6 +1,9 @@
 {
-  "checkedAt": "2026-12-25T09:15:57.134Z",
+  "checkedAt": "2026-12-25T15:43:57.998Z",
   "openKeys": [
-    "review:2135894450614550969:3f12f83ac3b0f796be787165c281e6494f40184c16dd660fc79b341915d8fce9"
+    "collection-gap",
+    "coverage:claude",
+    "review:2135894450614550969:3f12f83ac3b0f796be787165c281e6494f40184c16dd660fc79b341915d8fce9",
+    "stale:claude"
   ]
 }
