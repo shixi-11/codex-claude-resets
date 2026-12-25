@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-25T08:06:33.139Z",
-  "lastSuccessAt": "2026-12-25T08:06:33.139Z",
-  "discoveryAt": "2026-12-25T08:06:33.139Z",
+  "lastAttemptAt": "2026-12-25T09:14:04.414Z",
+  "lastSuccessAt": "2026-12-25T09:14:04.414Z",
+  "discoveryAt": "2026-12-25T09:14:04.414Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -27,6 +27,12 @@
       "ok": true,
       "candidates": 7,
       "attempts": [
+        {
+          "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
           "ok": true,
@@ -59,6 +65,12 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -75,8 +87,14 @@
         {
           "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
           "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
         },
         {
           "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
@@ -105,7 +123,7 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-25T08:06:33.139Z",
+      "lastAttemptAt": "2026-12-25T09:14:04.414Z",
       "status": "ok",
       "checked": 1,
       "failed": 0,
@@ -124,10 +142,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-25T08:06:33.139Z"
+      "lastSuccessAt": "2026-12-25T09:14:04.414Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-25T08:06:33.139Z",
+      "lastAttemptAt": "2026-12-25T09:14:04.414Z",
       "status": "ok",
       "checked": 3,
       "failed": 0,
@@ -146,7 +164,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-25T08:06:33.139Z"
+      "lastSuccessAt": "2026-12-25T09:14:04.414Z"
     }
   }
 }
