@@ -4,16 +4,22 @@
     "profileUrl": "https://x.com/thsottiaux",
     "usageUrl": "https://chatgpt.com/codex/settings/usage",
     "reset": {
-      "state": "unknown",
-      "resetAt": null
+      "state": "announced",
+      "resetAt": "2026-12-25T21:00:00.000Z",
+      "sourceUrl": "https://x.com/thsottiaux/status/2136547424890200433",
+      "verifiedAt": "2026-12-25T20:52:36.062Z",
+      "approximate": false,
+      "sourceTimezone": "PST",
+      "timeBasis": "literal-source-offset",
+      "timeKind": "deadline"
     },
     "gifts": [],
     "trackingState": "timeline-checked",
     "latest": {
       "id": "2136547424890200433",
-      "kind": "signal",
-      "state": "unconfirmed",
-      "reason": "ambiguous",
+      "kind": "global",
+      "state": "announced",
+      "reason": "explicit-announcement",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2136547424890200433",
@@ -23,8 +29,13 @@
       "fullText": "Reset lands before 1pm PST today. Hope you have a fabulous day.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.37",
-      "contentHash": "bbf5e29e328b872da14a426a178b3d39bd7632df8b223b019c25bd339789907a"
+      "rulesVersion": "1.4.38",
+      "contentHash": "bbf5e29e328b872da14a426a178b3d39bd7632df8b223b019c25bd339789907a",
+      "resetAt": "2026-12-25T21:00:00.000Z",
+      "sourceTimezone": "PST",
+      "approximate": false,
+      "timeBasis": "literal-source-offset",
+      "timeKind": "deadline"
     },
     "lastReset": {
       "id": "2134413765903069224",
@@ -53,7 +64,7 @@
         "relationProvenance": "fxembed",
         "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
       },
-      "rulesVersion": "1.4.37",
+      "rulesVersion": "1.4.38",
       "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "discoveryMode": "profile-relay",
@@ -71,38 +82,30 @@
       "fullText": "Banked reset is online",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.37",
+      "rulesVersion": "1.4.38",
       "contentHash": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc"
     },
     "latestReset": {
-      "id": "2134413765903069224",
+      "id": "2136547424890200433",
       "kind": "global",
-      "state": "reported",
-      "reason": "reviewed-dec19-completion",
+      "state": "announced",
+      "reason": "explicit-announcement",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2134413765903069224",
-      "publishedAt": "2026-12-19T22:21:11.938Z",
-      "verifiedAt": "2026-12-24T20:52:10.951Z",
-      "excerpt": "Back to 100%.",
-      "fullText": "Back to 100%. What will you do this weekend?",
+      "sourceUrl": "https://x.com/thsottiaux/status/2136547424890200433",
+      "publishedAt": "2026-12-25T19:39:35.882Z",
+      "verifiedAt": "2026-12-25T20:52:36.062Z",
+      "excerpt": "Reset lands before 1pm PST today.",
+      "fullText": "Reset lands before 1pm PST today. Hope you have a fabulous day.",
       "truncated": false,
       "provenance": "x-oembed",
-      "resetContext": {
-        "id": "2134162240869916889",
-        "author": "thsottiaux",
-        "sourceUrl": "https://x.com/thsottiaux/status/2134162240869916889",
-        "fullText": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.",
-        "publishedAt": "2026-12-19T05:41:43.697Z",
-        "verifiedAt": "2026-12-24T20:52:10.951Z",
-        "truncated": false,
-        "provenance": "x-oembed",
-        "relation": "quote",
-        "relationProvenance": "fxembed",
-        "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
-      },
-      "rulesVersion": "1.4.37",
-      "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
+      "rulesVersion": "1.4.38",
+      "contentHash": "bbf5e29e328b872da14a426a178b3d39bd7632df8b223b019c25bd339789907a",
+      "resetAt": "2026-12-25T21:00:00.000Z",
+      "sourceTimezone": "PST",
+      "approximate": false,
+      "timeBasis": "literal-source-offset",
+      "timeKind": "deadline"
     },
     "accountReports": [
       {
@@ -206,7 +209,7 @@
       "fullText": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT. Details and terms below.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.37",
+      "rulesVersion": "1.4.38",
       "contentHash": "7137e99185b3d6b5e540b1c9c1f2924f4b6f6c3e23ba6d934d7407519598980a"
     },
     "lastReset": {
@@ -223,7 +226,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.37",
+      "rulesVersion": "1.4.38",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     },
     "discoveryMode": "profile-relay",
@@ -242,7 +245,7 @@
       "truncated": false,
       "provenance": "x-oembed+fxembed",
       "relayUrl": "https://api.fxtwitter.com/ClaudeDevs/status/2120275296637321476",
-      "rulesVersion": "1.4.37",
+      "rulesVersion": "1.4.38",
       "contentHash": "cbc827f7ed501e02460819e2e6a33e2d8ee3bd9b4e2590162b5fcf4f3ece6208"
     },
     "latestReset": {
@@ -259,7 +262,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.37",
+      "rulesVersion": "1.4.38",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     }
   }
