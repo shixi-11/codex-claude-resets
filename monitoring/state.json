@@ -1,10 +1,9 @@
 {
-  "checkedAt": "2026-12-25T20:54:33.446Z",
+  "checkedAt": "2026-12-25T22:15:47.694Z",
   "openKeys": [
-    "collection-gap",
     "coverage:claude",
+    "coverage:codex",
     "review:2135894450614550969:3f12f83ac3b0f796be787165c281e6494f40184c16dd660fc79b341915d8fce9",
-    "review:2136547424890200433:bbf5e29e328b872da14a426a178b3d39bd7632df8b223b019c25bd339789907a",
     "stale:claude"
   ]
 }

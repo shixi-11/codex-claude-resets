@@ -4213,7 +4213,8 @@
         "ko": "리셋은 오늘 오후 1시(PST) 전에 적용됩니다.",
         "ja": "リセットは今日の太平洋標準時午後1時より前に行われます。",
         "es": "El reinicio llega antes de la 1 p.",
-        "fr": "La réinitialisation aura lieu avant 13 h PST aujourd’hui."
+        "fr": "La réinitialisation aura lieu avant 13 h PST aujourd’hui.",
+        "de": "Der Reset kommt heute vor 13 Uhr PST."
       },
       "fullText": "Reset lands before 1pm PST today. Hope you have a fabulous day.",
       "fullTexts": {
@@ -4221,12 +4222,13 @@
         "ko": "리셋은 오늘 오후 1시(PST) 전에 적용됩니다. 멋진 하루 보내세요.",
         "ja": "リセットは今日の太平洋標準時午後1時より前に行われます。素敵な一日をお過ごしください。",
         "es": "El reinicio llega antes de la 1 p. m. PST de hoy. Espero que tengas un día fabuloso.",
-        "fr": "La réinitialisation aura lieu avant 13 h PST aujourd’hui. J’espère que vous passerez une journée fabuleuse."
+        "fr": "La réinitialisation aura lieu avant 13 h PST aujourd’hui. J’espère que vous passerez une journée fabuleuse.",
+        "de": "Der Reset kommt heute vor 13 Uhr PST. Ich wünsche dir einen fantastischen Tag."
       },
       "provider": "FxEmbed",
-      "translatedAt": "2026-12-25T20:53:16.822Z"
+      "translatedAt": "2026-12-25T22:14:15.838Z"
     }
   },
-  "pending": 466,
-  "lastAttemptAt": "2026-12-25T20:53:51.332Z"
+  "pending": 465,
+  "lastAttemptAt": "2026-12-25T22:15:03.319Z"
 }
