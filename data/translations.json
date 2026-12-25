@@ -4204,8 +4204,29 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-24T01:25:36.520Z"
+    },
+    "2136547424890200433": {
+      "excerpt": "Reset lands before 1pm PST today.",
+      "contentHash": "bbf5e29e328b872da14a426a178b3d39bd7632df8b223b019c25bd339789907a",
+      "texts": {
+        "zh": "重置将于今天太平洋标准时间下午1点前落地。",
+        "ko": "리셋은 오늘 오후 1시(PST) 전에 적용됩니다.",
+        "ja": "リセットは今日の太平洋標準時午後1時より前に行われます。",
+        "es": "El reinicio llega antes de la 1 p.",
+        "fr": "La réinitialisation aura lieu avant 13 h PST aujourd’hui."
+      },
+      "fullText": "Reset lands before 1pm PST today. Hope you have a fabulous day.",
+      "fullTexts": {
+        "zh": "重置将于今天太平洋标准时间下午1点前落地。祝你度过美好的一天。",
+        "ko": "리셋은 오늘 오후 1시(PST) 전에 적용됩니다. 멋진 하루 보내세요.",
+        "ja": "リセットは今日の太平洋標準時午後1時より前に行われます。素敵な一日をお過ごしください。",
+        "es": "El reinicio llega antes de la 1 p. m. PST de hoy. Espero que tengas un día fabuloso.",
+        "fr": "La réinitialisation aura lieu avant 13 h PST aujourd’hui. J’espère que vous passerez une journée fabuleuse."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-25T20:53:16.822Z"
     }
   },
-  "pending": 463,
-  "lastAttemptAt": "2026-12-25T15:43:08.522Z"
+  "pending": 466,
+  "lastAttemptAt": "2026-12-25T20:53:51.332Z"
 }
