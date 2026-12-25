@@ -4214,7 +4214,8 @@
         "ja": "リセットは今日の太平洋標準時午後1時より前に行われます。",
         "es": "El reinicio llega antes de la 1 p.",
         "fr": "La réinitialisation aura lieu avant 13 h PST aujourd’hui.",
-        "de": "Der Reset kommt heute vor 13 Uhr PST."
+        "de": "Der Reset kommt heute vor 13 Uhr PST.",
+        "ar": "ستصل إعادة الضبط قبل الساعة 1 ظهرًا بتوقيت المحيط الهادئ القياسي اليوم."
       },
       "fullText": "Reset lands before 1pm PST today. Hope you have a fabulous day.",
       "fullTexts": {
@@ -4223,10 +4224,11 @@
         "ja": "リセットは今日の太平洋標準時午後1時より前に行われます。素敵な一日をお過ごしください。",
         "es": "El reinicio llega antes de la 1 p. m. PST de hoy. Espero que tengas un día fabuloso.",
         "fr": "La réinitialisation aura lieu avant 13 h PST aujourd’hui. J’espère que vous passerez une journée fabuleuse.",
-        "de": "Der Reset kommt heute vor 13 Uhr PST. Ich wünsche dir einen fantastischen Tag."
+        "de": "Der Reset kommt heute vor 13 Uhr PST. Ich wünsche dir einen fantastischen Tag.",
+        "ar": "ستصل إعادة الضبط قبل الساعة 1 ظهرًا بتوقيت المحيط الهادئ القياسي اليوم. أتمنى لك يومًا رائعًا."
       },
       "provider": "FxEmbed",
-      "translatedAt": "2026-12-25T22:14:15.838Z"
+      "translatedAt": "2026-12-25T23:11:30.512Z"
     },
     "2136595292728484104": {
       "excerpt": "Mostly propagated. Second reset landing tomorrow by 4pm PST.",
@@ -4256,6 +4258,6 @@
       "reviewedAt": "2026-12-25T23:05:58.960Z"
     }
   },
-  "pending": 465,
-  "lastAttemptAt": "2026-12-25T22:34:29.013Z"
+  "pending": 464,
+  "lastAttemptAt": "2026-12-25T23:12:07.989Z"
 }
