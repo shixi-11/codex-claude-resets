@@ -4227,6 +4227,33 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-25T22:14:15.838Z"
+    },
+    "2136595292728484104": {
+      "excerpt": "Mostly propagated. Second reset landing tomorrow by 4pm PST.",
+      "fullText": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
+      "contentHash": "f7545c0d45af630482f38b27557b0cd2d2aa9ccd260846fa0f496b91a8277e54",
+      "texts": {
+        "zh": "本轮重置已基本生效。第二次重置将于明天下午4点（太平洋标准时间）前生效。",
+        "zh-Hant": "本輪重置已基本生效。第二次重置將於明天下午4點（太平洋標準時間）前生效。",
+        "ja": "今回のリセットはほぼ反映されました。2回目のリセットは明日の午後4時（太平洋標準時）までに反映されます。",
+        "ko": "이번 리셋은 대부분 반영됐습니다. 두 번째 리셋은 내일 오후 4시(태평양 표준시)까지 적용됩니다.",
+        "es": "El restablecimiento ya se ha aplicado en su mayor parte. El segundo se aplicará mañana a más tardar a las 4 p. m. (hora estándar del Pacífico).",
+        "fr": "La réinitialisation a été déployée en grande partie. La deuxième sera déployée demain au plus tard à 16 h (heure normale du Pacifique).",
+        "de": "Der Reset ist größtenteils ausgerollt. Der zweite Reset folgt morgen bis spätestens 16 Uhr (Pazifische Standardzeit).",
+        "ar": "تم تطبيق إعادة ضبط حدود الاستخدام إلى حد كبير. ستُطبق المرة الثانية غدًا بحلول الساعة الرابعة مساءً بتوقيت المحيط الهادئ القياسي."
+      },
+      "fullTexts": {
+        "zh": "本轮重置已基本生效。第二次重置将于明天下午4点（太平洋标准时间）前生效。祝大家节日愉快！",
+        "zh-Hant": "本輪重置已基本生效。第二次重置將於明天下午4點（太平洋標準時間）前生效。祝大家佳節愉快！",
+        "ja": "今回のリセットはほぼ反映されました。2回目のリセットは明日の午後4時（太平洋標準時）までに反映されます。よい休暇を。",
+        "ko": "이번 리셋은 대부분 반영됐습니다. 두 번째 리셋은 내일 오후 4시(태평양 표준시)까지 적용됩니다. 즐거운 연휴 보내세요.",
+        "es": "El restablecimiento ya se ha aplicado en su mayor parte. El segundo se aplicará mañana a más tardar a las 4 p. m. (hora estándar del Pacífico). ¡Felices fiestas!",
+        "fr": "La réinitialisation a été déployée en grande partie. La deuxième sera déployée demain au plus tard à 16 h (heure normale du Pacifique). Bonnes fêtes !",
+        "de": "Der Reset ist größtenteils ausgerollt. Der zweite Reset folgt morgen bis spätestens 16 Uhr (Pazifische Standardzeit). Schöne Feiertage!",
+        "ar": "تم تطبيق إعادة ضبط حدود الاستخدام إلى حد كبير. ستُطبق المرة الثانية غدًا بحلول الساعة الرابعة مساءً بتوقيت المحيط الهادئ القياسي. أعياد سعيدة!"
+      },
+      "provider": "editorial-review",
+      "reviewedAt": "2026-12-25T23:05:58.960Z"
     }
   },
   "pending": 465,
