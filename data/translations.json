@@ -4256,8 +4256,32 @@
       },
       "provider": "editorial-review",
       "reviewedAt": "2026-12-25T23:05:58.960Z"
+    },
+    "2136714611739308541": {
+      "excerpt": "Watch me",
+      "contentHash": "f02427df986eb4eec31ae108d868ae685e3592cc36ff49f1a4d9583c76d8fab4",
+      "texts": {},
+      "fullText": "Watch me",
+      "fullTexts": {}
+    },
+    "2136713824992731588": {
+      "excerpt": "How about I reset every single day for a few days.",
+      "contentHash": "767d9d2eef3aa2d99a3b93a0547462371671eec3b9f61d6caa05a4aebd4a3ff4",
+      "texts": {
+        "ja": "数日間、毎日リセットしてみるのはどう？",
+        "ko": "며칠 동안 매일 초기화해 보는 건 어때?",
+        "es": "¿Qué te parece si reinicio todos los días durante unos días?"
+      },
+      "fullText": "How about I reset every single day for a few days. Also, merry Christmas Chubby.",
+      "fullTexts": {
+        "ja": "数日間、毎日リセットしてみるのはどう？ それから、メリークリスマス、チャビー。",
+        "ko": "며칠 동안 매일 초기화해 보는 건 어때? 그리고 메리 크리스마스, 추비.",
+        "es": "¿Qué te parece si reinicio todos los días durante unos días? Y Feliz Navidad, Chubby."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-26T10:14:12.935Z"
     }
   },
-  "pending": 464,
-  "lastAttemptAt": "2026-12-26T08:50:46.117Z"
+  "pending": 477,
+  "lastAttemptAt": "2026-12-26T10:14:40.592Z"
 }
