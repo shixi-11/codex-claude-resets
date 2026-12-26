@@ -7,14 +7,14 @@
       "state": "announced",
       "resetAt": "2026-12-27T00:00:00.000Z",
       "sourceUrl": "https://x.com/thsottiaux/status/2136595292728484104",
-      "verifiedAt": "2026-12-26T18:51:03.658Z",
+      "verifiedAt": "2026-12-26T22:46:27.081Z",
       "approximate": false,
       "sourceTimezone": "PST",
       "timeBasis": "literal-source-offset",
       "timeKind": "deadline"
     },
     "gifts": [],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "latest": {
       "id": "2136714611739308541",
       "kind": "commentary",
@@ -24,7 +24,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2136714611739308541",
       "publishedAt": "2026-12-26T06:43:56.333Z",
-      "verifiedAt": "2026-12-26T18:51:03.658Z",
+      "verifiedAt": "2026-12-26T22:46:27.081Z",
       "excerpt": "Watch me",
       "fullText": "Watch me",
       "truncated": false,
@@ -89,7 +89,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2136595292728484104",
       "publishedAt": "2026-12-25T22:49:48.464Z",
-      "verifiedAt": "2026-12-26T18:51:03.658Z",
+      "verifiedAt": "2026-12-26T22:46:27.081Z",
       "excerpt": "Mostly propagated. Second reset landing tomorrow by 4pm PST.",
       "fullText": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
       "truncated": false,
@@ -148,7 +148,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-26T18:51:41.621Z",
+        "verifiedAt": "2026-12-26T22:46:40.030Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -184,10 +184,10 @@
         "isResetCard": true
       }
     ],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-26T18:51:41.621Z",
+      "checkedAt": "2026-12-26T22:46:40.030Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
