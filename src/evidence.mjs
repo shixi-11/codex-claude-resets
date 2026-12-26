@@ -19,7 +19,27 @@ export const dec19Completion = {
 const isDec19Completion = (text,{id,author}={}) =>
   id===dec19Completion.id && author?.toLowerCase()===dec19Completion.author &&
   (text===dec19Completion.body || text===dec19Completion.body+dec19Completion.quoteSuffix);
-export const RULES_VERSION = '1.4.39';
+// Verified X reply thread: the proposal and response to a user calling it a joke.
+// They are related commentary, not a scheduled reset, completion, or credit grant.
+export const dec26DailyResetReplies = [
+ {
+  "id": "2136713824992731588",
+  "author": "thsottiaux",
+  "publishedAt": "2026-12-26T06:40:48.758Z",
+  "body": "How about I reset every single day for a few days. Also, merry Christmas Chubby.",
+  "contentHash": "767d9d2eef3aa2d99a3b93a0547462371671eec3b9f61d6caa05a4aebd4a3ff4"
+ },
+ {
+  "id": "2136714611739308541",
+  "author": "thsottiaux",
+  "publishedAt": "2026-12-26T06:43:56.333Z",
+  "body": "Watch me",
+  "contentHash": "f02427df986eb4eec31ae108d868ae685e3592cc36ff49f1a4d9583c76d8fab4"
+ }
+];
+export const isDec26DailyResetReplySource = source => source?.author?.toLowerCase()==='thsottiaux' && dec26DailyResetReplies.some(post=>post.id===source.id);
+export const reviewedDec26DailyResetReply = (text,source={}) => !source.truncated && isDec26DailyResetReplySource(source) ? dec26DailyResetReplies.find(post=>post.id===source.id && post.publishedAt===source.publishedAt && post.body===text) : undefined;
+export const RULES_VERSION = '1.4.40';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -168,6 +188,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   const unknown = { kind: 'signal', state: 'unconfirmed', reason: 'ambiguous' };
   const reviewed=reviewedResetAnnouncement({id,author,text:value});
   const linked=author.toLowerCase()==='thsottiaux' && needsResetContext(value,{id,author});
+  if(isDec26DailyResetReplySource({id,author}))return reviewedDec26DailyResetReply(text,{id,author,publishedAt,truncated}) ? {kind:'commentary',state:'information',reason:'reviewed-daily-reset-commentary'} : {...unknown,reason:truncated?'truncated':'reviewed-source-changed'};
   if(isReviewedResetSource({id,author}) && !reviewed)return {...unknown,reason:truncated?'truncated':'reviewed-source-changed'};
   if (!isRelevant(value, {author}) && !linked) return { kind: 'other', state: 'information', reason: 'unrelated' };
   if (truncated) return { ...unknown, reason: 'truncated' };
@@ -309,6 +330,10 @@ export function validateEvent(event) {
   if (event.nextResetNotice && (event.nextResetNotice!=='tomorrow-eod' || event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).nextResetNotice!==event.nextResetNotice || event.resetAt)) throw new Error('Next reset notice needs a verified compound completion without an exact time');
   if (event.reason==='linked-announcement' && !validResetContext(event.resetContext,event.author,event.publishedAt,{allowDaySignal:true})) throw new Error('Announcement needs verified reset context');
   if (event.reason==='linked-completion' && !validResetContext(event.resetContext,event.author,event.publishedAt)) throw new Error('Completion needs verified reset context');
+  if (event.reason==='reviewed-daily-reset-commentary' || (isDec26DailyResetReplySource(event) && (event.kind!=='signal'||event.state!=='unconfirmed'))) {
+    const reviewed=reviewedDec26DailyResetReply(event.fullText,event);
+    if(!reviewed||event.reason!=='reviewed-daily-reset-commentary'||event.kind!=='commentary'||event.state!=='information'||event.contentHash!==reviewed.contentHash||event.resetAt!=null||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined)throw new Error('Daily reset commentary needs its exact reviewed source without a schedule or coverage claim');
+  }
   if (event.reason==='reviewed-auto-review-usage' && (event.kind!=='usage' || event.state!=='information' || classify(event.fullText||'',event).reason!==event.reason || event.resetAt!=null || event.eligiblePlans!==undefined || event.nextResetNotice!==undefined)) throw new Error('Auto-review usage needs its exact reviewed source without a quota reset');
   if (event.reason==='reviewed-plan-usage' && (event.kind!=='usage' || event.state!=='information' || classify(event.fullText||'',event).reason!=='reviewed-plan-usage')) throw new Error('Plan usage needs its exact reviewed identity and complete text');
   if (event.reason==='reviewed-product-commentary' && (event.kind!=='commentary' || event.state!=='information' || classify(event.fullText||'',event).reason!=='reviewed-product-commentary')) throw new Error('Product commentary needs its exact reviewed identity and complete text');

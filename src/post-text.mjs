@@ -1,4 +1,4 @@
-import {dec19Completion} from './evidence.mjs';
+import {dec19Completion,reviewedDec26DailyResetReply} from './evidence.mjs';
 import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash} from './announcement-time.mjs';
 import {escapeHtml as e} from './shared.mjs';
 
@@ -45,6 +45,12 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ const daily=event&&reviewedDec26DailyResetReply(event.fullText,event);
+ if(daily&&event.contentHash===daily.contentHash){
+  const texts=daily.id==='2136713824992731588'?{"zh": "要不接下来几天，我每天都重置一次？", "zh-Hant": "要不接下來幾天，我每天都重置一次？", "ja": "これから数日間、毎日リセットするのはどう？", "ko": "앞으로 며칠간 매일 리셋하는 건 어때요?", "es": "¿Y si hago un restablecimiento cada día durante unos días?", "fr": "Et si je faisais une réinitialisation chaque jour pendant quelques jours ?", "de": "Wie wäre es, wenn ich ein paar Tage lang jeden Tag einen Reset durchführe?", "ar": "ما رأيكم لو أعدت ضبط الحدود كل يوم لبضعة أيام؟"}:{"zh": "等着瞧吧。", "zh-Hant": "等著瞧吧。", "ja": "まあ見てて。", "ko": "두고 봐요.", "es": "Ya verás.", "fr": "Tu verras.", "de": "Warte nur ab.", "ar": "انتظر وسترى."};
+  const outro={"zh": "另外，Chubby，圣诞快乐！", "zh-Hant": "另外，Chubby，聖誕快樂！", "ja": "それと、Chubby、メリークリスマス。", "ko": " 그리고 Chubby, 메리 크리스마스!", "es": " Además, ¡feliz Navidad, Chubby!", "fr": " Et joyeux Noël, Chubby !", "de": " Und frohe Weihnachten, Chubby!", "ar": " وأيضًا، عيد ميلاد مجيد يا Chubby!"};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:Object.fromEntries(translationLanguages.map(lang=>[lang,texts[lang]+(daily.id==='2136713824992731588'?outro[lang]:'')])),provider:'editorial-review'};
+ }
  if(event&&isDec25SecondReset(event.fullText,event)&&event.contentHash===dec25SecondResetHash(event.fullText)&&event.excerpt===dec25SecondReset.excerpt){
   const texts={
    zh:'本轮重置已基本生效。第二次重置将于明天下午4点（太平洋标准时间）前生效。',
