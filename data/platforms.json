@@ -7,30 +7,30 @@
       "state": "announced",
       "resetAt": "2026-12-27T00:00:00.000Z",
       "sourceUrl": "https://x.com/thsottiaux/status/2136595292728484104",
-      "verifiedAt": "2026-12-26T10:13:38.038Z",
+      "verifiedAt": "2026-12-26T14:10:45.399Z",
       "approximate": false,
       "sourceTimezone": "PST",
       "timeBasis": "literal-source-offset",
       "timeKind": "deadline"
     },
     "gifts": [],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "latest": {
       "id": "2136714611739308541",
+      "kind": "commentary",
+      "state": "information",
+      "reason": "reviewed-daily-reset-commentary",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2136714611739308541",
       "publishedAt": "2026-12-26T06:43:56.333Z",
-      "verifiedAt": "2026-12-26T10:05:05.183Z",
+      "verifiedAt": "2026-12-26T14:10:45.399Z",
       "excerpt": "Watch me",
       "fullText": "Watch me",
       "truncated": false,
       "provenance": "x-oembed",
       "rulesVersion": "1.4.40",
-      "contentHash": "f02427df986eb4eec31ae108d868ae685e3592cc36ff49f1a4d9583c76d8fab4",
-      "kind": "commentary",
-      "state": "information",
-      "reason": "reviewed-daily-reset-commentary"
+      "contentHash": "f02427df986eb4eec31ae108d868ae685e3592cc36ff49f1a4d9583c76d8fab4"
     },
     "lastReset": {
       "id": "2134413765903069224",
@@ -89,7 +89,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2136595292728484104",
       "publishedAt": "2026-12-25T22:49:48.464Z",
-      "verifiedAt": "2026-12-26T10:13:38.038Z",
+      "verifiedAt": "2026-12-26T14:10:45.399Z",
       "excerpt": "Mostly propagated. Second reset landing tomorrow by 4pm PST.",
       "fullText": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
       "truncated": false,
@@ -148,7 +148,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-26T10:14:05.902Z",
+        "verifiedAt": "2026-12-26T14:10:57.576Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -184,10 +184,10 @@
         "isResetCard": true
       }
     ],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-26T10:14:05.902Z",
+      "checkedAt": "2026-12-26T14:10:57.576Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
