@@ -1,4 +1,4 @@
-import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset, shortResetDeadline, shortBeforeTodayDeadline,dec25SecondReset,isDec25SecondReset,dec25SecondResetHash} from './announcement-time.mjs';
+import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset, shortResetDeadline, shortBeforeTodayDeadline,dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext} from './announcement-time.mjs';
 // Reviewed original: a public quota reset deadline, not confirmation or plan scope.
 const dec12AnnouncementId = '2131494304573215049';
 const dec12AnnouncementBody = "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 Another fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11. Two reasons to celebrate. Reset lands by 8pm PST. Enjoy.";
@@ -39,7 +39,11 @@ export const dec26DailyResetReplies = [
 ];
 export const isDec26DailyResetReplySource = source => source?.author?.toLowerCase()==='thsottiaux' && dec26DailyResetReplies.some(post=>post.id===source.id);
 export const reviewedDec26DailyResetReply = (text,source={}) => !source.truncated && isDec26DailyResetReplySource(source) ? dec26DailyResetReplies.find(post=>post.id===source.id && post.publishedAt===source.publishedAt && post.body===text) : undefined;
-export const RULES_VERSION = '1.4.40';
+// Exact official reply to the Dec 26 “It is time” post: progress estimate,
+ // not a completion or a new reset deadline.
+export const dec26ResetProgress={id:'2136950577896870018',author:'thsottiaux',publishedAt:'2026-12-26T22:21:35.049Z',body:'Give it 15 mins, should be all set',contentHash:'04d6a5e861df5b16f187e4f5f1b5b926aa40485cbb4acab03eb772a5200e55ad'};
+export const isDec26ResetProgress=(text,{id,author='',publishedAt,truncated=false}={})=>!truncated&&id===dec26ResetProgress.id&&author.toLowerCase()===dec26ResetProgress.author&&publishedAt===dec26ResetProgress.publishedAt&&text===dec26ResetProgress.body;
+export const RULES_VERSION = '1.4.41';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -133,7 +137,7 @@ export function reclassifyEvents(events) {
     if (result.kind === 'other') return [];
     const {resetAt, approximate, sourceTimezone, timeBasis, timeKind, deadlineText, nextResetNotice, ...record} = event;
     return [{...record, ...result, rulesVersion: RULES_VERSION,
-      ...(result.reason==='reviewed-second-reset-deadline'?{excerpt:dec25SecondReset.excerpt}:{}),
+      ...(result.reason==='reviewed-second-reset-deadline'?{excerpt:dec25SecondReset.excerpt}:result.reason==='reviewed-plus-completion-next-deadline'?{excerpt:dec27PlusCompletionNext.excerpt}:{}),
       ...(result.kind==='global' && result.state==='announced' ? (announcementTime(event.fullText,event.publishedAt,event)||(resetAt?{resetAt,approximate,sourceTimezone,timeBasis,timeKind}:{})) : {})}];
   });
 }
@@ -188,6 +192,12 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   const unknown = { kind: 'signal', state: 'unconfirmed', reason: 'ambiguous' };
   const reviewed=reviewedResetAnnouncement({id,author,text:value});
   const linked=author.toLowerCase()==='thsottiaux' && needsResetContext(value,{id,author});
+  // Reviewed identities bypass generic keyword matching; changed/partial
+  // source never promotes into scheduled or completed evidence.
+  if(id===dec26ResetProgress.id&&author.toLowerCase()===dec26ResetProgress.author)
+    return isDec26ResetProgress(text,{id,author,publishedAt,truncated})?{kind:'commentary',state:'information',reason:'reviewed-reset-progress'}:unknown;
+  if(id===dec27PlusCompletionNext.id&&author.toLowerCase()===dec27PlusCompletionNext.author)
+    return isDec27PlusCompletionNext(text,{id,author,publishedAt,truncated})?{kind:'global',state:'announced',reason:'reviewed-plus-completion-next-deadline'}:unknown;
   if(isDec26DailyResetReplySource({id,author}))return reviewedDec26DailyResetReply(text,{id,author,publishedAt,truncated}) ? {kind:'commentary',state:'information',reason:'reviewed-daily-reset-commentary'} : {...unknown,reason:truncated?'truncated':'reviewed-source-changed'};
   if(isReviewedResetSource({id,author}) && !reviewed)return {...unknown,reason:truncated?'truncated':'reviewed-source-changed'};
   if (!isRelevant(value, {author}) && !linked) return { kind: 'other', state: 'information', reason: 'unrelated' };
@@ -307,6 +317,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
 export function evidenceExcerpt(text,source={}) {
   if (isDec19Completion(text,source)) return 'Back to 100%.';
   if (isDec25SecondReset(text,source)) return dec25SecondReset.excerpt;
+  if(isDec27PlusCompletionNext(text,{...source,publishedAt:dec27PlusCompletionNext.publishedAt}))return dec27PlusCompletionNext.excerpt;
   const sentences = text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/);
   const sentence = isResetCompletionAndNext(text)?sentences.slice(0,2).join(' '):sentences.find(part => /(?:global reset|banked reset|reset usage|reset (?:has|will)|usage.{0,45}(?:improv|less|reduc))/i.test(part)) || sentences.find(part => /reset|usage|quota|limit/i.test(part)) || text;
   const words = sentence.trim().split(/\s+/).filter(Boolean);
@@ -343,6 +354,13 @@ export function validateEvent(event) {
   if (event.reason==='reviewed-manual-grant' && (event.kind!=='banked' || event.state!=='reported' || !isManualResetGrant(event))) throw new Error('Manual reset grant needs its exact reviewed identity and complete text');
   if (event.reason==='reviewed-bank-grant' && (event.kind!=='banked' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-bank-grant')) throw new Error('Bank grant needs its pinned source and verified editorial context');
   if (event.reason==='reviewed-completion' && (event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-completion')) throw new Error('Reviewed completion needs its pinned source and verified editorial context');
+  if(event.reason==='reviewed-reset-progress'||(event.id===dec26ResetProgress.id&&event.kind==='commentary')){
+    if(event.reason!=='reviewed-reset-progress'||event.kind!=='commentary'||event.state!=='information'||!isDec26ResetProgress(event.fullText,event)||event.contentHash!==dec26ResetProgress.contentHash||event.resetAt!=null||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined)throw new Error('Reset progress requires its exact source, not confirmation or schedule');
+  }
+  if(event.reason==='reviewed-plus-completion-next-deadline'||(event.id===dec27PlusCompletionNext.id&&event.kind==='global')){
+    const schedule=announcementTime(event.fullText||'',event.publishedAt,event);
+    if(event.reason!=='reviewed-plus-completion-next-deadline'||event.kind!=='global'||event.state!=='announced'||!isDec27PlusCompletionNext(event.fullText,event)||event.contentHash!==dec27PlusCompletionNext.contentHash||event.excerpt!==dec27PlusCompletionNext.excerpt||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||!schedule||Object.entries(schedule).some(([key,val])=>event[key]!==val))throw new Error('Plus-only completion needs exact original and separate next deadline, without all-account claims or next eligibility');
+  }
   if (event.reason==='reviewed-second-reset-deadline' || (event.id===dec25SecondReset.id&&event.kind==='global')) {
     const schedule=announcementTime(event.fullText||'',event.publishedAt,event);
     if(event.reason!=='reviewed-second-reset-deadline'||event.kind!=='global'||event.state!=='announced'||

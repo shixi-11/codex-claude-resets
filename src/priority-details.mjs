@@ -7,6 +7,18 @@ import {postPlatform,accountReportForReset} from './evidence.mjs';
 import {watchCopy} from './watch-copy.mjs';
 import {escapeHtml as e} from './shared.mjs';
 import {localResetTime} from './reset-status.mjs';
+import {isDec27PlusCompletionNext} from './announcement-time.mjs';
+const plusCompletionCopy={
+ en:['Since official Plus completion report','The earlier completion report covers Plus only; eligibility for the next reset was not specified.'],
+ zh:['距 Plus 官方完成报告','此前完成报告仅明确 Plus；下一轮重置的适用套餐尚未公布。'],
+ 'zh-Hant':['距 Plus 官方完成報告','此前完成報告僅明確 Plus；下一輪重置的適用方案尚未公布。'],
+ ja:['Plus の公式完了報告から','前回の完了報告は Plus のみについてです。次回の対象プランは未発表です。'],
+ ko:['Plus 공식 완료 보고 이후','이전 완료 보고는 Plus에 한정됩니다. 다음 초기화의 대상 요금제는 아직 발표되지 않았습니다.'],
+ es:['Desde el aviso oficial de finalización de Plus','El aviso anterior de finalización solo se refiere a Plus; no se han especificado los planes del próximo restablecimiento.'],
+ fr:['Depuis l’avis officiel de fin pour Plus','Le précédent avis de fin concerne uniquement Plus ; les offres admissibles à la prochaine réinitialisation ne sont pas précisées.'],
+ de:['Seit der offiziellen Plus-Abschlussmeldung','Die vorherige Abschlussmeldung betrifft nur Plus; die berechtigten Tarife für den nächsten Reset wurden nicht genannt.'],
+ ar:['منذ إعلان اكتمال إعادة تعيين Plus الرسمي','يخص إعلان الاكتمال السابق Plus فقط؛ ولم تُحدَّد الخطط المؤهلة لإعادة التعيين المقبلة.']
+};
 const rows={
 en:['Latest relevant post','Previous resets','Past 7 days','Completion announcement time; the exact reset time was not published.','No verified related post yet','Latest reset','Confirmed complete','Not a confirmed reset time'],
 zh:['最新相关推文','前几次重置','最近7天','显示完成公告的发布时间；原文未给出精确重置时刻。','暂无已核实的相关推文','上次重置','已确认完成','未确认重置时间'],
@@ -43,10 +55,13 @@ export function accountReportDetails(platform,lang){
 }
 export function priorityDetails(platform,id,events,lang,now=Date.now()){
  const t=priorityCopy[lang],list=(events||[]).filter(ev=>belongs(ev,id)).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
- const latest=list.find(ev=>['global','banked'].includes(ev.kind)&&['announced','reported'].includes(ev.state))||list[0]||platform.latest,last=platform.lastReset;
+ const latest=list.find(ev=>['global','banked'].includes(ev.kind)&&['announced','reported'].includes(ev.state))||list[0]||platform.latest;
+ const plus=list.find(ev=>ev.reason==='reviewed-plus-completion-next-deadline'&&isDec27PlusCompletionNext(ev.fullText,ev));
+ const scoped=plus&&(!platform.lastReset||Date.parse(plus.publishedAt)>Date.parse(platform.lastReset.publishedAt));
+ const last=scoped?plus:platform.lastReset;
  const when=at=>localResetTime(at,lang);
- return `<div class="latest-post"><div class="priority-label"><span>${e(t.latest)}</span>${latest?`<time datetime="${e(latest.publishedAt)}">${e(when(latest.publishedAt))}</time>`:''}</div>${latest?`<a class="tweet-source" href="${e(latest.sourceUrl)}" target="_blank" rel="noopener noreferrer"><span>@${e(latest.author)}</span><span class="source-action"><span class="source-action-label">${e(sourceAction[lang])}</span><span class="source-arrow" aria-hidden="true">↗</span></span></a>${postText(latest,lang,'tweet-excerpt')}<p class="tweet-meaning"><span class="post-kind" data-kind="${e(latest.kind)}">${e(latest.reason==='replacement-credit'?replacementLabels[lang]:postKindLabel(latest.kind,lang))}</span> ${creditStatusMarkup(latest,lang,now)||e(latest.reason==='reviewed-bank-grant'?eventStateLabel(latest,lang):latest.kind==='global'&&latest.state==='reported'?t.complete:latest.state==='unconfirmed'?t.unconfirmed:postStateLabel(latest.state,lang))}</p>${creditNoticeMarkup(latest,lang,now)}`:`<p>${e(t.empty)}</p>`}</div>
- ${accountReportDetails(platform,lang)}<div class="last-reset"><span>${e(accountReportForReset(platform.reset,platform.accountReports)?userReportCopy[lang].officialElapsed:elapsedLabel[lang])}</span><span data-last-reset data-reset-elapsed="${e(last?.publishedAt||'')}" title="${last?e(when(last.publishedAt)):''}">${last?e(elapsedSince(last.publishedAt,lang)):e(watchCopy[lang].noHistory)}</span></div>
+ return `<div class="latest-post"><div class="priority-label"><span>${e(t.latest)}</span>${latest?`<time datetime="${e(latest.publishedAt)}">${e(when(latest.publishedAt))}</time>`:''}</div>${latest?`<a class="tweet-source" href="${e(latest.sourceUrl)}" target="_blank" rel="noopener noreferrer"><span>@${e(latest.author)}</span><span class="source-action"><span class="source-action-label">${e(sourceAction[lang])}</span><span class="source-arrow" aria-hidden="true">↗</span></span></a>${postText(latest,lang,'tweet-excerpt')}<p class="tweet-meaning"><span class="post-kind" data-kind="${e(latest.kind)}">${e(latest.reason==='replacement-credit'?replacementLabels[lang]:postKindLabel(latest.kind,lang))}</span> ${creditStatusMarkup(latest,lang,now)||e(latest.reason==='reviewed-bank-grant'?eventStateLabel(latest,lang):latest.kind==='global'&&latest.state==='reported'?t.complete:latest.state==='unconfirmed'?t.unconfirmed:postStateLabel(latest.state,lang))}</p>${creditNoticeMarkup(latest,lang,now)}${latest.reason==='reviewed-plus-completion-next-deadline'?'<p class="tweet-excerpt" data-plan-scope="Plus">'+e(plusCompletionCopy[lang][1])+'</p>':''}`:`<p>${e(t.empty)}</p>`}</div>
+ ${accountReportDetails(platform,lang)}<div class="last-reset"><span>${e(scoped?plusCompletionCopy[lang][0]:accountReportForReset(platform.reset,platform.accountReports)?userReportCopy[lang].officialElapsed:elapsedLabel[lang])}</span><span data-last-reset data-reset-elapsed="${e(last?.publishedAt||'')}" title="${last?e(when(last.publishedAt)):''}">${last?e(elapsedSince(last.publishedAt,lang)):e(watchCopy[lang].noHistory)}</span></div>
 `;
 }
 const kindRows={en:['Quota reset','Reset credit','Usage change','Unconfirmed signal'],zh:['额度重置','重置卡','额度变化','未确认线索'],'zh-Hant':['額度重置','重置卡','額度變化','未確認線索'],ja:['利用枠リセット','リセット権','利用枠の変更','未確認情報'],ko:['사용량 초기화','초기화 이용권','사용량 변경','미확인 정보'],es:['Restablecimiento','Crédito de restablecimiento','Cambio de uso','Indicio sin confirmar'],fr:['Réinitialisation','Crédit de réinitialisation','Changement d’utilisation','Information non confirmée'],de:['Limit-Reset','Reset-Guthaben','Nutzungsänderung','Unbestätigter Hinweis'],ar:['إعادة ضبط الحد','رصيد إعادة ضبط','تغيير الاستخدام','إشارة غير مؤكّدة']};

@@ -1,5 +1,5 @@
-import {dec19Completion,reviewedDec26DailyResetReply} from './evidence.mjs';
-import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash} from './announcement-time.mjs';
+import {dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress} from './evidence.mjs';
+import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext} from './announcement-time.mjs';
 import {escapeHtml as e} from './shared.mjs';
 
 export const translationLanguages=['zh','zh-Hant','ja','ko','es','fr','de','ar'];
@@ -45,6 +45,23 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ if(event&&isDec27PlusCompletionNext(event.fullText,event)&&event.contentHash===dec27PlusCompletionNext.contentHash&&event.excerpt===dec27PlusCompletionNext.excerpt){
+  const texts={
+   zh:'Plus 额度重置遇到了一点卡顿，但现在已经完成了。明天还会再来一次庆祝节日，将于下午 4 点（太平洋标准时间）前生效。',
+   'zh-Hant':'Plus 額度重置遇到了一點卡頓，但現在已經完成了。明天還會再來一次慶祝節日，將於下午 4 點（太平洋標準時間）前生效。',
+   ja:'Plus の利用枠のリセットに少し遅れが出ましたが、完了しました。祝日を祝って、明日ももう一度リセットします。午後4時（太平洋標準時）までに反映されます。',
+   ko:'Plus 한도 초기화에 약간의 지연이 있었지만 이제 완료됐습니다. 연휴를 기념해 내일 한 번 더 초기화합니다. 오후 4시(태평양 표준시)까지 적용됩니다.',
+   es:'El restablecimiento de Plus sufrió un pequeño retraso, pero ya se ha completado. Mañana habrá otro para celebrar las fiestas. Se aplicará a más tardar a las 4 p. m. (hora estándar del Pacífico).',
+   fr:'La réinitialisation de Plus a pris un peu de retard, mais elle est maintenant terminée. Une autre aura lieu demain pour célébrer les fêtes. Elle sera appliquée au plus tard à 16 h (heure normale du Pacifique).',
+   de:'Beim Plus-Reset gab es eine kleine Verzögerung, aber er ist jetzt abgeschlossen. Zur Feier der Feiertage folgt morgen ein weiterer Reset, spätestens um 16 Uhr (Pazifische Standardzeit).',
+   ar:'تأخرت إعادة تعيين حدود Plus قليلاً، لكنها اكتملت الآن. وغداً ستكون هناك إعادة تعيين أخرى احتفالاً بالأعياد، وستُطبَّق بحلول الرابعة مساءً بتوقيت المحيط الهادئ القياسي.',
+  };
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};
+ }
+ if(event&&isDec26ResetProgress(event.fullText,event)&&event.contentHash===dec26ResetProgress.contentHash){
+  const texts={zh:'再等 15 分钟，应该就都准备好了。','zh-Hant':'再等 15 分鐘，應該就都準備好了。',ja:'あと15分待ってください。準備が整うはずです。',ko:'15분만 기다려 주세요. 그러면 준비가 될 겁니다.',es:'Dale 15 minutos; debería estar todo listo.',fr:'Attendez encore 15 minutes, tout devrait être prêt.',de:'Gebt dem Ganzen 15 Minuten, dann sollte alles bereit sein.',ar:'انتظروا 15 دقيقة، يُفترض أن يصبح كل شيء جاهزاً.'};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};
+ }
  const daily=event&&reviewedDec26DailyResetReply(event.fullText,event);
  if(daily&&event.contentHash===daily.contentHash){
   const texts=daily.id==='2136713824992731588'?{"zh": "要不接下来几天，我每天都重置一次？", "zh-Hant": "要不接下來幾天，我每天都重置一次？", "ja": "これから数日間、毎日リセットするのはどう？", "ko": "앞으로 며칠간 매일 리셋하는 건 어때요?", "es": "¿Y si hago un restablecimiento cada día durante unos días?", "fr": "Et si je faisais une réinitialisation chaque jour pendant quelques jours ?", "de": "Wie wäre es, wenn ich ein paar Tage lang jeden Tag einen Reset durchführe?", "ar": "ما رأيكم لو أعدت ضبط الحدود كل يوم لبضعة أيام؟"}:{"zh": "等着瞧吧。", "zh-Hant": "等著瞧吧。", "ja": "まあ見てて。", "ko": "두고 봐요.", "es": "Ya verás.", "fr": "Tu verras.", "de": "Warte nur ab.", "ar": "انتظر وسترى."};
