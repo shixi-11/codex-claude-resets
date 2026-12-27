@@ -4280,8 +4280,29 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-26T10:14:12.935Z"
+    },
+    "2136995950824673692": {
+      "excerpt": "Plus reset got a bit stuck, but done now.",
+      "contentHash": "1476110753240acbe5ab25e52b629e795b7d822a3a3c4966a22c5152034d365a",
+      "texts": {
+        "zh": "Plus 重置有点卡住了，不过现在已经完成了。",
+        "zh-Hant": "另外，重置有點卡住，不過現在已經完成了。",
+        "ja": "プラスのリセットはちょっと手間取ったけど、今は終わった。",
+        "ko": "플러스 리셋이 좀 걸렸는데, 이제 끝났어.",
+        "de": "Plus-Reset hat sich etwas verzögert, ist aber jetzt erledigt."
+      },
+      "fullText": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+      "fullTexts": {
+        "zh": "Plus 重置有点卡住了，不过现在已经完成了。明天还有一个，用来庆祝节日。太平洋标准时间下午 4 点前送达。",
+        "zh-Hant": "另外，重置有點卡住，不過現在已經完成了。明天還有另一個，用來慶祝假期。太平洋標準時間下午 4 點前會到貨。",
+        "ja": "プラスのリセットはちょっと手間取ったけど、今は終わった。明日は祝日を祝うもう1つが届く。太平洋標準時の午後4時までには着く。",
+        "ko": "플러스 리셋이 좀 걸렸는데, 이제 끝났어. 내일은 연휴를 기념하는 또 하나가 있어. 태평양 표준시 오후 4시까지 도착해.",
+        "de": "Plus-Reset hat sich etwas verzögert, ist aber jetzt erledigt. Morgen gibt es noch einen zum Feiern der Feiertage. Kommt bis 16 Uhr PST an."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-27T01:57:20.279Z"
     }
   },
-  "pending": 477,
-  "lastAttemptAt": "2026-12-26T22:47:28.056Z"
+  "pending": 480,
+  "lastAttemptAt": "2026-12-27T01:58:02.335Z"
 }
