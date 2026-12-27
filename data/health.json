@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-27T02:23:34.578Z",
+  "lastAttemptAt": "2026-12-27T08:46:26.645Z",
   "lastSuccessAt": "2026-12-27T02:23:34.578Z",
-  "discoveryAt": "2026-12-27T02:23:34.578Z",
+  "discoveryAt": "2026-12-27T08:46:26.645Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -10,7 +10,7 @@
       "author": "thsottiaux",
       "platform": "codex",
       "ok": true,
-      "candidates": 20,
+      "candidates": 21,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
@@ -51,7 +51,7 @@
     },
     {
       "name": "@ClaudeDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/id:2024518793679294464/statuses?count=40&with_replies=1",
       "author": "ClaudeDevs",
       "platform": "claude",
       "ok": true,
@@ -59,6 +59,18 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:2024518793679294464/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -69,13 +81,26 @@
       "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
       "author": "AnthropicAI",
       "platform": "claude",
-      "ok": true,
-      "candidates": 14,
+      "ok": false,
+      "error": "HTTP 500",
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
-          "ok": true,
-          "status": 200
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
         }
       ]
     },
@@ -88,22 +113,40 @@
       "candidates": 10
     },
     {
+      "name": "Codex Reset Monitor · discovery only",
+      "url": "https://codexreset.org/",
+      "ok": false,
+      "error": "fetch failed"
+    },
+    {
+      "name": "Codex Resets · discovery only",
+      "url": "https://codex-resets.com/",
+      "ok": true,
+      "candidates": 81
+    },
+    {
+      "name": "Reset Radar · Claude link discovery only",
+      "url": "https://www.resetradar.com/data/events.json",
+      "ok": true,
+      "candidates": 48
+    },
+    {
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 8,
+      "checked": 7,
       "failed": 0
     }
   ],
-  "status": "ok",
+  "status": "degraded",
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-27T02:23:34.578Z",
+      "lastAttemptAt": "2026-12-27T08:46:26.645Z",
       "status": "ok",
       "checked": 5,
       "failed": 0,
-      "discovered": 40,
+      "discovered": 41,
       "authors": [
         {
           "author": "thsottiaux",
@@ -118,14 +161,14 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-27T02:23:34.578Z"
+      "lastSuccessAt": "2026-12-27T08:46:26.645Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-27T02:23:34.578Z",
-      "status": "ok",
-      "checked": 3,
+      "lastAttemptAt": "2026-12-27T08:46:26.645Z",
+      "status": "degraded",
+      "checked": 2,
       "failed": 0,
-      "discovered": 44,
+      "discovered": 30,
       "authors": [
         {
           "author": "ClaudeDevs",
@@ -133,7 +176,7 @@
         },
         {
           "author": "AnthropicAI",
-          "ok": true
+          "ok": false
         },
         {
           "author": "claudeai",
