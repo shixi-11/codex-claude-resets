@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-27T20:01:13.644Z",
-  "lastSuccessAt": "2026-12-27T20:01:13.644Z",
-  "discoveryAt": "2026-12-27T20:01:13.644Z",
+  "lastAttemptAt": "2026-12-27T23:48:04.942Z",
+  "lastSuccessAt": "2026-12-27T23:48:04.942Z",
+  "discoveryAt": "2026-12-27T23:48:04.942Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -59,12 +59,6 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -105,7 +99,7 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-27T20:01:13.644Z",
+      "lastAttemptAt": "2026-12-27T23:48:04.942Z",
       "status": "ok",
       "checked": 5,
       "failed": 0,
@@ -124,10 +118,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-27T20:01:13.644Z"
+      "lastSuccessAt": "2026-12-27T23:48:04.942Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-27T20:01:13.644Z",
+      "lastAttemptAt": "2026-12-27T23:48:04.942Z",
       "status": "ok",
       "checked": 3,
       "failed": 0,
@@ -146,7 +140,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-27T20:01:13.644Z"
+      "lastSuccessAt": "2026-12-27T23:48:04.942Z"
     }
   }
 }
