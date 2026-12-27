@@ -4282,25 +4282,56 @@
       "translatedAt": "2026-12-26T10:14:12.935Z"
     },
     "2136995950824673692": {
-      "excerpt": "Plus reset got a bit stuck, but done now.",
+      "excerpt": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+      "fullText": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
       "contentHash": "1476110753240acbe5ab25e52b629e795b7d822a3a3c4966a22c5152034d365a",
       "texts": {
-        "zh": "Plus 重置有点卡住了，不过现在已经完成了。",
-        "zh-Hant": "另外，重置有點卡住，不過現在已經完成了。",
-        "ja": "プラスのリセットはちょっと手間取ったけど、今は終わった。",
-        "ko": "플러스 리셋이 좀 걸렸는데, 이제 끝났어.",
-        "de": "Plus-Reset hat sich etwas verzögert, ist aber jetzt erledigt."
+        "zh": "Plus 额度重置遇到了一点卡顿，但现在已经完成了。明天还会再来一次庆祝节日，将于下午 4 点（太平洋标准时间）前生效。",
+        "zh-Hant": "Plus 額度重置遇到了一點卡頓，但現在已經完成了。明天還會再來一次慶祝節日，將於下午 4 點（太平洋標準時間）前生效。",
+        "ja": "Plus の利用枠のリセットに少し遅れが出ましたが、完了しました。祝日を祝って、明日ももう一度リセットします。午後4時（太平洋標準時）までに反映されます。",
+        "ko": "Plus 한도 초기화에 약간의 지연이 있었지만 이제 완료됐습니다. 연휴를 기념해 내일 한 번 더 초기화합니다. 오후 4시(태평양 표준시)까지 적용됩니다.",
+        "es": "El restablecimiento de Plus sufrió un pequeño retraso, pero ya se ha completado. Mañana habrá otro para celebrar las fiestas. Se aplicará a más tardar a las 4 p. m. (hora estándar del Pacífico).",
+        "fr": "La réinitialisation de Plus a pris un peu de retard, mais elle est maintenant terminée. Une autre aura lieu demain pour célébrer les fêtes. Elle sera appliquée au plus tard à 16 h (heure normale du Pacifique).",
+        "de": "Beim Plus-Reset gab es eine kleine Verzögerung, aber er ist jetzt abgeschlossen. Zur Feier der Feiertage folgt morgen ein weiterer Reset, spätestens um 16 Uhr (Pazifische Standardzeit).",
+        "ar": "تأخرت إعادة تعيين حدود Plus قليلاً، لكنها اكتملت الآن. وغداً ستكون هناك إعادة تعيين أخرى احتفالاً بالأعياد، وستُطبَّق بحلول الرابعة مساءً بتوقيت المحيط الهادئ القياسي."
       },
-      "fullText": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
       "fullTexts": {
-        "zh": "Plus 重置有点卡住了，不过现在已经完成了。明天还有一个，用来庆祝节日。太平洋标准时间下午 4 点前送达。",
-        "zh-Hant": "另外，重置有點卡住，不過現在已經完成了。明天還有另一個，用來慶祝假期。太平洋標準時間下午 4 點前會到貨。",
-        "ja": "プラスのリセットはちょっと手間取ったけど、今は終わった。明日は祝日を祝うもう1つが届く。太平洋標準時の午後4時までには着く。",
-        "ko": "플러스 리셋이 좀 걸렸는데, 이제 끝났어. 내일은 연휴를 기념하는 또 하나가 있어. 태평양 표준시 오후 4시까지 도착해.",
-        "de": "Plus-Reset hat sich etwas verzögert, ist aber jetzt erledigt. Morgen gibt es noch einen zum Feiern der Feiertage. Kommt bis 16 Uhr PST an."
+        "zh": "Plus 额度重置遇到了一点卡顿，但现在已经完成了。明天还会再来一次庆祝节日，将于下午 4 点（太平洋标准时间）前生效。",
+        "zh-Hant": "Plus 額度重置遇到了一點卡頓，但現在已經完成了。明天還會再來一次慶祝節日，將於下午 4 點（太平洋標準時間）前生效。",
+        "ja": "Plus の利用枠のリセットに少し遅れが出ましたが、完了しました。祝日を祝って、明日ももう一度リセットします。午後4時（太平洋標準時）までに反映されます。",
+        "ko": "Plus 한도 초기화에 약간의 지연이 있었지만 이제 완료됐습니다. 연휴를 기념해 내일 한 번 더 초기화합니다. 오후 4시(태평양 표준시)까지 적용됩니다.",
+        "es": "El restablecimiento de Plus sufrió un pequeño retraso, pero ya se ha completado. Mañana habrá otro para celebrar las fiestas. Se aplicará a más tardar a las 4 p. m. (hora estándar del Pacífico).",
+        "fr": "La réinitialisation de Plus a pris un peu de retard, mais elle est maintenant terminée. Une autre aura lieu demain pour célébrer les fêtes. Elle sera appliquée au plus tard à 16 h (heure normale du Pacifique).",
+        "de": "Beim Plus-Reset gab es eine kleine Verzögerung, aber er ist jetzt abgeschlossen. Zur Feier der Feiertage folgt morgen ein weiterer Reset, spätestens um 16 Uhr (Pazifische Standardzeit).",
+        "ar": "تأخرت إعادة تعيين حدود Plus قليلاً، لكنها اكتملت الآن. وغداً ستكون هناك إعادة تعيين أخرى احتفالاً بالأعياد، وستُطبَّق بحلول الرابعة مساءً بتوقيت المحيط الهادئ القياسي."
       },
-      "provider": "FxEmbed",
-      "translatedAt": "2026-12-27T01:57:20.279Z"
+      "provider": "editorial-review"
+    },
+    "2136950577896870018": {
+      "excerpt": "Give it 15 mins, should be all set",
+      "fullText": "Give it 15 mins, should be all set",
+      "contentHash": "04d6a5e861df5b16f187e4f5f1b5b926aa40485cbb4acab03eb772a5200e55ad",
+      "texts": {
+        "zh": "再等 15 分钟，应该就都准备好了。",
+        "zh-Hant": "再等 15 分鐘，應該就都準備好了。",
+        "ja": "あと15分待ってください。準備が整うはずです。",
+        "ko": "15분만 기다려 주세요. 그러면 준비가 될 겁니다.",
+        "es": "Dale 15 minutos; debería estar todo listo.",
+        "fr": "Attendez encore 15 minutes, tout devrait être prêt.",
+        "de": "Gebt dem Ganzen 15 Minuten, dann sollte alles bereit sein.",
+        "ar": "انتظروا 15 دقيقة، يُفترض أن يصبح كل شيء جاهزاً."
+      },
+      "fullTexts": {
+        "zh": "再等 15 分钟，应该就都准备好了。",
+        "zh-Hant": "再等 15 分鐘，應該就都準備好了。",
+        "ja": "あと15分待ってください。準備が整うはずです。",
+        "ko": "15분만 기다려 주세요. 그러면 준비가 될 겁니다.",
+        "es": "Dale 15 minutos; debería estar todo listo.",
+        "fr": "Attendez encore 15 minutes, tout devrait être prêt.",
+        "de": "Gebt dem Ganzen 15 Minuten, dann sollte alles bereit sein.",
+        "ar": "انتظروا 15 دقيقة، يُفترض أن يصبح كل شيء جاهزاً."
+      },
+      "provider": "editorial-review"
     }
   },
   "pending": 480,

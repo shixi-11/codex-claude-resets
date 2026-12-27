@@ -21,8 +21,22 @@ export const dec25SecondReset = {
 export const isDec25SecondReset = (text,{id,author='',truncated=false}={}) =>
  !truncated&&id===dec25SecondReset.id&&author.toLowerCase()===dec25SecondReset.author&&(text===dec25SecondReset.body||text===dec25SecondReset.body+dec25SecondReset.quoteSuffix);
 export const dec25SecondResetHash = text => text===dec25SecondReset.body?dec25SecondReset.contentHash:dec25SecondReset.quoteContentHash;
+// The previous Plus report is plan-specific. The same post announces a new
+// reset by a source-local deadline, with no stated eligibility for that cycle.
+export const dec27PlusCompletionNext = {
+ id:'2136995950824673692',author:'thsottiaux',publishedAt:'2026-12-27T01:21:52.798Z',
+ body:'Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.',
+ excerpt:'Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.',
+ contentHash:'1476110753240acbe5ab25e52b629e795b7d822a3a3c4966a22c5152034d365a',
+};
+export const isDec27PlusCompletionNext=(text,{id,author='',publishedAt,truncated=false}={})=>
+ !truncated&&id===dec27PlusCompletionNext.id&&author.toLowerCase()===dec27PlusCompletionNext.author&&publishedAt===dec27PlusCompletionNext.publishedAt&&text===dec27PlusCompletionNext.body;
 export function announcementTime(text, publishedAt, {id,truncated=false,author=""}={}) {
  if(truncated) return null;
+ if(isDec27PlusCompletionNext(text,{id,author,publishedAt})){
+  // Posted Dec 26 17:21 PST, tomorrow 16:00 PST = Dec 28 00:00 UTC.
+  return {resetAt:'2026-12-28T00:00:00.000Z',sourceTimezone:'PST',approximate:false,timeBasis:'literal-source-offset',timeKind:'deadline'};
+ }
  if(isDec25SecondReset(text,{id,author})&&publishedAt===dec25SecondReset.publishedAt){
   // 14:49 PST Dec 25 + one local calendar day, 16:00 PST = Dec 27 00:00 UTC.
   return {resetAt:'2026-12-27T00:00:00.000Z',sourceTimezone:'PST',approximate:false,timeBasis:'literal-source-offset',timeKind:'deadline'};
