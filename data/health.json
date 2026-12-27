@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-27T01:56:55.078Z",
-  "lastSuccessAt": "2026-12-27T01:56:55.078Z",
-  "discoveryAt": "2026-12-27T01:56:55.078Z",
+  "lastAttemptAt": "2026-12-27T02:23:34.578Z",
+  "lastSuccessAt": "2026-12-27T02:23:34.578Z",
+  "discoveryAt": "2026-12-27T02:23:34.578Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -14,12 +14,6 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -27,7 +21,7 @@
     },
     {
       "name": "@OpenAIDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
       "author": "OpenAIDevs",
       "platform": "codex",
       "ok": true,
@@ -35,12 +29,6 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -54,12 +42,6 @@
       "ok": true,
       "candidates": 13,
       "attempts": [
-        {
-          "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
           "ok": true,
@@ -92,12 +74,6 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -123,7 +99,7 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-27T01:56:55.078Z",
+      "lastAttemptAt": "2026-12-27T02:23:34.578Z",
       "status": "ok",
       "checked": 5,
       "failed": 0,
@@ -142,10 +118,10 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-27T01:56:55.078Z"
+      "lastSuccessAt": "2026-12-27T02:23:34.578Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-27T01:56:55.078Z",
+      "lastAttemptAt": "2026-12-27T02:23:34.578Z",
       "status": "ok",
       "checked": 3,
       "failed": 0,
@@ -164,7 +140,7 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-27T01:56:55.078Z"
+      "lastSuccessAt": "2026-12-27T02:23:34.578Z"
     }
   }
 }
