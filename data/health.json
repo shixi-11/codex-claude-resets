@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-28T09:59:17.503Z",
-  "lastSuccessAt": "2026-12-27T23:48:04.942Z",
-  "discoveryAt": "2026-12-28T09:59:17.503Z",
+  "lastAttemptAt": "2026-12-28T16:46:22.846Z",
+  "lastSuccessAt": "2026-12-28T16:46:22.846Z",
+  "discoveryAt": "2026-12-28T16:46:22.846Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -9,32 +9,19 @@
       "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
       "author": "thsottiaux",
       "platform": "codex",
-      "ok": false,
-      "error": "HTTP 500",
+      "ok": true,
+      "candidates": 21,
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
+          "ok": true,
+          "status": 200
         }
       ]
     },
     {
       "name": "@OpenAIDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
       "author": "OpenAIDevs",
       "platform": "codex",
       "ok": true,
@@ -42,18 +29,6 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -69,12 +44,6 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -88,12 +57,6 @@
       "ok": true,
       "candidates": 20,
       "attempts": [
-        {
-          "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
           "ok": true,
@@ -121,48 +84,30 @@
       "url": "https://api.fxtwitter.com/2/profile/claudeai/statuses?count=40&with_replies=1",
       "author": "claudeai",
       "platform": "claude",
-      "ok": false,
-      "error": "HTTP 404"
-    },
-    {
-      "name": "Codex Reset Monitor · discovery only",
-      "url": "https://codexreset.org/",
-      "ok": false,
-      "error": "fetch failed"
-    },
-    {
-      "name": "Codex Resets · discovery only",
-      "url": "https://codex-resets.com/",
       "ok": true,
-      "candidates": 81
-    },
-    {
-      "name": "Reset Radar · Claude link discovery only",
-      "url": "https://www.resetradar.com/data/events.json",
-      "ok": true,
-      "candidates": 48
+      "candidates": 10
     },
     {
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 52,
+      "checked": 9,
       "failed": 0
     }
   ],
-  "status": "degraded",
+  "status": "ok",
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-28T09:59:17.503Z",
-      "status": "degraded",
-      "checked": 40,
+      "lastAttemptAt": "2026-12-28T16:46:22.846Z",
+      "status": "ok",
+      "checked": 6,
       "failed": 0,
-      "discovered": 60,
+      "discovered": 41,
       "authors": [
         {
           "author": "thsottiaux",
-          "ok": false
+          "ok": true
         },
         {
           "author": "OpenAIDevs",
@@ -173,14 +118,14 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-27T23:48:04.942Z"
+      "lastSuccessAt": "2026-12-28T16:46:22.846Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-28T09:59:17.503Z",
-      "status": "degraded",
-      "checked": 12,
+      "lastAttemptAt": "2026-12-28T16:46:22.846Z",
+      "status": "ok",
+      "checked": 3,
       "failed": 0,
-      "discovered": 43,
+      "discovered": 44,
       "authors": [
         {
           "author": "ClaudeDevs",
@@ -192,10 +137,10 @@
         },
         {
           "author": "claudeai",
-          "ok": false
+          "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-28T06:17:09.759Z"
+      "lastSuccessAt": "2026-12-28T16:46:22.846Z"
     }
   }
 }
