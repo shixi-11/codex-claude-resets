@@ -4332,8 +4332,15 @@
         "ar": "انتظروا 15 دقيقة، يُفترض أن يصبح كل شيء جاهزاً."
       },
       "provider": "editorial-review"
+    },
+    "2137338978378641753": {
+      "excerpt": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
+      "contentHash": "e67c4b4aa518d369aef5d36f5f837d1ee51ae1e9160d0a880ec1cfcce869ee87",
+      "texts": {},
+      "fullText": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
+      "fullTexts": {}
     }
   },
-  "pending": 477,
-  "lastAttemptAt": "2026-12-27T23:48:52.511Z"
+  "pending": 485,
+  "lastAttemptAt": "2026-12-28T01:12:25.258Z"
 }
