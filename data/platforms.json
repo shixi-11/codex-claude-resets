@@ -7,7 +7,7 @@
       "state": "started",
       "resetAt": "2026-12-28T00:00:00.000Z",
       "sourceUrl": "https://x.com/thsottiaux/status/2137338978378641753",
-      "verifiedAt": "2026-12-28T01:26:57.612Z",
+      "verifiedAt": "2026-12-28T06:17:09.759Z",
       "publishedAt": "2026-12-28T00:04:56.940Z",
       "timeKind": "started"
     },
@@ -22,7 +22,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2137338978378641753",
       "publishedAt": "2026-12-28T00:04:56.940Z",
-      "verifiedAt": "2026-12-28T01:26:57.612Z",
+      "verifiedAt": "2026-12-28T06:17:09.759Z",
       "excerpt": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
       "fullText": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
       "truncated": false,
@@ -88,7 +88,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2137338978378641753",
       "publishedAt": "2026-12-28T00:04:56.940Z",
-      "verifiedAt": "2026-12-28T01:26:57.612Z",
+      "verifiedAt": "2026-12-28T06:17:09.759Z",
       "excerpt": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
       "fullText": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
       "truncated": false,
@@ -143,7 +143,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-28T01:27:53.676Z",
+        "verifiedAt": "2026-12-28T06:17:24.278Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -179,10 +179,10 @@
         "isResetCard": true
       }
     ],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-28T01:27:53.676Z",
+      "checkedAt": "2026-12-28T06:17:24.278Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
