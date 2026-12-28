@@ -1,4 +1,4 @@
-import {dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress} from './evidence.mjs';
+import {dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress,dec28ResetStart,isDec28ResetStart} from './evidence.mjs';
 import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext} from './announcement-time.mjs';
 import {escapeHtml as e} from './shared.mjs';
 
@@ -45,6 +45,10 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ if(event&&isDec28ResetStart(event.fullText,event)&&event.contentHash===dec28ResetStart.contentHash){
+  const texts={zh:'今天太平洋标准时间下午4点，某个东西被按下了。全世界需要10–15分钟才会察觉。','zh-Hant':'今天太平洋標準時間下午4點，某個東西被按下了。全世界需要10–15分鐘才會察覺。',ja:'今日の午後4時（太平洋標準時）、何かが押されました。世界が気づくまで10〜15分かかります。',ko:'오늘 오후 4시(태평양 표준시), 무언가가 눌렸습니다. 전 세계가 알아차리려면 10~15분 걸립니다.',es:'Hoy, a las 4 p. m. (hora estándar del Pacífico), se pulsó algo. El mundo tardará entre 10 y 15 minutos en darse cuenta.',fr:'Aujourd’hui à 16 h (heure normale du Pacifique), on a appuyé sur quelque chose. Il faut 10 à 15 minutes pour que le monde s’en aperçoive.',de:'Heute um 16 Uhr (Pazifische Standardzeit) wurde etwas gedrückt. Es dauert 10–15 Minuten, bis die Welt es bemerkt.',ar:'اليوم في الرابعة مساءً بتوقيت المحيط الهادئ القياسي، تم الضغط على شيء ما. يستغرق الأمر من 10 إلى 15 دقيقة حتى يلاحظ العالم ذلك.'};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};
+ }
  if(event&&isDec27PlusCompletionNext(event.fullText,event)&&event.contentHash===dec27PlusCompletionNext.contentHash&&event.excerpt===dec27PlusCompletionNext.excerpt){
   const texts={
    zh:'Plus 额度重置遇到了一点卡顿，但现在已经完成了。明天还会再来一次庆祝节日，将于下午 4 点（太平洋标准时间）前生效。',

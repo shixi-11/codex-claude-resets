@@ -43,7 +43,11 @@ export const reviewedDec26DailyResetReply = (text,source={}) => !source.truncate
  // not a completion or a new reset deadline.
 export const dec26ResetProgress={id:'2136950577896870018',author:'thsottiaux',publishedAt:'2026-12-26T22:21:35.049Z',body:'Give it 15 mins, should be all set',contentHash:'04d6a5e861df5b16f187e4f5f1b5b926aa40485cbb4acab03eb772a5200e55ad'};
 export const isDec26ResetProgress=(text,{id,author='',publishedAt,truncated=false}={})=>!truncated&&id===dec26ResetProgress.id&&author.toLowerCase()===dec26ResetProgress.author&&publishedAt===dec26ResetProgress.publishedAt&&text===dec26ResetProgress.body;
-export const RULES_VERSION = '1.4.41';
+// Verified primary post: explicit rollout initiation, not full completion or eligibility.
+export const dec28ResetStart={id:'2137338978378641753',author:'thsottiaux',publishedAt:'2026-12-28T00:04:56.940Z',body:'At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.',contentHash:'e67c4b4aa518d369aef5d36f5f837d1ee51ae1e9160d0a880ec1cfcce869ee87',startedAt:'2026-12-28T00:00:00.000Z'};
+export const isDec28ResetStartSource=source=>source?.id===dec28ResetStart.id&&source.author?.toLowerCase()===dec28ResetStart.author;
+export const isDec28ResetStart=(text,source={})=>!source.truncated&&isDec28ResetStartSource(source)&&source.publishedAt===dec28ResetStart.publishedAt&&text===dec28ResetStart.body;
+export const RULES_VERSION = '1.4.42';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -135,7 +139,7 @@ export function reclassifyEvents(events) {
     if (!event.fullText || event.truncated) return [event];
     const result = classify(event.fullText, event);
     if (result.kind === 'other') return [];
-    const {resetAt, approximate, sourceTimezone, timeBasis, timeKind, deadlineText, nextResetNotice, ...record} = event;
+    const {resetAt, approximate, sourceTimezone, timeBasis, timeKind, deadlineText, nextResetNotice, startedAt, ...record} = event;
     return [{...record, ...result, rulesVersion: RULES_VERSION,
       ...(result.reason==='reviewed-second-reset-deadline'?{excerpt:dec25SecondReset.excerpt}:result.reason==='reviewed-plus-completion-next-deadline'?{excerpt:dec27PlusCompletionNext.excerpt}:{}),
       ...(result.kind==='global' && result.state==='announced' ? (announcementTime(event.fullText,event.publishedAt,event)||(resetAt?{resetAt,approximate,sourceTimezone,timeBasis,timeKind}:{})) : {})}];
@@ -194,6 +198,8 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   const linked=author.toLowerCase()==='thsottiaux' && needsResetContext(value,{id,author});
   // Reviewed identities bypass generic keyword matching; changed/partial
   // source never promotes into scheduled or completed evidence.
+  if(isDec28ResetStartSource({id,author}))
+    return isDec28ResetStart(text,{id,author,publishedAt,truncated})?{kind:'global',state:'started',reason:'reviewed-reset-start',startedAt:dec28ResetStart.startedAt}:unknown;
   if(id===dec26ResetProgress.id&&author.toLowerCase()===dec26ResetProgress.author)
     return isDec26ResetProgress(text,{id,author,publishedAt,truncated})?{kind:'commentary',state:'information',reason:'reviewed-reset-progress'}:unknown;
   if(id===dec27PlusCompletionNext.id&&author.toLowerCase()===dec27PlusCompletionNext.author)
@@ -330,7 +336,7 @@ export function validateEvent(event) {
   if (typeof event.author !== 'string' || event.author.toLowerCase() !== post.author.toLowerCase()) throw new Error('Event author mismatch');
   if (event.platform && event.platform !== postPlatform(event.author)) throw new Error('Event platform mismatch');
   if (!['global', 'banked', 'usage', 'signal', 'commentary'].includes(event.kind)) throw new Error('Invalid kind');
-  if (!['reported', 'announced', 'information', 'unconfirmed'].includes(event.state)) throw new Error('Invalid state');
+  if (!['reported', 'announced', 'started', 'information', 'unconfirmed'].includes(event.state)) throw new Error('Invalid state');
   if (!Number.isFinite(Date.parse(event.publishedAt)) || !Number.isFinite(Date.parse(event.verifiedAt))) throw new Error('Invalid date');
   if (event.truncated && event.state !== 'unconfirmed') throw new Error('Incomplete evidence cannot confirm a claim');
   if (!['x-oembed', 'x-oembed+fxembed', 'x-api', 'manual-primary'].includes(event.provenance)) throw new Error('Unsupported evidence provenance');
@@ -354,6 +360,9 @@ export function validateEvent(event) {
   if (event.reason==='reviewed-manual-grant' && (event.kind!=='banked' || event.state!=='reported' || !isManualResetGrant(event))) throw new Error('Manual reset grant needs its exact reviewed identity and complete text');
   if (event.reason==='reviewed-bank-grant' && (event.kind!=='banked' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-bank-grant')) throw new Error('Bank grant needs its pinned source and verified editorial context');
   if (event.reason==='reviewed-completion' && (event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-completion')) throw new Error('Reviewed completion needs its pinned source and verified editorial context');
+  if(event.state==='started'||event.reason==='reviewed-reset-start'||event.startedAt!==undefined||(isDec28ResetStartSource(event)&&event.kind!=='signal')){
+    if(event.reason!=='reviewed-reset-start'||event.kind!=='global'||event.state!=='started'||!isDec28ResetStart(event.fullText,event)||event.contentHash!==dec28ResetStart.contentHash||event.startedAt!==dec28ResetStart.startedAt||event.resetAt!=null||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance))throw new Error('Reset initiation needs exact source and must not claim completion or eligibility');
+  }
   if(event.reason==='reviewed-reset-progress'||(event.id===dec26ResetProgress.id&&event.kind==='commentary')){
     if(event.reason!=='reviewed-reset-progress'||event.kind!=='commentary'||event.state!=='information'||!isDec26ResetProgress(event.fullText,event)||event.contentHash!==dec26ResetProgress.contentHash||event.resetAt!=null||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined)throw new Error('Reset progress requires its exact source, not confirmation or schedule');
   }

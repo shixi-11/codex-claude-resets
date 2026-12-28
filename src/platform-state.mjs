@@ -6,7 +6,7 @@ export function latestResetRecord(records) {
  const announcements=records.filter(e=>e.kind==='global'&&e.state==='announced');
  const latest=announcements[0];
  return records.find(e=>{
-  if(e.kind!=='global'||!['announced','reported'].includes(e.state))return false;
+  if(e.kind!=='global'||!['announced','reported','started'].includes(e.state))return false;
   if(e.state!=='reported'||!e.resetContext||!latest)return true;
   const chain=[];let context=e.resetContext;
   for(let depth=0;context&&depth<3;depth++,context=context.resetContext)chain.push(context);
@@ -25,7 +25,9 @@ export function syncPlatformState(platforms, events, now = Date.now()) {
  const latestReset=latestResetRecord(records);
  platform.latestReset=latestReset||null;
  platform.lastReset=records.find(event=>event.kind==='global'&&event.state==='reported')||null;
- if(latestReset?.state==='reported'&&latestReset.nextResetNotice==='tomorrow-eod'&&Date.parse(latestReset.publishedAt)>now-48*3600000){
+ if(latestReset?.state==='started'&&Date.parse(latestReset.publishedAt)>now-86400000){
+  platform.reset={state:'started',resetAt:latestReset.startedAt,sourceUrl:latestReset.sourceUrl,verifiedAt:latestReset.verifiedAt,publishedAt:latestReset.publishedAt,timeKind:'started'};
+ } else if(latestReset?.state==='reported'&&latestReset.nextResetNotice==='tomorrow-eod'&&Date.parse(latestReset.publishedAt)>now-48*3600000){
   // The same text confirms the previous reset and supplies only an untimed
   // next notice. Leave timezone and countdown unset.
   platform.reset={state:'announced',resetAt:null,sourceUrl:latestReset.sourceUrl,verifiedAt:latestReset.verifiedAt,publishedAt:latestReset.publishedAt,deadlineText:'tomorrow by EOD'};
