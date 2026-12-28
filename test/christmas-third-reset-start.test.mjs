@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {mkdtemp,mkdir,cp,writeFile,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {spawnSync} from 'node:child_process';
 import {dec28ResetStart as source,classify,validateEvent,reclassifyEvents,evidenceExcerpt,RULES_VERSION} from '../src/evidence.mjs';
 import {shouldCheckCandidate} from '../src/x-relay.mjs';
 import {syncPlatformState} from '../src/platform-state.mjs';
@@ -42,4 +47,40 @@ test('third round replaces expired countdown without altering last completion or
   assert.equal(eventStateLabel(event,lang),platformCopy[lang].started);
   assert.ok(html.includes(lang==='en'?raw.fullText:localized.localized.fullTexts[lang]),lang);
  }
+});
+
+test('scheduled collector persists exact initiation and refreshes verified coverage on repeat reads',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'dec28-start-collector-'));
+ try{
+  for(const part of ['src','scripts'])await cp(new URL('../'+part+'/',import.meta.url),join(dir,part),{recursive:true});
+  await mkdir(join(dir,'data'));
+  const records=JSON.parse(readFileSync(new URL('../data/events.json',import.meta.url),'utf8'));
+  const oldBank=records.find(e=>e.id==='2117035794678546764');
+  const previous=records.find(e=>e.id==='2136995950824673692');
+  await writeFile(join(dir,'data/events.json'),JSON.stringify([previous,oldBank]));
+  await writeFile(join(dir,'data/platforms.json'),JSON.stringify({codex:{},claude:{}}));
+  await writeFile(join(dir,'data/health.json'),JSON.stringify({lastSuccessAt:'2026-12-27T23:48:00Z'}));
+  await writeFile(join(dir,'mock.mjs'),`
+    globalThis.fetch=async input=>{const u=new URL(input);
+      if(u.pathname.includes('/profile/')){
+        const author=u.pathname.split('/')[3];
+        return Response.json({code:200,results:[author==='thsottiaux'?{id:'${source.id}',url:'${raw.sourceUrl}',author:{screen_name:author},text:${JSON.stringify(source.body)}}:{id:'999',url:'https://x.com/'+author+'/status/999',author:{screen_name:author},text:'Hello world'}]});
+      }
+      if(u.hostname==='publish.twitter.com'&&u.searchParams.get('url')==='${raw.sourceUrl}')return Response.json({url:'${raw.sourceUrl}',author_url:'https://twitter.com/thsottiaux',html:'<blockquote class="twitter-tweet"><p lang="en" dir="ltr">${source.body}</p>&mdash; Tibo (@thsottiaux) <a href="https://twitter.com/thsottiaux/status/${source.id}">December 28, 2026</a></blockquote>'});
+      throw Error('Unexpected request '+u.hostname);
+    };
+  `);
+  for(let i=0;i<2;i++){
+   const r=spawnSync(process.execPath,['--import',pathToFileURL(join(dir,'mock.mjs')).href,join(dir,'scripts/collect.mjs')],{encoding:'utf8',timeout:15000,env:{...process.env,ENABLE_PAID_X_API:'false',COLLECT_POST_URLS:''}});
+   assert.equal(r.status,0,r.stderr);
+   const h=JSON.parse(await readFile(join(dir,'data/health.json'),'utf8'));
+   assert.equal(h.platforms.codex.status,'ok',JSON.stringify(h.failedPosts));
+   assert.equal(h.failedPosts.length,0);
+   const stored=JSON.parse(await readFile(join(dir,'data/events.json'),'utf8')).filter(e=>e.id===source.id);
+   assert.equal(stored.length,1);assert.equal(stored[0].startedAt,source.startedAt);assert.equal(validateEvent(stored[0]),true);
+   assert.equal(stored[0].state,'started');assert.notEqual(stored[0].state,'reported');
+   const p=JSON.parse(await readFile(join(dir,'data/platforms.json'),'utf8')).codex;
+   assert.equal(p.reset.state,'started');assert.equal(p.reset.resetAt,source.startedAt);
+  }
+ }finally{await rm(dir,{recursive:true,force:true});}
 });
