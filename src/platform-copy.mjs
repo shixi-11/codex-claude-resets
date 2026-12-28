@@ -11,6 +11,8 @@ const rows = {
 };
 const keys=['heading','next','unknown','local','gifts','noOffer','usage','awaitingConfirmation','completed','cancelled','source','boost','automatic','ends'];
 export const platformCopy=Object.fromEntries(Object.entries(rows).map(([lang,row])=>[lang,Object.fromEntries(keys.map((key,i)=>[key,row[i]]))]));
+export const resetStartedLabels={en:'Reset started · completion unconfirmed',zh:'重置已启动 · 尚未确认全部完成','zh-Hant':'重置已啟動 · 尚未確認全部完成',ja:'リセット開始・全体の完了は未確認',ko:'초기화 시작 · 전체 완료 미확인',es:'Restablecimiento iniciado · finalización sin confirmar',fr:'Réinitialisation lancée · fin non confirmée',de:'Reset gestartet · Abschluss unbestätigt',ar:'بدأت إعادة الضبط · لم يُؤكّد اكتمالها'};
+for(const [lang,label] of Object.entries(resetStartedLabels))platformCopy[lang].started=label;
 const eodPstDeadlines={en:'Announcement: by EOD PST; exact time not published',zh:'公告：PST 当日结束前；未公布准确时间','zh-Hant':'公告：PST 當日結束前；未公布準確時間',ja:'告知：PST の当日中。正確な時刻は未公表',ko:'공지: PST 기준 당일 종료 전. 정확한 시각은 미공개',es:'Anuncio: antes de terminar el día PST; sin hora exacta',fr:'Annonce : avant la fin de journée PST ; heure exacte non publiée',de:'Ankündigung: bis Tagesende PST; genaue Uhrzeit nicht veröffentlicht',ar:'الإعلان: بحلول نهاية اليوم بتوقيت PST؛ لم يُنشر وقت دقيق'};
 for(const [lang,text]of Object.entries(eodPstDeadlines))platformCopy[lang].eodPstDeadline=text;
 const additions={

@@ -4,38 +4,32 @@
     "profileUrl": "https://x.com/thsottiaux",
     "usageUrl": "https://chatgpt.com/codex/settings/usage",
     "reset": {
-      "state": "announced",
+      "state": "started",
       "resetAt": "2026-12-28T00:00:00.000Z",
-      "sourceUrl": "https://x.com/thsottiaux/status/2136995950824673692",
-      "verifiedAt": "2026-12-27T23:48:04.942Z",
-      "approximate": false,
-      "sourceTimezone": "PST",
-      "timeBasis": "literal-source-offset",
-      "timeKind": "deadline"
+      "sourceUrl": "https://x.com/thsottiaux/status/2137338978378641753",
+      "verifiedAt": "2026-12-28T01:06:55.786Z",
+      "publishedAt": "2026-12-28T00:04:56.940Z",
+      "timeKind": "started"
     },
     "gifts": [],
     "trackingState": "timeline-checked",
     "latest": {
-      "id": "2136995950824673692",
-      "kind": "global",
-      "state": "announced",
-      "reason": "reviewed-plus-completion-next-deadline",
+      "id": "2137338978378641753",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2136995950824673692",
-      "publishedAt": "2026-12-27T01:21:52.798Z",
-      "verifiedAt": "2026-12-27T23:48:04.942Z",
-      "excerpt": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
-      "fullText": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+      "sourceUrl": "https://x.com/thsottiaux/status/2137338978378641753",
+      "publishedAt": "2026-12-28T00:04:56.940Z",
+      "verifiedAt": "2026-12-28T01:06:55.786Z",
+      "excerpt": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
+      "fullText": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.41",
-      "contentHash": "1476110753240acbe5ab25e52b629e795b7d822a3a3c4966a22c5152034d365a",
-      "resetAt": "2026-12-28T00:00:00.000Z",
-      "sourceTimezone": "PST",
-      "approximate": false,
-      "timeBasis": "literal-source-offset",
-      "timeKind": "deadline"
+      "rulesVersion": "1.4.42",
+      "contentHash": "e67c4b4aa518d369aef5d36f5f837d1ee51ae1e9160d0a880ec1cfcce869ee87",
+      "kind": "global",
+      "state": "started",
+      "reason": "reviewed-reset-start",
+      "startedAt": "2026-12-28T00:00:00.000Z"
     },
     "lastReset": {
       "id": "2134413765903069224",
@@ -64,7 +58,7 @@
         "relationProvenance": "fxembed",
         "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
       },
-      "rulesVersion": "1.4.41",
+      "rulesVersion": "1.4.42",
       "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "discoveryMode": "profile-relay",
@@ -82,30 +76,26 @@
       "fullText": "Banked reset is online",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.41",
+      "rulesVersion": "1.4.42",
       "contentHash": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc"
     },
     "latestReset": {
-      "id": "2136995950824673692",
-      "kind": "global",
-      "state": "announced",
-      "reason": "reviewed-plus-completion-next-deadline",
+      "id": "2137338978378641753",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2136995950824673692",
-      "publishedAt": "2026-12-27T01:21:52.798Z",
-      "verifiedAt": "2026-12-27T23:48:04.942Z",
-      "excerpt": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
-      "fullText": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+      "sourceUrl": "https://x.com/thsottiaux/status/2137338978378641753",
+      "publishedAt": "2026-12-28T00:04:56.940Z",
+      "verifiedAt": "2026-12-28T01:06:55.786Z",
+      "excerpt": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
+      "fullText": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.41",
-      "contentHash": "1476110753240acbe5ab25e52b629e795b7d822a3a3c4966a22c5152034d365a",
-      "resetAt": "2026-12-28T00:00:00.000Z",
-      "sourceTimezone": "PST",
-      "approximate": false,
-      "timeBasis": "literal-source-offset",
-      "timeKind": "deadline"
+      "rulesVersion": "1.4.42",
+      "contentHash": "e67c4b4aa518d369aef5d36f5f837d1ee51ae1e9160d0a880ec1cfcce869ee87",
+      "kind": "global",
+      "state": "started",
+      "reason": "reviewed-reset-start",
+      "startedAt": "2026-12-28T00:00:00.000Z"
     },
     "accountReports": [
       {
@@ -209,7 +199,7 @@
       "fullText": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT. Details and terms below.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.41",
+      "rulesVersion": "1.4.42",
       "contentHash": "7137e99185b3d6b5e540b1c9c1f2924f4b6f6c3e23ba6d934d7407519598980a"
     },
     "lastReset": {
@@ -226,7 +216,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.41",
+      "rulesVersion": "1.4.42",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     },
     "discoveryMode": "profile-relay",
@@ -245,7 +235,7 @@
       "truncated": false,
       "provenance": "x-oembed+fxembed",
       "relayUrl": "https://api.fxtwitter.com/ClaudeDevs/status/2120275296637321476",
-      "rulesVersion": "1.4.41",
+      "rulesVersion": "1.4.42",
       "contentHash": "cbc827f7ed501e02460819e2e6a33e2d8ee3bd9b4e2590162b5fcf4f3ece6208"
     },
     "latestReset": {
@@ -262,7 +252,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.41",
+      "rulesVersion": "1.4.42",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     }
   }

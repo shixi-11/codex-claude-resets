@@ -5,6 +5,11 @@ export function resetStatus(record, now = Date.now()) {
   if (!record || record.state === 'unknown') return { state: 'unknown', remainingMs: null, at: null };
   if (record.state === 'completed') return { state: 'completed', remainingMs: null, at: null };
   if (record.state === 'cancelled') return { state: 'cancelled', remainingMs: null, at: null };
+  if (record.state === 'started') {
+    const at=Date.parse(record.resetAt), published=Date.parse(record.publishedAt);
+    return record.sourceUrl&&Number.isFinite(Date.parse(record.verifiedAt))&&Number.isFinite(at)&&at<=now&&published<=now&&now-published<86400000
+      ? {state:'started',remainingMs:null,at:record.resetAt} : {state:'unknown',remainingMs:null,at:null};
+  }
   if (record.state !== 'announced' || !record.sourceUrl || !record.verifiedAt) {
     return { state: 'unknown', remainingMs: null, at: null };
   }
