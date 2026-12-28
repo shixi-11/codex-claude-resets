@@ -1,8 +1,9 @@
 {
-  "checkedAt": "2026-12-28T01:13:13.743Z",
+  "checkedAt": "2026-12-28T01:23:04.325Z",
   "openKeys": [
     "completion:2136547424890200433",
     "completion:2136595292728484104",
+    "coverage:claude",
     "coverage:codex",
     "review:2135894450614550969:3f12f83ac3b0f796be787165c281e6494f40184c16dd660fc79b341915d8fce9"
   ]
