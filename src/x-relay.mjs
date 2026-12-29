@@ -1,12 +1,13 @@
 import {createHash} from 'node:crypto';
 import {collectionRequest} from './collection-request.mjs';
+import {isDec29ResetAnnouncementSource} from './announcement-time.mjs';
 import { parsePostUrl, classify, needsResetContext, isResetTiming, validResetContext, extractEmbed, reviewedResetAnnouncement, isReviewedResetSource, isDec26DailyResetReplySource, isDec28ResetStartSource, isCacheAllowanceUpdate, decodeHtml } from './evidence.mjs';
 const normalize=text=>text.replace(/https?:\/\/\S+/g,'').replace(/[’‘]/g,"'").replace(/(?:…|\.\.\.)\s*$/,'').replace(/\s+/g,' ').trim();
 export function shouldCheckCandidate(candidate) {
  const text=candidate.relay?.raw_text?.text||candidate.relay?.text;
  const post=parsePostUrl(candidate.url);
  // Always recheck this reviewed identity, even if its text gains an exception.
- return isDec28ResetStartSource(post) || isReviewedResetSource(post) || isDec26DailyResetReplySource(post) || !text || /(?:…|\.\.\.)\s*$/.test(text) || /reset|usage|allowance|quota|limit|credit/i.test(text) || isCacheAllowanceUpdate(text.replace(/&amp;/g,'&')) || (post?.author.toLowerCase()==='thsottiaux' && needsResetContext(normalize(text),post));
+ return isDec29ResetAnnouncementSource(post) || isDec28ResetStartSource(post) || isReviewedResetSource(post) || isDec26DailyResetReplySource(post) || !text || /(?:…|\.\.\.)\s*$/.test(text) || /reset|usage|allowance|quota|limit|credit/i.test(text) || isCacheAllowanceUpdate(text.replace(/&amp;/g,'&')) || (post?.author.toLowerCase()==='thsottiaux' && needsResetContext(normalize(text),post));
 }
 export function timelineCandidates(payload,author){
  if(payload.code!==200||!Array.isArray(payload.results))throw new Error('Invalid relay timeline');

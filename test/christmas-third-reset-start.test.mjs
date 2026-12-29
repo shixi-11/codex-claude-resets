@@ -49,6 +49,17 @@ test('third round replaces expired countdown without altering last completion or
  }
 });
 
+test('historical initiation remains recorded when the current 24-hour status expires',()=>{
+ const expiration=Date.parse(source.publishedAt)+86400000;
+ const before=syncPlatformState({codex:{}},[event],expiration-1).codex;
+ assert.equal(before.reset.state,'started');assert.equal(before.latestReset.id,event.id);
+ const at=syncPlatformState({codex:{}},[event],expiration).codex;
+ assert.deepEqual(at.reset,{state:'unknown',resetAt:null});
+ assert.equal(at.latestReset.id,event.id);assert.equal(at.latestReset.state,'started');
+ assert.equal(at.latestReset.startedAt,source.startedAt);assert.equal(at.lastReset,null);
+ assert.equal(validateEvent(at.latestReset),true);
+});
+
 test('scheduled collector persists exact initiation and refreshes verified coverage on repeat reads',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'dec28-start-collector-'));
  try{
@@ -61,6 +72,7 @@ test('scheduled collector persists exact initiation and refreshes verified cover
   await writeFile(join(dir,'data/platforms.json'),JSON.stringify({codex:{},claude:{}}));
   await writeFile(join(dir,'data/health.json'),JSON.stringify({lastSuccessAt:'2026-12-27T23:48:00Z'}));
   await writeFile(join(dir,'mock.mjs'),`
+    const RealDate=Date;globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['${time}']));}static now(){return RealDate.parse('${time}');}};
     globalThis.fetch=async input=>{const u=new URL(input);
       if(u.pathname.includes('/profile/')){
         const author=u.pathname.split('/')[3];

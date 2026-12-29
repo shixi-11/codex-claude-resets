@@ -1,5 +1,5 @@
 import {dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress,dec28ResetStart,isDec28ResetStart} from './evidence.mjs';
-import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext} from './announcement-time.mjs';
+import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext,reviewedDec29ResetAnnouncement} from './announcement-time.mjs';
 import {escapeHtml as e} from './shared.mjs';
 
 export const translationLanguages=['zh','zh-Hant','ja','ko','es','fr','de','ar'];
@@ -45,6 +45,14 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ const holiday=event&&reviewedDec29ResetAnnouncement(event.fullText,event);
+ if(holiday&&event.contentHash===holiday.contentHash&&event.excerpt===holiday.excerpt){
+  const fourth=holiday.id==='2137685978311720999';
+  const texts=fourth?{zh:'我们原本想发布些间谍软件，不过还是照原计划来，在太平洋标准时间下午4点前执行一次额度重置。','zh-Hant':'我們原本想發布些間諜軟體，不過還是照原計畫來，在太平洋標準時間下午4點前執行一次額度重置。',ja:'スパイウェアを出そうかとも思いましたが、やはり予定どおり太平洋標準時の午後4時までにリセットを実施します。',ko:'스파이웨어를 배포할까 생각했지만, 그냥 예정대로 태평양 표준시 오후 4시까지 리셋을 진행하겠습니다.',es:'Pensamos en lanzar algún software espía, pero en vez de eso seguiremos con lo previsto y aplicaremos un restablecimiento a más tardar a las 4 p. m. (hora estándar del Pacífico).',fr:'On a pensé à sortir un logiciel espion, mais on va plutôt s’en tenir au programme et procéder à une réinitialisation d’ici 16 h (heure normale du Pacifique).',de:'Wir haben darüber nachgedacht, etwas Spionagesoftware auszuliefern, bleiben aber lieber beim Plan und führen bis 16 Uhr (Pazifische Standardzeit) einen Reset durch.',ar:'فكرنا في إطلاق بعض برامج التجسس، لكننا سنلتزم بالخطة بدلاً من ذلك ونُجري إعادة تعيين بحلول الرابعة مساءً بتوقيت المحيط الهادئ القياسي.'}:{zh:'明天我们还会再重置一次。','zh-Hant':'明天我們還會再重置一次。',ja:'明日もリセットします。',ko:'내일도 다시 리셋하겠습니다.',es:'Mañana volveremos a aplicar un restablecimiento.',fr:'Nous ferons une nouvelle réinitialisation demain.',de:'Morgen gibt es wieder einen Reset.',ar:'سنجري إعادة تعيين أخرى غداً.'};
+  const outro={zh:'祝大家愉快！','zh-Hant':'祝大家愉快！',ja:'お楽しみに。',ko:' 즐겁게 이용하세요.',es:' ¡Que lo disfruten!',fr:' Profitez-en bien !',de:' Viel Spaß!',ar:' استمتعوا!'};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:Object.fromEntries(translationLanguages.map(lang=>[lang,texts[lang]+(fourth?outro[lang]:'')])),provider:'editorial-review'};
+ }
+
  if(event&&isDec28ResetStart(event.fullText,event)&&event.contentHash===dec28ResetStart.contentHash){
   const texts={zh:'今天太平洋标准时间下午4点，某个东西被按下了。全世界需要10–15分钟才会察觉。','zh-Hant':'今天太平洋標準時間下午4點，某個東西被按下了。全世界需要10–15分鐘才會察覺。',ja:'今日の午後4時（太平洋標準時）、何かが押されました。世界が気づくまで10〜15分かかります。',ko:'오늘 오후 4시(태평양 표준시), 무언가가 눌렸습니다. 전 세계가 알아차리려면 10~15분 걸립니다.',es:'Hoy, a las 4 p. m. (hora estándar del Pacífico), se pulsó algo. El mundo tardará entre 10 y 15 minutos en darse cuenta.',fr:'Aujourd’hui à 16 h (heure normale du Pacifique), on a appuyé sur quelque chose. Il faut 10 à 15 minutes pour que le monde s’en aperçoive.',de:'Heute um 16 Uhr (Pazifische Standardzeit) wurde etwas gedrückt. Es dauert 10–15 Minuten, bis die Welt es bemerkt.',ar:'اليوم في الرابعة مساءً بتوقيت المحيط الهادئ القياسي، تم الضغط على شيء ما. يستغرق الأمر من 10 إلى 15 دقيقة حتى يلاحظ العالم ذلك.'};
   return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};

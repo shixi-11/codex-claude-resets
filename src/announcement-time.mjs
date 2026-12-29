@@ -31,7 +31,15 @@ export const dec27PlusCompletionNext = {
 };
 export const isDec27PlusCompletionNext=(text,{id,author='',publishedAt,truncated=false}={})=>
  !truncated&&id===dec27PlusCompletionNext.id&&author.toLowerCase()===dec27PlusCompletionNext.author&&publishedAt===dec27PlusCompletionNext.publishedAt&&text===dec27PlusCompletionNext.body;
+// Verified holiday-cycle announcements: the fourth is a deadline; the fifth is untimed.
+export const dec29ResetAnnouncements=[
+ {id:'2137685978311720999',author:'thsottiaux',publishedAt:'2026-12-28T23:03:48.171Z',body:"We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",excerpt:"We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST.",contentHash:'08203a7c5ff6e9222efee60ba914270e27edfeaf0dd8a216ac39591e8432a5da',schedule:{resetAt:'2026-12-29T00:00:00.000Z',sourceTimezone:'PST',approximate:false,timeBasis:'literal-source-offset',timeKind:'deadline'}},
+ {id:'2137714741552595054',author:'thsottiaux',publishedAt:'2026-12-29T00:58:05.862Z',body:'We will reset again tomorrow',excerpt:'We will reset again tomorrow',contentHash:'450627abf8e8721452ab9771f48eede46d7f5cc462c17ed681a23cd5f83fef03',schedule:null},
+];
+export const isDec29ResetAnnouncementSource=source=>source?.author?.toLowerCase()==='thsottiaux'&&dec29ResetAnnouncements.some(post=>post.id===source.id);
+export const reviewedDec29ResetAnnouncement=(text,source={})=>!source.truncated&&isDec29ResetAnnouncementSource(source)?dec29ResetAnnouncements.find(post=>post.id===source.id&&post.publishedAt===source.publishedAt&&post.body===text):undefined;
 export function announcementTime(text, publishedAt, {id,truncated=false,author=""}={}) {
+ if(isDec29ResetAnnouncementSource({id,author}))return reviewedDec29ResetAnnouncement(text,{id,author,publishedAt,truncated})?.schedule??null;
  if(truncated) return null;
  if(isDec27PlusCompletionNext(text,{id,author,publishedAt})){
   // Posted Dec 26 17:21 PST, tomorrow 16:00 PST = Dec 28 00:00 UTC.
