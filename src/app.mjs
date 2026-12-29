@@ -10,6 +10,8 @@ import { escapeHtml as e, eventIcon, eventPath } from './shared.mjs';
 import { freshness } from './shared.mjs';
 import { pageData } from './live-data.mjs';
 const {lang,t,health,url}=pageData;
+// Built pages carry the year of the last build; move it forward with the visitor's calendar, never back.
+const currentYear=new Date().getFullYear();document.querySelectorAll('[data-current-year]').forEach(el=>{if(currentYear>Number(el.textContent))el.textContent=currentYear;});
 document.querySelector('.language select').addEventListener('change',e=>location.assign(e.target.value));
 document.querySelectorAll('time[datetime]').forEach(el=>{const at=Date.parse(el.dateTime);if(Number.isFinite(at))el.textContent=new Intl.DateTimeFormat(lang,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'shortOffset'}).format(at);});
 const showHealth=()=>{const state=freshness(health),label=document.querySelector('[data-health]');if(label){label.hidden=state==='fresh';label.textContent=state==='stale'?visitorCopy[lang].stale:visitorCopy[lang].failed;}};showHealth();setInterval(showHealth,60000);
