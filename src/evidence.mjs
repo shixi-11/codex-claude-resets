@@ -1,4 +1,4 @@
-import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset, shortResetDeadline, shortBeforeTodayDeadline,dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext} from './announcement-time.mjs';
+import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset, shortResetDeadline, shortBeforeTodayDeadline,dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext,isDec29ResetAnnouncementSource,reviewedDec29ResetAnnouncement} from './announcement-time.mjs';
 // Reviewed original: a public quota reset deadline, not confirmation or plan scope.
 const dec12AnnouncementId = '2131494304573215049';
 const dec12AnnouncementBody = "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 Another fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11. Two reasons to celebrate. Reset lands by 8pm PST. Enjoy.";
@@ -47,7 +47,7 @@ export const isDec26ResetProgress=(text,{id,author='',publishedAt,truncated=fals
 export const dec28ResetStart={id:'2137338978378641753',author:'thsottiaux',publishedAt:'2026-12-28T00:04:56.940Z',body:'At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.',contentHash:'e67c4b4aa518d369aef5d36f5f837d1ee51ae1e9160d0a880ec1cfcce869ee87',startedAt:'2026-12-28T00:00:00.000Z'};
 export const isDec28ResetStartSource=source=>source?.id===dec28ResetStart.id&&source.author?.toLowerCase()===dec28ResetStart.author;
 export const isDec28ResetStart=(text,source={})=>!source.truncated&&isDec28ResetStartSource(source)&&source.publishedAt===dec28ResetStart.publishedAt&&text===dec28ResetStart.body;
-export const RULES_VERSION = '1.4.42';
+export const RULES_VERSION = '1.4.43';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -198,6 +198,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   const linked=author.toLowerCase()==='thsottiaux' && needsResetContext(value,{id,author});
   // Reviewed identities bypass generic keyword matching; changed/partial
   // source never promotes into scheduled or completed evidence.
+  if(isDec29ResetAnnouncementSource({id,author}))return reviewedDec29ResetAnnouncement(text,{id,author,publishedAt,truncated})?{kind:'global',state:'announced',reason:'reviewed-holiday-reset-announcement'}:unknown;
   if(isDec28ResetStartSource({id,author}))
     return isDec28ResetStart(text,{id,author,publishedAt,truncated})?{kind:'global',state:'started',reason:'reviewed-reset-start',startedAt:dec28ResetStart.startedAt}:unknown;
   if(id===dec26ResetProgress.id&&author.toLowerCase()===dec26ResetProgress.author)
@@ -321,6 +322,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
 }
 
 export function evidenceExcerpt(text,source={}) {
+  const holiday=reviewedDec29ResetAnnouncement(text,source);if(holiday)return holiday.excerpt;
   if (isDec19Completion(text,source)) return 'Back to 100%.';
   if (isDec25SecondReset(text,source)) return dec25SecondReset.excerpt;
   if(isDec27PlusCompletionNext(text,{...source,publishedAt:dec27PlusCompletionNext.publishedAt}))return dec27PlusCompletionNext.excerpt;
@@ -360,6 +362,12 @@ export function validateEvent(event) {
   if (event.reason==='reviewed-manual-grant' && (event.kind!=='banked' || event.state!=='reported' || !isManualResetGrant(event))) throw new Error('Manual reset grant needs its exact reviewed identity and complete text');
   if (event.reason==='reviewed-bank-grant' && (event.kind!=='banked' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-bank-grant')) throw new Error('Bank grant needs its pinned source and verified editorial context');
   if (event.reason==='reviewed-completion' && (event.kind!=='global' || event.state!=='reported' || classify(event.fullText||'',event).reason!=='reviewed-completion')) throw new Error('Reviewed completion needs its pinned source and verified editorial context');
+  if(event.reason==='reviewed-holiday-reset-announcement'||(isDec29ResetAnnouncementSource(event)&&(event.kind!=='signal'||event.state!=='unconfirmed'))){
+    const reviewed=reviewedDec29ResetAnnouncement(event.fullText,event);
+    if(!reviewed||event.reason!=='reviewed-holiday-reset-announcement'||event.kind!=='global'||event.state!=='announced'||event.contentHash!==reviewed.contentHash||event.excerpt!==reviewed.excerpt||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||event.startedAt!==undefined||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance))throw new Error('Holiday reset requires exact verified announcement without completion or scope claims');
+    const schedule=reviewed.schedule||{};
+    for(const key of ['resetAt','sourceTimezone','timeBasis','timeKind','approximate','deadlineText'])if(event[key]!==schedule[key])throw new Error('Holiday reset requires exact source timing; untimed announcement must stay untimed');
+  }
   if(event.state==='started'||event.reason==='reviewed-reset-start'||event.startedAt!==undefined||(isDec28ResetStartSource(event)&&event.kind!=='signal')){
     if(event.reason!=='reviewed-reset-start'||event.kind!=='global'||event.state!=='started'||!isDec28ResetStart(event.fullText,event)||event.contentHash!==dec28ResetStart.contentHash||event.startedAt!==dec28ResetStart.startedAt||event.resetAt!=null||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance))throw new Error('Reset initiation needs exact source and must not claim completion or eligibility');
   }
