@@ -1,13 +1,10 @@
 {
-  "checkedAt": "2026-12-29T03:16:25.078Z",
+  "checkedAt": "2026-12-29T03:22:22.272Z",
   "openKeys": [
-    "collection-gap",
     "completion:2136547424890200433",
     "completion:2136595292728484104",
     "completion:2136995950824673692",
     "completion:2137685978311720999",
-    "coverage:codex",
-    "review:2135894450614550969:3f12f83ac3b0f796be787165c281e6494f40184c16dd660fc79b341915d8fce9",
-    "stale:codex"
+    "review:2135894450614550969:3f12f83ac3b0f796be787165c281e6494f40184c16dd660fc79b341915d8fce9"
   ]
 }
