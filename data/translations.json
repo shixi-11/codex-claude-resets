@@ -4339,8 +4339,58 @@
       "texts": {},
       "fullText": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
       "fullTexts": {}
+    },
+    "2137714741552595054": {
+      "excerpt": "We will reset again tomorrow",
+      "contentHash": "450627abf8e8721452ab9771f48eede46d7f5cc462c17ed681a23cd5f83fef03",
+      "texts": {
+        "zh-Hant": "我們明天會再次重置。",
+        "zh": "我们明天会再次重置。",
+        "ko": "내일 다시 초기화할 거예요.",
+        "ja": "明日またリセットします",
+        "es": "Volveremos a reiniciar mañana.",
+        "fr": "Nous réinitialiserons à nouveau demain.",
+        "de": "Wir werden morgen wieder zurücksetzen."
+      },
+      "fullText": "We will reset again tomorrow",
+      "fullTexts": {
+        "zh-Hant": "我們明天會再次重置。",
+        "zh": "我们明天会再次重置。",
+        "ko": "내일 다시 초기화할 거예요.",
+        "ja": "明日またリセットします",
+        "es": "Volveremos a reiniciar mañana.",
+        "fr": "Nous réinitialiserons à nouveau demain.",
+        "de": "Wir werden morgen wieder zurücksetzen."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-29T03:14:50.787Z"
+    },
+    "2137685978311720999": {
+      "excerpt": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST.",
+      "contentHash": "08203a7c5ff6e9222efee60ba914270e27edfeaf0dd8a216ac39591e8432a5da",
+      "texts": {
+        "zh": "我们考虑过发一款间谍软件，但还是决定按剧本来，在太平洋标准时间下午4点前发一个重置版。",
+        "ja": "スパイウェアを出荷することも考えましたが、代わりに予定どおり進めて、太平洋標準時の午後4時までにリセットを出荷します。",
+        "ko": "스파이웨어를 좀 출시할까 생각했지만, 대신 각본대로 가서 PST 오후 4시까지 리셋을 출시할 거야.",
+        "es": "Pensamos en enviar algún software espía, pero en su lugar nos vamos a ceñir al guion y vamos a enviar un restablecimiento a más tardar a las 4 p.",
+        "fr": "On a pensé à livrer un spyware, mais à la place on va s'en tenir au script et livrer une réinitialisation d'ici 16 h PST.",
+        "de": "Wir haben darüber nachgedacht, etwas Spyware zu veröffentlichen, aber stattdessen halten wir uns an den Plan und veröffentlichen bis 16 Uhr PST einen Reset.",
+        "ar": "فكّرنا في شحن بعض برامج التجسس، لكن بدلًا من ذلك سنلتزم بالسيناريو ونشحن إعادة ضبط بحلول الساعة 4 مساءً بتوقيت المحيط الهادئ القياسي."
+      },
+      "fullText": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",
+      "fullTexts": {
+        "zh": "我们考虑过发一款间谍软件，但还是决定按剧本来，在太平洋标准时间下午4点前发一个重置版。享受吧。",
+        "ja": "スパイウェアを出荷することも考えましたが、代わりに予定どおり進めて、太平洋標準時の午後4時までにリセットを出荷します。どうぞお楽しみください。",
+        "ko": "스파이웨어를 좀 출시할까 생각했지만, 대신 각본대로 가서 PST 오후 4시까지 리셋을 출시할 거야. 즐겨.",
+        "es": "Pensamos en enviar algún software espía, pero en su lugar nos vamos a ceñir al guion y vamos a enviar un restablecimiento a más tardar a las 4 p. m. PST. Disfrútenlo.",
+        "fr": "On a pensé à livrer un spyware, mais à la place on va s'en tenir au script et livrer une réinitialisation d'ici 16 h PST. Bonne journée.",
+        "de": "Wir haben darüber nachgedacht, etwas Spyware zu veröffentlichen, aber stattdessen halten wir uns an den Plan und veröffentlichen bis 16 Uhr PST einen Reset. Viel Spaß.",
+        "ar": "فكّرنا في شحن بعض برامج التجسس، لكن بدلًا من ذلك سنلتزم بالسيناريو ونشحن إعادة ضبط بحلول الساعة 4 مساءً بتوقيت المحيط الهادئ القياسي. استمتعوا."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-29T03:14:57.163Z"
     }
   },
-  "pending": 485,
-  "lastAttemptAt": "2026-12-28T16:46:56.829Z"
+  "pending": 487,
+  "lastAttemptAt": "2026-12-29T03:15:38.524Z"
 }
