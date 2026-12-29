@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-29T08:18:16.579Z",
-  "lastSuccessAt": "2026-12-29T04:04:22.089Z",
-  "discoveryAt": "2026-12-29T08:18:16.579Z",
+  "lastAttemptAt": "2026-12-29T09:46:34.889Z",
+  "lastSuccessAt": "2026-12-29T09:46:34.889Z",
+  "discoveryAt": "2026-12-29T09:46:34.889Z",
   "mode": "profile-relay",
   "sources": [
     {
@@ -12,12 +12,6 @@
       "ok": true,
       "candidates": 20,
       "attempts": [
-        {
-          "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
           "ok": true,
@@ -42,7 +36,7 @@
     },
     {
       "name": "@OpenAI timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
       "author": "OpenAI",
       "platform": "codex",
       "ok": true,
@@ -50,18 +44,6 @@
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
-          "ok": false,
-          "status": 500,
-          "error": "HTTP 500"
-        },
-        {
-          "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
           "ok": true,
           "status": 200
         }
@@ -75,6 +57,12 @@
       "ok": true,
       "candidates": 20,
       "attempts": [
+        {
+          "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
           "ok": true,
@@ -102,40 +90,22 @@
       "url": "https://api.fxtwitter.com/2/profile/claudeai/statuses?count=40&with_replies=1",
       "author": "claudeai",
       "platform": "claude",
-      "ok": false,
-      "error": "HTTP 500"
-    },
-    {
-      "name": "Codex Reset Monitor · discovery only",
-      "url": "https://codexreset.org/",
-      "ok": false,
-      "error": "fetch failed"
-    },
-    {
-      "name": "Codex Resets · discovery only",
-      "url": "https://codex-resets.com/",
       "ok": true,
-      "candidates": 82
-    },
-    {
-      "name": "Reset Radar · Claude link discovery only",
-      "url": "https://www.resetradar.com/data/events.json",
-      "ok": true,
-      "candidates": 48
+      "candidates": 10
     },
     {
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 19,
+      "checked": 10,
       "failed": 0
     }
   ],
-  "status": "degraded",
+  "status": "ok",
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-29T08:18:16.579Z",
+      "lastAttemptAt": "2026-12-29T09:46:34.889Z",
       "status": "ok",
       "checked": 7,
       "failed": 0,
@@ -154,14 +124,14 @@
           "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-29T08:18:16.579Z"
+      "lastSuccessAt": "2026-12-29T09:46:34.889Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-29T08:18:16.579Z",
-      "status": "degraded",
-      "checked": 12,
+      "lastAttemptAt": "2026-12-29T09:46:34.889Z",
+      "status": "ok",
+      "checked": 3,
       "failed": 0,
-      "discovered": 43,
+      "discovered": 44,
       "authors": [
         {
           "author": "ClaudeDevs",
@@ -173,10 +143,10 @@
         },
         {
           "author": "claudeai",
-          "ok": false
+          "ok": true
         }
       ],
-      "lastSuccessAt": "2026-12-29T04:04:22.089Z"
+      "lastSuccessAt": "2026-12-29T09:46:34.889Z"
     }
   }
 }
