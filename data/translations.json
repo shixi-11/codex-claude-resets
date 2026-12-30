@@ -4396,8 +4396,33 @@
       "texts": {},
       "fullText": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
       "fullTexts": {}
+    },
+    "2138418160546218012": {
+      "excerpt": "- You are showing the messages part of the dashboard, not the usage part.",
+      "contentHash": "af4255e9cd5842af2d32cef458d7c2e4853da71d1f6073de0737be0640a81ecf",
+      "texts": {
+        "zh-Hant": "- 你顯示的是儀表板的訊息部分，不是用量部分。",
+        "zh": "- 你展示的是仪表盘的消息部分，而不是用量部分。",
+        "ko": "- 지금 보여주신 건 대시보드의 메시지 부분이지 사용량 부분이 아닙니다.",
+        "ja": "- 表示されているのはダッシュボードのメッセージ部分で、使用量の部分ではありません。",
+        "fr": "- Vous montrez la partie « Messages » du tableau de bord, pas la partie « Utilisation ».",
+        "es": "- Estás mostrando la sección de mensajes del panel, no la de uso.",
+        "de": "- Du zeigst den Nachrichtenbereich des Dashboards, nicht den Nutzungsbereich."
+      },
+      "fullText": "A couple things!\n\n- Luna is by itself very cheap (80 times less on a per token basis).\n- You are showing the messages part of the dashboard, not the usage part. I doubt that this is translating into much usage, it should be ~ 0.1% of total weekly usage.\n- The increase is due to Luna being used for progress labels, which are update summaries shown while the main thread is going and we made some changes to it recently where it is more frequent for long tasks.\n\nAnd I think that should all in all answer your concerns.",
+      "fullTexts": {
+        "zh-Hant": "有幾點要說明！\n\n- Luna 本身就非常便宜（以每個 token 計算，價格只有原本的 1/80）。\n- 你顯示的是儀表板的訊息部分，不是用量部分。我懷疑這並沒有帶來多少用量，應該只佔每週總用量的約 0.1%。\n- 用量增加是因為 Luna 被用來產生進度標籤，也就是主執行緒運作時顯示的更新摘要；我們最近對它做了一些調整，讓長時間任務的進度標籤更新更頻繁。\n\n我想，這些應該足以解答你的疑慮了。",
+        "zh": "有几点！\n\n- Luna 本身就很便宜（按每个 token 计算，价格只有原来的 1/80）。\n- 你展示的是仪表盘的消息部分，而不是用量部分。我怀疑这并没有带来多少实际用量，应该只占每周总用量的约 0.1%。\n- 用量增加是因为 Luna 被用于生成进度标签，也就是主线程运行时显示的更新摘要。我们最近对它做了一些改动，让长任务的进度更新更频繁。\n\n我想，这些应该足以解答你的顾虑了。",
+        "ko": "몇 가지 말씀드릴게요!\n\n- Luna는 그 자체로 매우 저렴합니다(토큰당 비용이 80분의 1입니다).\n- 지금 보여주신 건 대시보드의 메시지 부분이지 사용량 부분이 아닙니다. 이게 실제 사용량으로 크게 이어진다고 보기는 어렵고, 전체 주간 사용량의 약 0.1% 정도일 겁니다.\n- 증가한 이유는 진행 상황 표시에 Luna를 사용하기 때문입니다. 진행 상황 표시는 메인 스레드가 실행되는 동안 표시되는 업데이트 요약인데, 최근 이를 일부 변경해서 긴 작업에서는 더 자주 표시됩니다.\n\n이 정도면 전반적으로 우려하신 부분에는 답변이 될 것 같습니다.",
+        "ja": "いくつか補足です！\n\n- Lunaはそれ自体、非常に安価です（トークンあたりのコストは80分の1です）。\n- 表示されているのはダッシュボードのメッセージ部分で、使用量の部分ではありません。これによって使用量が大きく増えているとは思えません。全体の週間使用量の約0.1%程度のはずです。\n- 増加の原因は、Lunaが進捗ラベルに使われていることです。進捗ラベルは、メインのスレッドが動いている間に表示される更新の要約で、最近、長時間かかるタスクではより頻繁に表示されるように変更しました。\n\n以上で、ご懸念には一通りお答えできたと思います。",
+        "fr": "Quelques points !\n\n- Luna est en soi très peu coûteuse (80 fois moins cher par token).\n- Vous montrez la partie « Messages » du tableau de bord, pas la partie « Utilisation ». Je doute que cela se traduise par une utilisation importante ; cela devrait représenter environ 0,1 % de l’utilisation hebdomadaire totale.\n- L’augmentation est due à l’utilisation de Luna pour les libellés de progression, qui sont des résumés des mises à jour affichés pendant que le fil principal est en cours d’exécution. Nous avons récemment apporté quelques modifications à ce système, ce qui les rend plus fréquents pour les tâches longues.\n\nEt je pense que tout cela devrait répondre à vos préoccupations.",
+        "es": "¡Un par de cosas!\n\n- Luna por sí sola es muy barata (80 veces más barata por token).\n- Estás mostrando la sección de mensajes del panel, no la de uso. Dudo que esto se traduzca en un uso considerable; debería representar alrededor del 0,1 % del uso semanal total.\n- El aumento se debe a que Luna se usa para las etiquetas de progreso, que son resúmenes de las actualizaciones que se muestran mientras se ejecuta el hilo principal, y recientemente hicimos algunos cambios para que aparezcan con más frecuencia en las tareas largas.\n\nY creo que, en conjunto, esto debería responder a tus dudas.",
+        "de": "Ein paar Dinge!\n\n- Luna ist für sich genommen sehr günstig (pro Token 80-mal günstiger).\n- Du zeigst den Nachrichtenbereich des Dashboards, nicht den Nutzungsbereich. Ich bezweifle, dass das einem nennenswerten Nutzungsanteil entspricht; es sollte etwa 0,1 % der gesamten wöchentlichen Nutzung ausmachen.\n- Der Anstieg ist darauf zurückzuführen, dass Luna für Fortschrittsbeschriftungen verwendet wird, also Aktualisierungszusammenfassungen, die angezeigt werden, während der Hauptthread läuft. Daran haben wir kürzlich einige Änderungen vorgenommen, sodass sie bei langen Aufgaben häufiger erscheinen.\n\nUnd ich denke, das sollte deine Bedenken insgesamt ausräumen."
+      },
+      "provider": "FxEmbed",
+      "translatedAt": "2026-12-30T23:36:06.089Z"
     }
   },
-  "pending": 495,
-  "lastAttemptAt": "2026-12-30T18:03:29.246Z"
+  "pending": 496,
+  "lastAttemptAt": "2026-12-30T23:36:54.929Z"
 }
