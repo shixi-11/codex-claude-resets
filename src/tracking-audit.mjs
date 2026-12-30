@@ -16,7 +16,7 @@ export function assertTrackingSync(platforms, events) {
    if(!expected.latestReset)throw new Error(`Reset without evidence: ${id}`);
    for(const field of ['sourceUrl','verifiedAt'])if(p.reset[field]!==expected.latestReset[field])throw new Error(`Reset source mismatch: ${id}.${field}`);
    if(p.reset.state==='completed'&&expected.latestReset.state!=='reported')throw new Error(`Unconfirmed completion: ${id}`);
-   if(p.reset.state==='started'&&(expected.latestReset.state!=='started'||p.reset.resetAt!==expected.latestReset.startedAt||p.reset.timeKind!=='started'))throw new Error(`Unverified reset initiation: ${id}`);
+   if(p.reset.state==='started'&&(expected.latestReset.state!=='started'||p.reset.resetAt!==(expected.latestReset.startedAt??expected.latestReset.resetAt)||p.reset.timeKind!==(expected.latestReset.startedAt?'started':'deadline')))throw new Error(`Unverified reset initiation: ${id}`);
    const compound=expected.latestReset.state==='reported'&&expected.latestReset.nextResetNotice==='tomorrow-eod';
    if(p.reset.state==='announced'&&compound&&(p.reset.resetAt!=null||p.reset.deadlineText!=='tomorrow by EOD'))throw new Error(`Compound reset time mismatch: ${id}`);
    if(p.reset.state==='announced'&&expected.latestReset.state!=='announced'&&!compound)throw new Error(`Outdated countdown: ${id}`);

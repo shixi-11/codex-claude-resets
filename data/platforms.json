@@ -4,30 +4,39 @@
     "profileUrl": "https://x.com/thsottiaux",
     "usageUrl": "https://chatgpt.com/codex/settings/usage",
     "reset": {
-      "state": "announced",
-      "resetAt": null,
-      "sourceUrl": "https://x.com/thsottiaux/status/2137714741552595054",
-      "verifiedAt": "2026-12-30T03:00:33.985Z",
-      "publishedAt": "2026-12-29T00:58:05.862Z"
+      "state": "started",
+      "resetAt": "2026-12-30T02:00:00.000Z",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138086935554113935",
+      "verifiedAt": "2026-12-30T03:04:21.000Z",
+      "publishedAt": "2026-12-30T01:37:03.827Z",
+      "timeKind": "deadline",
+      "sourceTimezone": "PST",
+      "timeBasis": "literal-source-offset",
+      "approximate": false
     },
     "gifts": [],
     "trackingState": "timeline-checked",
     "latest": {
-      "id": "2137714741552595054",
+      "id": "2138086935554113935",
       "kind": "global",
-      "state": "announced",
-      "reason": "reviewed-holiday-reset-announcement",
+      "state": "started",
+      "reason": "reviewed-reset-rollout",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2137714741552595054",
-      "publishedAt": "2026-12-29T00:58:05.862Z",
-      "verifiedAt": "2026-12-30T03:00:33.985Z",
-      "excerpt": "We will reset again tomorrow",
-      "fullText": "We will reset again tomorrow",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138086935554113935",
+      "publishedAt": "2026-12-30T01:37:03.827Z",
+      "verifiedAt": "2026-12-30T03:04:21.000Z",
+      "excerpt": "OK. We're going, will be propagated by 6pm PST.",
+      "fullText": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
-      "contentHash": "450627abf8e8721452ab9771f48eede46d7f5cc462c17ed681a23cd5f83fef03"
+      "rulesVersion": "1.4.44",
+      "contentHash": "1ef63f98057be84ece25520a79bb48e9a5e9527d39bc1566c15ed171abdbff7a",
+      "resetAt": "2026-12-30T02:00:00.000Z",
+      "sourceTimezone": "PST",
+      "approximate": false,
+      "timeBasis": "literal-source-offset",
+      "timeKind": "deadline"
     },
     "lastReset": {
       "id": "2134413765903069224",
@@ -56,7 +65,7 @@
         "relationProvenance": "fxembed",
         "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
       },
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "discoveryMode": "profile-relay",
@@ -74,25 +83,30 @@
       "fullText": "Banked reset is online",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc"
     },
     "latestReset": {
-      "id": "2137714741552595054",
+      "id": "2138086935554113935",
       "kind": "global",
-      "state": "announced",
-      "reason": "reviewed-holiday-reset-announcement",
+      "state": "started",
+      "reason": "reviewed-reset-rollout",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2137714741552595054",
-      "publishedAt": "2026-12-29T00:58:05.862Z",
-      "verifiedAt": "2026-12-30T03:00:33.985Z",
-      "excerpt": "We will reset again tomorrow",
-      "fullText": "We will reset again tomorrow",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138086935554113935",
+      "publishedAt": "2026-12-30T01:37:03.827Z",
+      "verifiedAt": "2026-12-30T03:04:21.000Z",
+      "excerpt": "OK. We're going, will be propagated by 6pm PST.",
+      "fullText": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
-      "contentHash": "450627abf8e8721452ab9771f48eede46d7f5cc462c17ed681a23cd5f83fef03"
+      "rulesVersion": "1.4.44",
+      "contentHash": "1ef63f98057be84ece25520a79bb48e9a5e9527d39bc1566c15ed171abdbff7a",
+      "resetAt": "2026-12-30T02:00:00.000Z",
+      "sourceTimezone": "PST",
+      "approximate": false,
+      "timeBasis": "literal-source-offset",
+      "timeKind": "deadline"
     },
     "accountReports": [
       {
@@ -196,7 +210,7 @@
       "fullText": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT. Details and terms below.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "7137e99185b3d6b5e540b1c9c1f2924f4b6f6c3e23ba6d934d7407519598980a"
     },
     "lastReset": {
@@ -213,7 +227,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     },
     "discoveryMode": "profile-relay",
@@ -232,7 +246,7 @@
       "truncated": false,
       "provenance": "x-oembed+fxembed",
       "relayUrl": "https://api.fxtwitter.com/ClaudeDevs/status/2120275296637321476",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "cbc827f7ed501e02460819e2e6a33e2d8ee3bd9b4e2590162b5fcf4f3ece6208"
     },
     "latestReset": {
@@ -249,7 +263,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     }
   }
