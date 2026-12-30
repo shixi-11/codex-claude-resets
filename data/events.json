@@ -1,5 +1,27 @@
 [
   {
+    "id": "2138086935554113935",
+    "kind": "global",
+    "state": "started",
+    "reason": "reviewed-reset-rollout",
+    "author": "thsottiaux",
+    "platform": "codex",
+    "sourceUrl": "https://x.com/thsottiaux/status/2138086935554113935",
+    "publishedAt": "2026-12-30T01:37:03.827Z",
+    "verifiedAt": "2026-12-30T03:04:21.000Z",
+    "excerpt": "OK. We're going, will be propagated by 6pm PST.",
+    "fullText": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
+    "truncated": false,
+    "provenance": "x-oembed",
+    "rulesVersion": "1.4.44",
+    "contentHash": "1ef63f98057be84ece25520a79bb48e9a5e9527d39bc1566c15ed171abdbff7a",
+    "resetAt": "2026-12-30T02:00:00.000Z",
+    "sourceTimezone": "PST",
+    "approximate": false,
+    "timeBasis": "literal-source-offset",
+    "timeKind": "deadline"
+  },
+  {
     "id": "2137714741552595054",
     "kind": "global",
     "state": "announced",
