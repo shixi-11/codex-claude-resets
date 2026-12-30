@@ -133,7 +133,7 @@ try {
       }
       const classification = classify(source.text, {...source,publishedAt,resetContext});
       if (classification.kind === 'other') { if(!source.truncated)rejected.add(post.id); return; }
-      const schedule = classification.kind==='global' && classification.state==='announced' ? announcementTime(source.text,publishedAt,source) : null;
+      const schedule = classification.kind==='global' && classification.state==='announced' ? announcementTime(source.text,publishedAt,source) : classification.reason==='reviewed-reset-rollout'?Object.fromEntries(['resetAt','sourceTimezone','approximate','timeBasis','timeKind'].map(key=>[key,classification[key]])):null;
       const eligiblePlans=classification.kind==='banked'&&!source.truncated&&/for all Plus, Pro and Business users/i.test(source.text)&&!/not for all Plus/i.test(source.text)?['Plus','Pro','Business']:null;
       const event = { id: post.id, kind: classification.kind, state: classification.state, reason: classification.reason, author: post.author, platform:postPlatform(post.author), sourceUrl: post.url, publishedAt, verifiedAt: now, excerpt: evidenceExcerpt(source.text,source), ...(!source.truncated?{fullText:source.text}:{}), truncated: source.truncated, provenance, ...(resetContext?{resetContext}:{}), ...(source.relayUrl?{relayUrl:source.relayUrl}:{}), ...(eligiblePlans?{eligiblePlans}:{}), rulesVersion: RULES_VERSION, contentHash: createHash('sha256').update(source.text).digest('hex'), ...(schedule||{}), ...(classification.startedAt?{startedAt:classification.startedAt}:{}) };
       validateEvent(event); // Isolate failures before strict batch merge.
