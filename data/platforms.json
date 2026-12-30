@@ -65,7 +65,7 @@
         "relationProvenance": "fxembed",
         "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
       },
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "discoveryMode": "profile-relay",
@@ -83,7 +83,7 @@
       "fullText": "Banked reset is online",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc"
     },
     "latestReset": {
@@ -210,7 +210,7 @@
       "fullText": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT. Details and terms below.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "7137e99185b3d6b5e540b1c9c1f2924f4b6f6c3e23ba6d934d7407519598980a"
     },
     "lastReset": {
@@ -227,7 +227,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     },
     "discoveryMode": "profile-relay",
@@ -246,7 +246,7 @@
       "truncated": false,
       "provenance": "x-oembed+fxembed",
       "relayUrl": "https://api.fxtwitter.com/ClaudeDevs/status/2120275296637321476",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "cbc827f7ed501e02460819e2e6a33e2d8ee3bd9b4e2590162b5fcf4f3ece6208"
     },
     "latestReset": {
@@ -263,7 +263,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.43",
+      "rulesVersion": "1.4.44",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     }
   }
