@@ -67,3 +67,29 @@ test('scheduled collector preserves exact rollout on repeated source reads, and 
   }
  }finally{await rm(dir,{recursive:true,force:true});}
 });
+
+test('real client refresh accepts verified rollout deadline but rejects tampered timing and source',async()=>{
+ const records=JSON.parse(readFileSync(new URL('../data/events.json',import.meta.url),'utf8'));
+ const platforms=JSON.parse(readFileSync(new URL('../data/platforms.json',import.meta.url),'utf8'));
+ const health=JSON.parse(readFileSync(new URL('../data/health.json',import.meta.url),'utf8'));
+ assert.equal(platforms.codex.latestReset.id,raw.id);
+ const original={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch,setInterval:globalThis.setInterval};
+ const label={hidden:true,textContent:''},button={disabled:false};
+ let data=structuredClone(platforms),dispatches=0,resolveInitial;
+ const first=new Promise(r=>resolveInitial=r);
+ const bootstrap=structuredClone(platforms);bootstrap.codex.reset={state:'unknown',resetAt:null};
+ globalThis.document={querySelector(s){return s==='#page-data'?{textContent:JSON.stringify({lang:'en',platforms:bootstrap,events:[],health:{}})}:s==='[data-refresh]'?button:s==='[data-live-status]'?label:null;},addEventListener(){},hidden:false};
+ globalThis.window={dispatchEvent(e){assert.equal(e.type,'reset-data-updated');dispatches++;resolveInitial();}};
+ globalThis.fetch=async input=>{const p=new URL(input).pathname;return Response.json(p.endsWith('/platforms.json')?data:p.endsWith('/health.json')?health:records);};
+ globalThis.setInterval=()=>0;
+ try{
+  const client=await import('../src/live-data.mjs?fifth-rollout-regression');
+  // Auto-refresh on module load: allow it to settle, then prove actual client updated.
+  await Promise.race([first,new Promise((_,reject)=>setTimeout(()=>reject(Error('client rejected valid rollout')),1000))]);
+  assert.equal(client.pageData.platforms.codex.reset.state,'started');assert.equal(client.pageData.platforms.codex.reset.resetAt,resetAt);assert.equal(client.pageData.platforms.codex.reset.timeKind,'deadline');assert.equal(label.hidden,true);assert.equal(button.disabled,false);
+  for(const bad of [{resetAt:publishedAt},{timeKind:'started'},{sourceUrl:'https://x.com/thsottiaux/status/2137714741552595054'},{verifiedAt:publishedAt},{publishedAt:verifiedAt}]){
+   data=structuredClone(platforms);Object.assign(data.codex.reset,bad);await client.refreshLiveData();
+   assert.equal(dispatches,1);assert.equal(label.hidden,false);assert.equal(client.pageData.platforms.codex.reset.resetAt,resetAt);
+  }
+ }finally{Object.assign(globalThis,original);}
+});
