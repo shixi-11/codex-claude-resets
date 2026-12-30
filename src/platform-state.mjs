@@ -26,7 +26,7 @@ export function syncPlatformState(platforms, events, now = Date.now()) {
  platform.latestReset=latestReset||null;
  platform.lastReset=records.find(event=>event.kind==='global'&&event.state==='reported')||null;
  if(latestReset?.state==='started'&&Date.parse(latestReset.publishedAt)>now-86400000){
-  platform.reset={state:'started',resetAt:latestReset.startedAt,sourceUrl:latestReset.sourceUrl,verifiedAt:latestReset.verifiedAt,publishedAt:latestReset.publishedAt,timeKind:'started'};
+  platform.reset={state:'started',resetAt:latestReset.startedAt??latestReset.resetAt,sourceUrl:latestReset.sourceUrl,verifiedAt:latestReset.verifiedAt,publishedAt:latestReset.publishedAt,timeKind:latestReset.startedAt?'started':'deadline',...(latestReset.sourceTimezone?{sourceTimezone:latestReset.sourceTimezone,timeBasis:latestReset.timeBasis,approximate:latestReset.approximate}:{})};
  } else if(latestReset?.state==='reported'&&latestReset.nextResetNotice==='tomorrow-eod'&&Date.parse(latestReset.publishedAt)>now-48*3600000){
   // The same text confirms the previous reset and supplies only an untimed
   // next notice. Leave timezone and countdown unset.
