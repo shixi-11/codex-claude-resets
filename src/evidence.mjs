@@ -328,7 +328,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
 }
 
 export function evidenceExcerpt(text,source={}) {
-  if(isDec30ResetRollout(text,source))return dec30ResetRollout.excerpt;
+  if(isDec30ResetRollout(text,{...source,publishedAt:dec30ResetRollout.publishedAt}))return dec30ResetRollout.excerpt;
   const holiday=reviewedDec29ResetAnnouncement(text,source);if(holiday)return holiday.excerpt;
   if (isDec19Completion(text,source)) return 'Back to 100%.';
   if (isDec25SecondReset(text,source)) return dec25SecondReset.excerpt;
