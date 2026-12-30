@@ -45,7 +45,8 @@ test('scheduled collector preserves exact rollout on repeated source reads, and 
   const records=JSON.parse(readFileSync(new URL('../data/events.json',import.meta.url),'utf8'));
   const prior=records.find(e=>e.id==='2137714741552595054'),stored=records.find(e=>e.id===raw.id);
   assert.ok(prior&&stored);assert.equal(stored.state,'started');assert.equal(stored.resetAt,resetAt);assert.equal(validateEvent(stored),true);
-  await writeFile(join(dir,'data/events.json'),JSON.stringify([prior]));
+  const oldBank=records.find(e=>e.id==='2117035794678546764');assert.ok(oldBank);
+  await writeFile(join(dir,'data/events.json'),JSON.stringify([prior,oldBank]));
   await writeFile(join(dir,'data/platforms.json'),JSON.stringify({codex:{},claude:{}}));
   await writeFile(join(dir,'data/health.json'),JSON.stringify({lastSuccessAt:'2026-12-30T01:20:00Z'}));
   const mock = `const RealDate=Date;globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['${verifiedAt}']));}static now(){return RealDate.parse('${verifiedAt}');}};
