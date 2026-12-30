@@ -4389,8 +4389,15 @@
       },
       "provider": "FxEmbed",
       "translatedAt": "2026-12-29T03:14:57.163Z"
+    },
+    "2138086935554113935": {
+      "excerpt": "OK. We're going, will be propagated by 6pm PST.",
+      "contentHash": "1ef63f98057be84ece25520a79bb48e9a5e9527d39bc1566c15ed171abdbff7a",
+      "texts": {},
+      "fullText": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
+      "fullTexts": {}
     }
   },
-  "pending": 487,
-  "lastAttemptAt": "2026-12-30T03:01:41.287Z"
+  "pending": 495,
+  "lastAttemptAt": "2026-12-30T03:10:18.390Z"
 }
