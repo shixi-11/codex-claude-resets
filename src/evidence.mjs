@@ -52,6 +52,13 @@ export const isDec28ResetStart=(text,source={})=>!source.truncated&&isDec28Reset
 export const dec30ResetRollout={"id":"2138086935554113935","author":"thsottiaux","publishedAt":"2026-12-30T01:37:03.827Z","body":"OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.","excerpt":"OK. We're going, will be propagated by 6pm PST.","contentHash":"1ef63f98057be84ece25520a79bb48e9a5e9527d39bc1566c15ed171abdbff7a","schedule":{"resetAt":"2026-12-30T02:00:00.000Z","sourceTimezone":"PST","approximate":false,"timeBasis":"literal-source-offset","timeKind":"deadline"}};
 export const isDec30ResetRolloutSource=source=>source?.id===dec30ResetRollout.id&&source.author?.toLowerCase()===dec30ResetRollout.author;
 export const isDec30ResetRollout=(text,source={})=>!source.truncated&&isDec30ResetRolloutSource(source)&&source.publishedAt===dec30ResetRollout.publishedAt&&text===dec30ResetRollout.body;
+// Verified short reply to Tim Jayas's speculation of another reset (parent
+// 2138402112426164726). This is an informational denial, not a reset
+// announcement, completion, cancellation of the previous rollout, or a
+// specific calendar day in any assumed timezone.
+export const dec31NoResetReply={id:'2138427656140116438',author:'thsottiaux',publishedAt:'2026-12-31T00:10:57.945Z',body:'Not today, not today',contentHash:'bd9b7c4349b7e9442d30152d6fc7149a9820b1cfe0a253c5c7f42e3d80a2ed60'};
+export const isDec31NoResetReplySource=source=>source?.id===dec31NoResetReply.id&&source.author?.toLowerCase()===dec31NoResetReply.author;
+export const isDec31NoResetReply=(text,source={})=>!source.truncated&&isDec31NoResetReplySource(source)&&source.publishedAt===dec31NoResetReply.publishedAt&&text===dec31NoResetReply.body;
 export const RULES_VERSION = '1.4.44';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
@@ -204,6 +211,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   // Reviewed identities bypass generic keyword matching; changed/partial
   // source never promotes into scheduled or completed evidence.
   if(isDec29ResetAnnouncementSource({id,author}))return reviewedDec29ResetAnnouncement(text,{id,author,publishedAt,truncated})?{kind:'global',state:'announced',reason:'reviewed-holiday-reset-announcement'}:unknown;
+  if(isDec31NoResetReplySource({id,author}))return isDec31NoResetReply(text,{id,author,publishedAt,truncated})?{kind:'commentary',state:'information',reason:'reviewed-no-reset-clarification'}:unknown;
   if(isDec30ResetRolloutSource({id,author}))return isDec30ResetRollout(text,{id,author,publishedAt,truncated})?{kind:'global',state:'started',reason:'reviewed-reset-rollout',...dec30ResetRollout.schedule}:unknown;
   if(isDec28ResetStartSource({id,author}))
     return isDec28ResetStart(text,{id,author,publishedAt,truncated})?{kind:'global',state:'started',reason:'reviewed-reset-start',startedAt:dec28ResetStart.startedAt}:unknown;
@@ -359,6 +367,9 @@ export function validateEvent(event) {
   if (event.reason==='reviewed-daily-reset-commentary' || (isDec26DailyResetReplySource(event) && (event.kind!=='signal'||event.state!=='unconfirmed'))) {
     const reviewed=reviewedDec26DailyResetReply(event.fullText,event);
     if(!reviewed||event.reason!=='reviewed-daily-reset-commentary'||event.kind!=='commentary'||event.state!=='information'||event.contentHash!==reviewed.contentHash||event.resetAt!=null||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined)throw new Error('Daily reset commentary needs its exact reviewed source without a schedule or coverage claim');
+  }
+  if(event.reason==='reviewed-no-reset-clarification'||(isDec31NoResetReplySource(event)&&(event.kind!=='signal'||event.state!=='unconfirmed'))){
+    if(event.reason!=='reviewed-no-reset-clarification'||event.kind!=='commentary'||event.state!=='information'||!isDec31NoResetReply(event.fullText,event)||event.contentHash!==dec31NoResetReply.contentHash||event.excerpt!==dec31NoResetReply.body||event.resetAt!=null||event.startedAt!==undefined||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||event.sourceTimezone!==undefined||event.timeBasis!==undefined||event.timeKind!==undefined||event.deadlineText!==undefined||event.approximate!==undefined||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance))throw new Error('Reset clarification needs exact source without a new time or coverage claim');
   }
   if (event.reason==='reviewed-auto-review-usage' && (event.kind!=='usage' || event.state!=='information' || classify(event.fullText||'',event).reason!==event.reason || event.resetAt!=null || event.eligiblePlans!==undefined || event.nextResetNotice!==undefined)) throw new Error('Auto-review usage needs its exact reviewed source without a quota reset');
   if (event.reason==='reviewed-plan-usage' && (event.kind!=='usage' || event.state!=='information' || classify(event.fullText||'',event).reason!=='reviewed-plan-usage')) throw new Error('Plan usage needs its exact reviewed identity and complete text');

@@ -1,5 +1,22 @@
 [
   {
+    "id": "2138427656140116438",
+    "kind": "commentary",
+    "state": "information",
+    "reason": "reviewed-no-reset-clarification",
+    "author": "thsottiaux",
+    "platform": "codex",
+    "sourceUrl": "https://x.com/thsottiaux/status/2138427656140116438",
+    "publishedAt": "2026-12-31T00:10:57.945Z",
+    "verifiedAt": "2026-12-31T03:06:27.945Z",
+    "excerpt": "Not today, not today",
+    "fullText": "Not today, not today",
+    "truncated": false,
+    "provenance": "x-oembed",
+    "rulesVersion": "1.4.44",
+    "contentHash": "bd9b7c4349b7e9442d30152d6fc7149a9820b1cfe0a253c5c7f42e3d80a2ed60"
+  },
+  {
     "id": "2138418160546218012",
     "kind": "usage",
     "state": "information",
