@@ -4464,19 +4464,23 @@
         "zh-Hant": "明天 = 重置",
         "ko": "내일 = 리셋",
         "ja": "明日 = リセット",
-        "es": "Mañana = Reinicio"
+        "es": "Mañana = Reinicio",
+        "fr": "Demain = Réinitialisation",
+        "ar": "غدًا = إعادة ضبط"
       },
       "fullText": "Tomorrow = Reset",
       "fullTexts": {
         "zh-Hant": "明天 = 重置",
         "ko": "내일 = 리셋",
         "ja": "明日 = リセット",
-        "es": "Mañana = Reinicio"
+        "es": "Mañana = Reinicio",
+        "fr": "Demain = Réinitialisation",
+        "ar": "غدًا = إعادة ضبط"
       },
       "provider": "FxEmbed",
-      "translatedAt": "2026-12-31T05:42:29.844Z"
+      "translatedAt": "2026-12-31T06:07:41.809Z"
     }
   },
-  "pending": 507,
-  "lastAttemptAt": "2026-12-31T05:43:14.189Z"
+  "pending": 505,
+  "lastAttemptAt": "2026-12-31T06:08:25.316Z"
 }
