@@ -4466,7 +4466,8 @@
         "ja": "明日 = リセット",
         "es": "Mañana = Reinicio",
         "fr": "Demain = Réinitialisation",
-        "ar": "غدًا = إعادة ضبط"
+        "ar": "غدًا = إعادة ضبط",
+        "zh": "明天 = 重置"
       },
       "fullText": "Tomorrow = Reset",
       "fullTexts": {
@@ -4475,12 +4476,20 @@
         "ja": "明日 = リセット",
         "es": "Mañana = Reinicio",
         "fr": "Demain = Réinitialisation",
-        "ar": "غدًا = إعادة ضبط"
+        "ar": "غدًا = إعادة ضبط",
+        "zh": "明天 = 重置"
       },
       "provider": "FxEmbed",
-      "translatedAt": "2026-12-31T06:07:41.809Z"
+      "translatedAt": "2026-12-31T23:16:38.939Z"
+    },
+    "2138759663550452084": {
+      "excerpt": "5pm PST",
+      "contentHash": "224469536d91cf537fd19e90869e362340a0633783700b47d5f776c6f97d1295",
+      "texts": {},
+      "fullText": "5pm PST",
+      "fullTexts": {}
     }
   },
-  "pending": 505,
-  "lastAttemptAt": "2026-12-31T19:53:50.875Z"
+  "pending": 512,
+  "lastAttemptAt": "2026-12-31T23:17:04.718Z"
 }

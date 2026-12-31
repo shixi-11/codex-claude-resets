@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2026-12-31T19:52:53.994Z",
+  "lastAttemptAt": "2026-12-31T23:16:00.679Z",
   "lastSuccessAt": "2026-12-31T12:16:21.743Z",
-  "discoveryAt": "2026-12-31T19:52:53.994Z",
+  "discoveryAt": "2026-12-31T23:16:00.679Z",
   "mode": "community-discovery",
   "sources": [
     {
@@ -127,11 +127,11 @@
         {
           "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
           "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
+          "status": 500,
+          "error": "HTTP 500"
         },
         {
-          "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
+          "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
           "ok": false,
           "status": 500,
           "error": "HTTP 500"
@@ -182,7 +182,7 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2026-12-31T19:52:53.994Z",
+      "lastAttemptAt": "2026-12-31T23:16:00.679Z",
       "status": "degraded",
       "checked": 41,
       "failed": 0,
@@ -204,7 +204,7 @@
       "lastSuccessAt": "2026-12-31T12:16:21.743Z"
     },
     "claude": {
-      "lastAttemptAt": "2026-12-31T19:52:53.994Z",
+      "lastAttemptAt": "2026-12-31T23:16:00.679Z",
       "status": "degraded",
       "checked": 41,
       "failed": 0,
