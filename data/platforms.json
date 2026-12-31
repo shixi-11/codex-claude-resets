@@ -5,29 +5,32 @@
     "usageUrl": "https://chatgpt.com/codex/settings/usage",
     "reset": {
       "state": "announced",
-      "resetAt": null,
-      "sourceUrl": "https://x.com/thsottiaux/status/2138509638547222619",
-      "verifiedAt": "2026-12-31T12:16:21.743Z",
-      "publishedAt": "2026-12-31T05:36:44.074Z"
+      "resetAt": "2027-01-01T01:00:00.000Z",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138759663550452084",
+      "verifiedAt": "2026-12-31T23:11:51.187Z",
+      "approximate": false,
+      "sourceTimezone": "PST",
+      "timeBasis": "literal-source-offset",
+      "timeKind": "scheduled"
     },
     "gifts": [],
     "trackingState": "partial-coverage",
     "latest": {
-      "id": "2138509638547222619",
-      "kind": "global",
-      "state": "announced",
-      "reason": "reviewed-same-reset-clarification",
+      "id": "2138759663550452084",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2138509638547222619",
-      "publishedAt": "2026-12-31T05:36:44.074Z",
-      "verifiedAt": "2026-12-31T12:16:21.743Z",
-      "excerpt": "Tomorrow = Reset",
-      "fullText": "Tomorrow = Reset",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138759663550452084",
+      "publishedAt": "2026-12-31T22:10:14.680Z",
+      "verifiedAt": "2026-12-31T23:11:51.187Z",
+      "excerpt": "5pm PST",
+      "fullText": "5pm PST",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.46",
-      "contentHash": "e4d66dfd136e04f169e56b39a70a48badae9e08a4c616612be002d6b7ad594c6",
+      "rulesVersion": "1.4.47",
+      "contentHash": "224469536d91cf537fd19e90869e362340a0633783700b47d5f776c6f97d1295",
+      "kind": "global",
+      "state": "announced",
+      "reason": "reviewed-same-reset-clock",
       "resetContext": {
         "id": "2138488687654748540",
         "author": "thsottiaux",
@@ -39,11 +42,13 @@
         "provenance": "x-oembed+fxembed",
         "contentHash": "3bd690658f36befa986af5b5ac530195dfbca9c873b56e11ce05ff287012de94",
         "relation": "reviewed-sequence",
-        "relationProvenance": "editorial-primary",
-        "viaReplyId": "2138489810193146206",
-        "viaReplyAuthor": "Cowsep"
+        "relationProvenance": "editorial-primary"
       },
-      "resetAt": null
+      "resetAt": "2027-01-01T01:00:00.000Z",
+      "sourceTimezone": "PST",
+      "approximate": false,
+      "timeBasis": "literal-source-offset",
+      "timeKind": "scheduled"
     },
     "lastReset": {
       "id": "2134413765903069224",
@@ -72,7 +77,7 @@
         "relationProvenance": "fxembed",
         "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
       },
-      "rulesVersion": "1.4.46",
+      "rulesVersion": "1.4.47",
       "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "discoveryMode": "community-discovery",
@@ -90,25 +95,25 @@
       "fullText": "Banked reset is online",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.46",
+      "rulesVersion": "1.4.47",
       "contentHash": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc"
     },
     "latestReset": {
-      "id": "2138509638547222619",
-      "kind": "global",
-      "state": "announced",
-      "reason": "reviewed-same-reset-clarification",
+      "id": "2138759663550452084",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2138509638547222619",
-      "publishedAt": "2026-12-31T05:36:44.074Z",
-      "verifiedAt": "2026-12-31T12:16:21.743Z",
-      "excerpt": "Tomorrow = Reset",
-      "fullText": "Tomorrow = Reset",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138759663550452084",
+      "publishedAt": "2026-12-31T22:10:14.680Z",
+      "verifiedAt": "2026-12-31T23:11:51.187Z",
+      "excerpt": "5pm PST",
+      "fullText": "5pm PST",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.46",
-      "contentHash": "e4d66dfd136e04f169e56b39a70a48badae9e08a4c616612be002d6b7ad594c6",
+      "rulesVersion": "1.4.47",
+      "contentHash": "224469536d91cf537fd19e90869e362340a0633783700b47d5f776c6f97d1295",
+      "kind": "global",
+      "state": "announced",
+      "reason": "reviewed-same-reset-clock",
       "resetContext": {
         "id": "2138488687654748540",
         "author": "thsottiaux",
@@ -120,11 +125,13 @@
         "provenance": "x-oembed+fxembed",
         "contentHash": "3bd690658f36befa986af5b5ac530195dfbca9c873b56e11ce05ff287012de94",
         "relation": "reviewed-sequence",
-        "relationProvenance": "editorial-primary",
-        "viaReplyId": "2138489810193146206",
-        "viaReplyAuthor": "Cowsep"
+        "relationProvenance": "editorial-primary"
       },
-      "resetAt": null
+      "resetAt": "2027-01-01T01:00:00.000Z",
+      "sourceTimezone": "PST",
+      "approximate": false,
+      "timeBasis": "literal-source-offset",
+      "timeKind": "scheduled"
     },
     "accountReports": [
       {
@@ -228,7 +235,7 @@
       "fullText": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT. Details and terms below.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.46",
+      "rulesVersion": "1.4.47",
       "contentHash": "7137e99185b3d6b5e540b1c9c1f2924f4b6f6c3e23ba6d934d7407519598980a"
     },
     "lastReset": {
@@ -245,7 +252,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.46",
+      "rulesVersion": "1.4.47",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     },
     "discoveryMode": "community-discovery",
@@ -264,7 +271,7 @@
       "truncated": false,
       "provenance": "x-oembed+fxembed",
       "relayUrl": "https://api.fxtwitter.com/ClaudeDevs/status/2120275296637321476",
-      "rulesVersion": "1.4.46",
+      "rulesVersion": "1.4.47",
       "contentHash": "cbc827f7ed501e02460819e2e6a33e2d8ee3bd9b4e2590162b5fcf4f3ece6208"
     },
     "latestReset": {
@@ -281,7 +288,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.46",
+      "rulesVersion": "1.4.47",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     }
   }

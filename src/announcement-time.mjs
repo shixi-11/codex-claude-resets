@@ -23,6 +23,16 @@ export const dec31TomorrowReply={
 };
 export const isDec31TomorrowReplySource=source=>source?.id===dec31TomorrowReply.id&&source.author?.toLowerCase()===dec31TomorrowReply.author;
 export const isDec31TomorrowReply=(text,source={})=>!source.truncated&&isDec31TomorrowReplySource(source)&&source.publishedAt===dec31TomorrowReply.publishedAt&&text===dec31TomorrowReply.body;
+// Exact standalone clock clarification of the previously reviewed Dec 31 cycle.
+export const dec31ClockClarification={
+ id:'2138759663550452084',author:'thsottiaux',sourceUrl:'https://x.com/thsottiaux/status/2138759663550452084',
+ publishedAt:'2026-12-31T22:10:14.680Z',body:'5pm PST',excerpt:'5pm PST',
+ contentHash:'224469536d91cf537fd19e90869e362340a0633783700b47d5f776c6f97d1295',
+ announcementId:dec31NextReset.id,
+ schedule:{resetAt:'2027-01-01T01:00:00.000Z',sourceTimezone:'PST',approximate:false,timeBasis:'literal-source-offset',timeKind:'scheduled'}
+};
+export const isDec31ClockClarificationSource=source=>source?.id===dec31ClockClarification.id&&source.author?.toLowerCase()===dec31ClockClarification.author;
+export const isDec31ClockClarification=(text,source={})=>!source.truncated&&isDec31ClockClarificationSource(source)&&source.publishedAt===dec31ClockClarification.publishedAt&&text===dec31ClockClarification.body;
 // Parse only explicit clock times with a named offset from complete originals.
 // Ambiguous wall-clock times and relative durations intentionally remain unset.
 export const isBeforeTenPacificDeadline = text => /^(?:Lands|Landing) tomorrow before 10am PST(?: together with a small ship)?[.!]?$/i.test(text.trim());
@@ -65,6 +75,7 @@ export const isDec29ResetAnnouncementSource=source=>source?.author?.toLowerCase(
 export const reviewedDec29ResetAnnouncement=(text,source={})=>!source.truncated&&isDec29ResetAnnouncementSource(source)?dec29ResetAnnouncements.find(post=>post.id===source.id&&post.publishedAt===source.publishedAt&&post.body===text):undefined;
 export function announcementTime(text, publishedAt, {id,truncated=false,author=""}={}) {
  if(id===dec31NextReset.id)return isDec31NextReset(text,{id,author,publishedAt,truncated})?{resetAt:null}:null;
+ if(id===dec31ClockClarification.id)return isDec31ClockClarification(text,{id,author,publishedAt,truncated})?{...dec31ClockClarification.schedule}:null;
  if(id===dec31TomorrowReply.id)return isDec31TomorrowReply(text,{id,author,publishedAt,truncated})?{resetAt:null}:null;
  if(isDec29ResetAnnouncementSource({id,author}))return reviewedDec29ResetAnnouncement(text,{id,author,publishedAt,truncated})?.schedule??null;
  if(truncated) return null;
