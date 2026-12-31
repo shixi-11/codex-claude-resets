@@ -1,3 +1,4 @@
+import {dec31NextReset} from '../src/announcement-time.mjs';
 import {assertTrackingSync} from '../src/tracking-audit.mjs';
 import {refreshTopicHeat} from './topic-heat-refresh.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -24,6 +25,8 @@ let candidates = (process.env.COLLECT_POST_URLS||'').split(',').filter(Boolean).
 // Reviewed primary URL missing during a relay outage. Verify normally; this is
 // an explicit recovery, not timeline coverage. Keep retrying until stored.
 if(!existing.some(event=>event.id==='2117035794678546764'&&event.state==='reported'))candidates.push({url:'https://x.com/thsottiaux/status/2117035794678546764'});
+// Recover the exact reviewed subsequent announcement if timeline discovery misses it.
+if(existing.some(event=>event.id==='2138427656140116438')&&!existing.some(event=>event.id===dec31NextReset.id&&event.state==='announced'&&event.contentHash===dec31NextReset.contentHash))candidates.push({url:dec31NextReset.sourceUrl});
 let scanCompleted = false;
 try {
   if (process.env.X_BEARER_TOKEN && process.env.ENABLE_PAID_X_API === 'true') {

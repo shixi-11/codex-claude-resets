@@ -1,0 +1,23 @@
+{
+  "official": {
+    "url": "https://x.com/thsottiaux/status/2138488687654748540",
+    "author_name": "Tibo",
+    "author_url": "https://x.com/thsottiaux",
+    "html": "<blockquote class=\"twitter-tweet\"><p lang=\"en\" dir=\"ltr\">I want to say that we’re sorry.<br><br>The amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple…</p>&mdash; Tibo (@thsottiaux) <a href=\"https://x.com/thsottiaux/status/2138488687654748540?ref_src=twsrc%5Etfw\">December 31, 2026</a></blockquote>\n\n"
+  },
+  "relay": {
+    "url": "https://x.com/thsottiaux/status/2138488687654748540",
+    "id": "2138488687654748540",
+    "raw_text": {
+      "text": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow."
+    },
+    "author": {
+      "screen_name": "thsottiaux",
+      "id": "1953337039510003712",
+      "protected": false
+    },
+    "created_timestamp": 1798690408,
+    "created_at": "Thu Dec 31 04:13:28 +0000 2026",
+    "is_note_tweet": true
+  }
+}

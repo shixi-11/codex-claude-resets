@@ -4,27 +4,32 @@
     "profileUrl": "https://x.com/thsottiaux",
     "usageUrl": "https://chatgpt.com/codex/settings/usage",
     "reset": {
-      "state": "unknown",
-      "resetAt": null
+      "state": "announced",
+      "resetAt": null,
+      "sourceUrl": "https://x.com/thsottiaux/status/2138488687654748540",
+      "verifiedAt": "2026-12-31T04:53:57.628Z",
+      "publishedAt": "2026-12-31T04:13:28.992Z"
     },
     "gifts": [],
     "trackingState": "timeline-checked",
     "latest": {
-      "id": "2138427656140116438",
-      "kind": "commentary",
-      "state": "information",
-      "reason": "reviewed-no-reset-clarification",
+      "id": "2138488687654748540",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2138427656140116438",
-      "publishedAt": "2026-12-31T00:10:57.945Z",
-      "verifiedAt": "2026-12-31T03:53:38.168Z",
-      "excerpt": "Not today, not today",
-      "fullText": "Not today, not today",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138488687654748540",
+      "publishedAt": "2026-12-31T04:13:28.992Z",
+      "verifiedAt": "2026-12-31T04:53:57.628Z",
+      "excerpt": "at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
+      "fullText": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
       "truncated": false,
-      "provenance": "x-oembed",
-      "rulesVersion": "1.4.44",
-      "contentHash": "bd9b7c4349b7e9442d30152d6fc7149a9820b1cfe0a253c5c7f42e3d80a2ed60"
+      "provenance": "x-oembed+fxembed",
+      "relayUrl": "https://api.fxtwitter.com/thsottiaux/status/2138488687654748540",
+      "rulesVersion": "1.4.45",
+      "contentHash": "3bd690658f36befa986af5b5ac530195dfbca9c873b56e11ce05ff287012de94",
+      "kind": "global",
+      "state": "announced",
+      "reason": "reviewed-untimed-next-reset",
+      "resetAt": null
     },
     "lastReset": {
       "id": "2134413765903069224",
@@ -53,7 +58,7 @@
         "relationProvenance": "fxembed",
         "contentHash": "aff1e34041da8c3295d1df064bd33f355e3e28963346cf03b9c8e81ee0085955"
       },
-      "rulesVersion": "1.4.44",
+      "rulesVersion": "1.4.45",
       "contentHash": "fd8f3d17639db7b2b568ab54d749c46da2afe76c3a236a66a5376965a653e7ed"
     },
     "discoveryMode": "profile-relay",
@@ -71,30 +76,27 @@
       "fullText": "Banked reset is online",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.44",
+      "rulesVersion": "1.4.45",
       "contentHash": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc"
     },
     "latestReset": {
-      "id": "2138086935554113935",
-      "kind": "global",
-      "state": "started",
-      "reason": "reviewed-reset-rollout",
+      "id": "2138488687654748540",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2138086935554113935",
-      "publishedAt": "2026-12-30T01:37:03.827Z",
-      "verifiedAt": "2026-12-31T03:53:38.168Z",
-      "excerpt": "OK. We're going, will be propagated by 6pm PST.",
-      "fullText": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138488687654748540",
+      "publishedAt": "2026-12-31T04:13:28.992Z",
+      "verifiedAt": "2026-12-31T04:53:57.628Z",
+      "excerpt": "at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
+      "fullText": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
       "truncated": false,
-      "provenance": "x-oembed",
-      "rulesVersion": "1.4.44",
-      "contentHash": "1ef63f98057be84ece25520a79bb48e9a5e9527d39bc1566c15ed171abdbff7a",
-      "resetAt": "2026-12-30T02:00:00.000Z",
-      "sourceTimezone": "PST",
-      "approximate": false,
-      "timeBasis": "literal-source-offset",
-      "timeKind": "deadline"
+      "provenance": "x-oembed+fxembed",
+      "relayUrl": "https://api.fxtwitter.com/thsottiaux/status/2138488687654748540",
+      "rulesVersion": "1.4.45",
+      "contentHash": "3bd690658f36befa986af5b5ac530195dfbca9c873b56e11ce05ff287012de94",
+      "kind": "global",
+      "state": "announced",
+      "reason": "reviewed-untimed-next-reset",
+      "resetAt": null
     },
     "accountReports": [
       {
@@ -198,7 +200,7 @@
       "fullText": "One last thing: for the holidays, we’re increasing usage limits up to 2x on eligible paid plans until Jan 3, 4pm PT. Details and terms below.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.44",
+      "rulesVersion": "1.4.45",
       "contentHash": "7137e99185b3d6b5e540b1c9c1f2924f4b6f6c3e23ba6d934d7407519598980a"
     },
     "lastReset": {
@@ -215,7 +217,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.44",
+      "rulesVersion": "1.4.45",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     },
     "discoveryMode": "profile-relay",
@@ -234,7 +236,7 @@
       "truncated": false,
       "provenance": "x-oembed+fxembed",
       "relayUrl": "https://api.fxtwitter.com/ClaudeDevs/status/2120275296637321476",
-      "rulesVersion": "1.4.44",
+      "rulesVersion": "1.4.45",
       "contentHash": "cbc827f7ed501e02460819e2e6a33e2d8ee3bd9b4e2590162b5fcf4f3ece6208"
     },
     "latestReset": {
@@ -251,7 +253,7 @@
       "fullText": "With Fable 5.1 out today, we've also reset 5-hour and weekly limits for all users.",
       "truncated": false,
       "provenance": "x-oembed",
-      "rulesVersion": "1.4.44",
+      "rulesVersion": "1.4.45",
       "contentHash": "13df11b1625d7b7f7c57df21e00a016ca42c778e284a0a17abafbf75fabdb61c"
     }
   }
