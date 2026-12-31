@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {classify,evidenceExcerpt,mergeEvents,reclassifyEvents,validateEvent} from '../src/evidence.mjs';
+import {classify,evidenceExcerpt,mergeEvents,reclassifyEvents,validateEvent,RULES_VERSION} from '../src/evidence.mjs';
 import {shouldCheckCandidate} from '../src/x-relay.mjs';
 import {syncPlatformState} from '../src/platform-state.mjs';
 import {reviewedTranslation,translationLanguages} from '../src/post-text.mjs';
@@ -25,7 +25,8 @@ test('saved completion closes deadline without inventing reset time or scope, an
  assert.ok(done);
  assert.equal(validateEvent(done),true);
  assert.equal(done.contentHash,createHash('sha256').update(body).digest('hex'));
- assert.deepEqual(reclassifyEvents([done]),[done]);
+ // Reclassification advances only the rule-version marker on this historical source.
+ assert.deepEqual(reclassifyEvents([done]),[{...done,rulesVersion:RULES_VERSION}]);
  const before=syncPlatformState({codex:{}},[previous],Date.parse('2026-12-19T22:30Z')).codex;
  const after=syncPlatformState({codex:{}},[done,previous],Date.parse('2026-12-19T22:30Z')).codex;
  assert.equal(before.reset.state,'announced');
