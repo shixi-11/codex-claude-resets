@@ -8,7 +8,7 @@
       "resetAt": null
     },
     "gifts": [],
-    "trackingState": "partial-coverage",
+    "trackingState": "timeline-checked",
     "latest": {
       "id": "2138427656140116438",
       "kind": "commentary",
@@ -18,7 +18,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2138427656140116438",
       "publishedAt": "2026-12-31T00:10:57.945Z",
-      "verifiedAt": "2026-12-31T03:06:27.945Z",
+      "verifiedAt": "2026-12-31T03:13:40.684Z",
       "excerpt": "Not today, not today",
       "fullText": "Not today, not today",
       "truncated": false,
@@ -83,7 +83,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2138086935554113935",
       "publishedAt": "2026-12-30T01:37:03.827Z",
-      "verifiedAt": "2026-12-30T23:35:38.360Z",
+      "verifiedAt": "2026-12-31T03:13:40.684Z",
       "excerpt": "OK. We're going, will be propagated by 6pm PST.",
       "fullText": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
       "truncated": false,
@@ -142,7 +142,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-30T23:36:01.044Z",
+        "verifiedAt": "2026-12-31T03:14:03.544Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -181,7 +181,7 @@
     "trackingState": "partial-coverage",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-30T23:36:01.044Z",
+      "checkedAt": "2026-12-31T03:14:03.544Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
