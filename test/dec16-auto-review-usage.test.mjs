@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {classify,reclassifyEvents,validateEvent} from '../src/evidence.mjs';
+import {classify,reclassifyEvents,validateEvent,RULES_VERSION} from '../src/evidence.mjs';
 import {syncPlatformState} from '../src/platform-state.mjs';
 
 const events=JSON.parse(readFileSync(new URL('../data/events.json',import.meta.url),'utf8'));
@@ -16,7 +16,8 @@ test('the exact OpenAI Developers notice describes usage accounting, not a reset
   assert.notEqual(classify(event.fullText,{...event,...field}).reason,expected.reason);
  assert.notEqual(classify(event.fullText+' A reset landed.',event).reason,expected.reason);
  const [corrected]=reclassifyEvents([event]);
- assert.deepEqual(corrected,event);
+ // Reclassification advances only the rule-version marker on this historical source.
+ assert.deepEqual(corrected,{...event,rulesVersion:RULES_VERSION});
  assert.equal(event.contentHash,createHash('sha256').update(event.fullText).digest('hex'));
  assert.equal(validateEvent(event),true);
  assert.throws(()=>validateEvent({...event,state:'unconfirmed'}));

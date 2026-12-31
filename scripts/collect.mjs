@@ -1,4 +1,4 @@
-import {dec31NextReset} from '../src/announcement-time.mjs';
+import {dec31NextReset,dec31TomorrowReply} from '../src/announcement-time.mjs';
 import {assertTrackingSync} from '../src/tracking-audit.mjs';
 import {refreshTopicHeat} from './topic-heat-refresh.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -27,6 +27,9 @@ let candidates = (process.env.COLLECT_POST_URLS||'').split(',').filter(Boolean).
 if(!existing.some(event=>event.id==='2117035794678546764'&&event.state==='reported'))candidates.push({url:'https://x.com/thsottiaux/status/2117035794678546764'});
 // Recover the exact reviewed subsequent announcement if timeline discovery misses it.
 if(existing.some(event=>event.id==='2138427656140116438')&&!existing.some(event=>event.id===dec31NextReset.id&&event.state==='announced'&&event.contentHash===dec31NextReset.contentHash))candidates.push({url:dec31NextReset.sourceUrl});
+// Recover the exact clarification if it is absent. Existing complete
+// official evidence is reclassified against the reviewed ancestor below.
+if(Date.now()>=Date.parse(dec31TomorrowReply.publishedAt)&&existing.some(event=>event.id===dec31NextReset.id&&event.contentHash===dec31NextReset.contentHash)&&!existing.some(event=>event.id===dec31TomorrowReply.id&&event.contentHash===dec31TomorrowReply.contentHash&&!event.truncated))candidates.push({url:dec31TomorrowReply.sourceUrl});
 let scanCompleted = false;
 try {
   if (process.env.X_BEARER_TOKEN && process.env.ENABLE_PAID_X_API === 'true') {

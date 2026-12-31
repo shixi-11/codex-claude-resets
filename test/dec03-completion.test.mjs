@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {classify,reclassifyEvents,validateEvent} from '../src/evidence.mjs';
+import {classify,reclassifyEvents,validateEvent,RULES_VERSION} from '../src/evidence.mjs';
 import {syncPlatformState} from '../src/platform-state.mjs';
 import {assertTrackingSync} from '../src/tracking-audit.mjs';
 
@@ -10,7 +10,8 @@ const completion=records.find(e=>e.id==='2128395632465576043');
 const notice=records.find(e=>e.id==='2127987172976529572');
 test('verified Dec 3 report closes the untimed next reset without guessing time or scope',()=>{
  assert.equal(validateEvent(completion),true);
- assert.deepEqual(reclassifyEvents([completion]),[completion]);
+ // Reclassification advances only the rule-version marker on this historical source.
+ assert.deepEqual(reclassifyEvents([completion]),[{...completion,rulesVersion:RULES_VERSION}]);
  const now=Date.parse('2026-12-03T08:00:00Z');
  const before=syncPlatformState({codex:{}},[notice],now).codex;
  assert.equal(before.reset.state,'announced');

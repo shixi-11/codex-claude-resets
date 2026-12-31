@@ -1,4 +1,4 @@
-import {dec31NextReset,isDec31NextResetSource,isDec31NextReset} from './announcement-time.mjs';
+import {dec31NextReset,isDec31NextResetSource,isDec31NextReset,dec31TomorrowReply,isDec31TomorrowReply} from './announcement-time.mjs';
 import {announcementTime,isBeforeTenPacificDeadline,isMidnightPacificDeadline,shortGlobalReset, shortResetDeadline, shortBeforeTodayDeadline,dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext,isDec29ResetAnnouncementSource,reviewedDec29ResetAnnouncement} from './announcement-time.mjs';
 // Reviewed original: a public quota reset deadline, not confirmation or plan scope.
 const dec12AnnouncementId = '2131494304573215049';
@@ -60,7 +60,7 @@ export const isDec30ResetRollout=(text,source={})=>!source.truncated&&isDec30Res
 export const dec31NoResetReply={id:'2138427656140116438',author:'thsottiaux',publishedAt:'2026-12-31T00:10:57.945Z',body:'Not today, not today',contentHash:'bd9b7c4349b7e9442d30152d6fc7149a9820b1cfe0a253c5c7f42e3d80a2ed60'};
 export const isDec31NoResetReplySource=source=>source?.id===dec31NoResetReply.id&&source.author?.toLowerCase()===dec31NoResetReply.author;
 export const isDec31NoResetReply=(text,source={})=>!source.truncated&&isDec31NoResetReplySource(source)&&source.publishedAt===dec31NoResetReply.publishedAt&&text===dec31NoResetReply.body;
-export const RULES_VERSION = '1.4.45';
+export const RULES_VERSION = '1.4.46';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -145,11 +145,45 @@ export function isRelevant(text, {author = ''} = {}) {
   return /\b(?:usage|rate|weekly|daily|5.hour|5h|subscription)\s+(?:limits?|quotas?|allowance|allocation)\b|\b(?:weekly|subscription)\s+usage\b|\busage\b.{0,60}\b(?:subscription|allocation|allowance)\b|\b(?:quota|allowance)\b|\b(?:codex|claude(?: code)?)(?:'s)?\s+(?:(?:weekly|usage|rate)\s+)?limits?\b|\b(?:usage consumption|usage optimizations)\b/i.test(quotaText);
 }
 
+// Match the verified earlier announcement exactly, including the reviewed
+// two-hop relationship. This is editorial-primary, not a direct same-author
+// reply. A changed or unverified ancestor cannot establish the same cycle.
+export function validDec31TomorrowContext(context) {
+ return !!context && context.truncated===false && isDec31NextReset(context.fullText,context) &&
+  context.sourceUrl===dec31NextReset.sourceUrl && context.contentHash===dec31NextReset.contentHash &&
+  ['x-oembed','x-oembed+fxembed','x-api'].includes(context.provenance) &&
+  Number.isFinite(Date.parse(context.verifiedAt)) && Date.parse(context.verifiedAt)>=Date.parse(context.publishedAt) &&
+  context.relation==='reviewed-sequence' && context.relationProvenance==='editorial-primary' &&
+  context.viaReplyId===dec31TomorrowReply.viaReplyId && context.viaReplyAuthor===dec31TomorrowReply.viaReplyAuthor &&
+  context.resetContext===undefined;
+}
+function dec31TomorrowContext(events,event) {
+ const parent=events.find(row=>row.id===dec31TomorrowReply.announcementId);
+ // A previously verified embedded ancestor can survive the history being
+ // temporarily unavailable, but cannot override a changed stored ancestor.
+ if(!parent)return validDec31TomorrowContext(event.resetContext)?event.resetContext:undefined;
+ try {validateEvent(parent);} catch {return undefined;}
+ if(parent.reason!=='reviewed-untimed-next-reset')return undefined;
+ const {id,author,sourceUrl,fullText,publishedAt,verifiedAt,truncated,provenance,contentHash}=parent;
+ const context={id,author,sourceUrl,fullText,publishedAt,verifiedAt,truncated,provenance,contentHash,
+  relation:'reviewed-sequence',relationProvenance:'editorial-primary',
+  viaReplyId:dec31TomorrowReply.viaReplyId,viaReplyAuthor:dec31TomorrowReply.viaReplyAuthor};
+ return validDec31TomorrowContext(context)?context:undefined;
+}
+
 // Re-evaluate complete stored evidence when rules change, even if it drops out of timelines.
 // Incomplete records cannot be deleted on the strength of an excerpt alone.
 export function reclassifyEvents(events) {
   return events.flatMap(event => {
     if (!event.fullText || event.truncated) return [event];
+    if(event.id===dec31TomorrowReply.id){
+      // Only derive the link for the exact stored full official wording. Do
+      // not inherit the link if the post is edited or the ancestor is invalid.
+      const exact=isDec31TomorrowReply(event.fullText,event)&&event.sourceUrl===dec31TomorrowReply.sourceUrl&&event.contentHash===dec31TomorrowReply.contentHash&&event.excerpt===dec31TomorrowReply.excerpt&&['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance);
+      const context=exact?dec31TomorrowContext(events,event):undefined;
+      const {resetContext,...record}=event;
+      event={...record,...(context?{resetContext:context}:{})};
+    }
     const result = classify(event.fullText, event);
     if (result.kind === 'other') return [];
     const {resetAt, approximate, sourceTimezone, timeBasis, timeKind, deadlineText, nextResetNotice, startedAt, ...record} = event;
@@ -213,6 +247,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   // source never promotes into scheduled or completed evidence.
   if(isDec29ResetAnnouncementSource({id,author}))return reviewedDec29ResetAnnouncement(text,{id,author,publishedAt,truncated})?{kind:'global',state:'announced',reason:'reviewed-holiday-reset-announcement'}:unknown;
   if(id===dec31NextReset.id)return isDec31NextReset(text,{id,author,publishedAt,truncated})?{kind:'global',state:'announced',reason:'reviewed-untimed-next-reset'}:unknown;
+  if(id===dec31TomorrowReply.id)return isDec31TomorrowReply(text,{id,author,publishedAt,truncated})&&validDec31TomorrowContext(resetContext)?{kind:'global',state:'announced',reason:'reviewed-same-reset-clarification'}:unknown;
   if(isDec31NoResetReplySource({id,author}))return isDec31NoResetReply(text,{id,author,publishedAt,truncated})?{kind:'commentary',state:'information',reason:'reviewed-no-reset-clarification'}:unknown;
   if(isDec30ResetRolloutSource({id,author}))return isDec30ResetRollout(text,{id,author,publishedAt,truncated})?{kind:'global',state:'started',reason:'reviewed-reset-rollout',...dec30ResetRollout.schedule}:unknown;
   if(isDec28ResetStartSource({id,author}))
@@ -373,6 +408,9 @@ export function validateEvent(event) {
   }
   if(event.reason==='reviewed-untimed-next-reset'||(event.id===dec31NextReset.id&&(event.kind!=='signal'||event.state!=='unconfirmed'))){
     if(event.reason!=='reviewed-untimed-next-reset'||event.kind!=='global'||event.state!=='announced'||!isDec31NextReset(event.fullText,event)||event.sourceUrl!==dec31NextReset.sourceUrl||event.contentHash!==dec31NextReset.contentHash||event.excerpt!==dec31NextReset.excerpt||event.resetAt!==null||event.startedAt!==undefined||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||event.sourceTimezone!==undefined||event.timeBasis!==undefined||event.timeKind!==undefined||event.deadlineText!==undefined||event.approximate!==undefined||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance))throw new Error('Next reset announcement needs its exact reviewed source without a time, completion or coverage claim');
+  }
+  if(event.reason==='reviewed-same-reset-clarification'||(event.id===dec31TomorrowReply.id&&(event.kind!=='signal'||event.state!=='unconfirmed'))){
+    if(event.reason!=='reviewed-same-reset-clarification'||event.kind!=='global'||event.state!=='announced'||!isDec31TomorrowReply(event.fullText,event)||event.sourceUrl!==dec31TomorrowReply.sourceUrl||event.contentHash!==dec31TomorrowReply.contentHash||event.excerpt!==dec31TomorrowReply.excerpt||event.resetAt!==null||!validDec31TomorrowContext(event.resetContext)||event.startedAt!==undefined||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.sourceTimezone!==undefined||event.timeBasis!==undefined||event.timeKind!==undefined||event.deadlineText!==undefined||event.approximate!==undefined||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance))throw new Error('Same-reset clarification needs its exact reviewed source and announcement context without a time, completion or coverage claim');
   }
   if(event.reason==='reviewed-no-reset-clarification'||(isDec31NoResetReplySource(event)&&(event.kind!=='signal'||event.state!=='unconfirmed'))){
     if(event.reason!=='reviewed-no-reset-clarification'||event.kind!=='commentary'||event.state!=='information'||!isDec31NoResetReply(event.fullText,event)||event.contentHash!==dec31NoResetReply.contentHash||event.excerpt!==dec31NoResetReply.body||event.resetAt!=null||event.startedAt!==undefined||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||event.sourceTimezone!==undefined||event.timeBasis!==undefined||event.timeKind!==undefined||event.deadlineText!==undefined||event.approximate!==undefined||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance))throw new Error('Reset clarification needs exact source without a new time or coverage claim');

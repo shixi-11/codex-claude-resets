@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {classify,reclassifyEvents,validateEvent} from '../src/evidence.mjs';
+import {classify,reclassifyEvents,validateEvent,RULES_VERSION} from '../src/evidence.mjs';
 import {syncPlatformState} from '../src/platform-state.mjs';
 import {resolveResetContext} from '../src/x-relay.mjs';
 import {assertTrackingSync} from '../src/tracking-audit.mjs';
@@ -12,7 +12,8 @@ test('reviewed December 12 reset announcement is a deadline, not a completion or
  const original=events.find(ev=>ev.id==='2131494304573215049');
  assert.ok(original);
  assert.ok(validateEvent(original));
- assert.deepEqual(reclassifyEvents([original]),[original]);
+ // Reclassification advances only the rule-version marker on this historical source.
+ assert.deepEqual(reclassifyEvents([original]),[{...original,rulesVersion:RULES_VERSION}]);
  assert.equal(original.timeKind,'deadline');
  assert.equal(original.resetAt,'2026-12-12T04:00:00.000Z');
  assert.equal(original.eligiblePlans,undefined);
@@ -51,7 +52,8 @@ test('the published completion supersedes the forecast without inheriting its de
  const deadline=events.find(ev=>ev.id==='2131494304573215049');
  const completion=events.find(ev=>ev.id==='2131602423676641488');
  assert.ok(validateEvent(completion));
- assert.deepEqual(reclassifyEvents([completion]),[completion]);
+ // Reclassification advances only the rule-version marker on this historical source.
+ assert.deepEqual(reclassifyEvents([completion]),[{...completion,rulesVersion:RULES_VERSION}]);
  assert.equal(completion.resetContext.id,deadline.id);
  assert.equal(deadline.state,'announced');
  assert.equal(completion.eligiblePlans,undefined);
