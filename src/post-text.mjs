@@ -1,4 +1,4 @@
-import {dec31NextReset,isDec31NextReset} from './announcement-time.mjs';
+import {dec31NextReset,isDec31NextReset,dec31TomorrowReply,isDec31TomorrowReply} from './announcement-time.mjs';
 const dec31NextResetTranslations={
   "zh": [
     "在宣布今年最后一次重置时，我已经安排好另一次重置了。明天见。",
@@ -80,6 +80,10 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ if(event&&isDec31TomorrowReply(event.fullText,event)&&event.contentHash===dec31TomorrowReply.contentHash&&event.excerpt===dec31TomorrowReply.excerpt){
+  const texts={zh:'明天 = 重置','zh-Hant':'明天 = 重置',ja:'明日 = リセット',ko:'내일 = 리셋',es:'Mañana = restablecimiento',fr:'Demain = réinitialisation',de:'Morgen = Reset',ar:'غدًا = إعادة ضبط'};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};
+ }
  if(event&&isDec31NextReset(event.fullText,event)&&event.contentHash===dec31NextReset.contentHash&&event.excerpt===dec31NextReset.excerpt){
   return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts:Object.fromEntries(translationLanguages.map(lang=>[lang,dec31NextResetTranslations[lang][0]])),fullTexts:Object.fromEntries(translationLanguages.map(lang=>[lang,dec31NextResetTranslations[lang][1]])),provider:'editorial-review'};
  }

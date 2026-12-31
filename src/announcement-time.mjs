@@ -10,6 +10,19 @@ export const dec31NextReset={
 };
 export const isDec31NextResetSource=source=>source?.id===dec31NextReset.id&&source.author?.toLowerCase()===dec31NextReset.author;
 export const isDec31NextReset=(text,source={})=>!source.truncated&&isDec31NextResetSource(source)&&source.publishedAt===dec31NextReset.publishedAt&&text===dec31NextReset.body;
+// Reviewed clarification of that same announcement, not another reset:
+// Tibo's reply to @Cowsep 2138489810193146206, whose reply points to
+// dec31NextReset. X's complete oEmbed omits the leading recipient mention;
+// FxEmbed's two reply links independently verified the relationship.
+// The relative word "Tomorrow" does not establish a timezone or clock time.
+export const dec31TomorrowReply={
+ id:'2138509638547222619',author:'thsottiaux',sourceUrl:'https://x.com/thsottiaux/status/2138509638547222619',
+ publishedAt:'2026-12-31T05:36:44.074Z',body:'Tomorrow = Reset',excerpt:'Tomorrow = Reset',
+ contentHash:'e4d66dfd136e04f169e56b39a70a48badae9e08a4c616612be002d6b7ad594c6',
+ viaReplyId:'2138489810193146206',viaReplyAuthor:'Cowsep',announcementId:dec31NextReset.id
+};
+export const isDec31TomorrowReplySource=source=>source?.id===dec31TomorrowReply.id&&source.author?.toLowerCase()===dec31TomorrowReply.author;
+export const isDec31TomorrowReply=(text,source={})=>!source.truncated&&isDec31TomorrowReplySource(source)&&source.publishedAt===dec31TomorrowReply.publishedAt&&text===dec31TomorrowReply.body;
 // Parse only explicit clock times with a named offset from complete originals.
 // Ambiguous wall-clock times and relative durations intentionally remain unset.
 export const isBeforeTenPacificDeadline = text => /^(?:Lands|Landing) tomorrow before 10am PST(?: together with a small ship)?[.!]?$/i.test(text.trim());
@@ -52,6 +65,7 @@ export const isDec29ResetAnnouncementSource=source=>source?.author?.toLowerCase(
 export const reviewedDec29ResetAnnouncement=(text,source={})=>!source.truncated&&isDec29ResetAnnouncementSource(source)?dec29ResetAnnouncements.find(post=>post.id===source.id&&post.publishedAt===source.publishedAt&&post.body===text):undefined;
 export function announcementTime(text, publishedAt, {id,truncated=false,author=""}={}) {
  if(id===dec31NextReset.id)return isDec31NextReset(text,{id,author,publishedAt,truncated})?{resetAt:null}:null;
+ if(id===dec31TomorrowReply.id)return isDec31TomorrowReply(text,{id,author,publishedAt,truncated})?{resetAt:null}:null;
  if(isDec29ResetAnnouncementSource({id,author}))return reviewedDec29ResetAnnouncement(text,{id,author,publishedAt,truncated})?.schedule??null;
  if(truncated) return null;
  if(isDec27PlusCompletionNext(text,{id,author,publishedAt})){
