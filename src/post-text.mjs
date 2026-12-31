@@ -1,4 +1,4 @@
-import {dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress,dec28ResetStart,isDec28ResetStart,dec30ResetRollout,isDec30ResetRollout} from './evidence.mjs';
+import {dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress,dec28ResetStart,isDec28ResetStart,dec30ResetRollout,isDec30ResetRollout,dec31NoResetReply,isDec31NoResetReply} from './evidence.mjs';
 import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext,reviewedDec29ResetAnnouncement} from './announcement-time.mjs';
 import {escapeHtml as e} from './shared.mjs';
 
@@ -45,6 +45,11 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ if(event&&isDec31NoResetReply(event.fullText,event)&&event.contentHash===dec31NoResetReply.contentHash&&event.excerpt===dec31NoResetReply.body){
+  const texts={zh:'今天不重置，今天不重置。','zh-Hant':'今天不重置，今天不重置。',ja:'今日はありません。今日はありません。',ko:'오늘은 아니에요, 오늘은 아니에요.',es:'Hoy no, hoy no.',fr:'Pas aujourd’hui, pas aujourd’hui.',de:'Heute nicht, heute nicht.',ar:'ليس اليوم، ليس اليوم.'};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};
+ }
+
  if(event&&isDec30ResetRollout(event.fullText,event)&&event.contentHash===dec30ResetRollout.contentHash&&event.excerpt===dec30ResetRollout.excerpt){
   const texts={"zh":"好，已经开始了，最迟会在太平洋标准时间下午6点完成传播。","zh-Hant":"好，已經開始了，最遲會在太平洋標準時間下午6點完成傳播。","ja":"よし、始まりました。太平洋標準時の午後6時までに反映されます。","ko":"좋습니다. 시작했습니다. 태평양 표준시 오후 6시까지 반영될 예정입니다.","es":"Vale, ya estamos en marcha. Se propagará a más tardar a las 6 p. m. (hora estándar del Pacífico).","fr":"C’est parti. Le déploiement sera propagé d’ici 18 h (heure normale du Pacifique).","de":"Okay, es geht los. Bis 18 Uhr (Pazifische Standardzeit) wird es ausgerollt sein.","ar":"حسنًا، لقد بدأنا. سيكتمل الانتشار بحلول السادسة مساءً بتوقيت المحيط الهادئ القياسي."},fullTexts={"zh":"好，已经开始了，最迟会在太平洋标准时间下午6点完成传播。接下来一段时间就这最后一次了，好好利用，祝大家节日快乐！","zh-Hant":"好，已經開始了，最遲會在太平洋標準時間下午6點完成傳播。接下來一段時間就這最後一次了，好好利用，祝大家節日快樂！","ja":"よし、始まりました。太平洋標準時の午後6時までに反映されます。しばらくはこれが最後です。有効に使ってください。皆さん、よい休暇を！","ko":"좋습니다. 시작했습니다. 태평양 표준시 오후 6시까지 반영될 예정입니다. 당분간 마지막이니 잘 활용하시고 모두 즐거운 연휴 보내세요!","es":"Vale, ya estamos en marcha. Se propagará a más tardar a las 6 p. m. (hora estándar del Pacífico). Será el último por un tiempo; aprovéchenlo y felices fiestas a todos.","fr":"C’est parti. Le déploiement sera propagé d’ici 18 h (heure normale du Pacifique). Ce sera le dernier pour un moment : profitez-en bien et bonnes fêtes à toutes et à tous !","de":"Okay, es geht los. Bis 18 Uhr (Pazifische Standardzeit) wird es ausgerollt sein. Das ist der letzte Reset für eine Weile. Nutzt ihn gut und schöne Feiertage euch allen!","ar":"حسنًا، لقد بدأنا. سيكتمل الانتشار بحلول السادسة مساءً بتوقيت المحيط الهادئ القياسي. ستكون هذه المرة الأخيرة لفترة، فاستفيدوا منها جيدًا، وأعيادًا سعيدة للجميع!"};
   return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts,provider:'editorial-review'};

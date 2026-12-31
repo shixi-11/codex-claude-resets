@@ -70,8 +70,11 @@ test('scheduled collector preserves exact rollout on repeated source reads, and 
 });
 
 test('real client refresh accepts verified rollout deadline but rejects tampered timing and source',async()=>{
- const records=JSON.parse(readFileSync(new URL('../data/events.json',import.meta.url),'utf8'));
- const platforms=JSON.parse(readFileSync(new URL('../data/platforms.json',import.meta.url),'utf8'));
+ // This historical client regression must retain its own as-of snapshot;
+ // newer production evidence or the 24-hour freshness window cannot change it.
+ const records=JSON.parse(readFileSync(new URL('../data/events.json',import.meta.url),'utf8'))
+  .filter(e=>Date.parse(e.publishedAt)<=Date.parse(verifiedAt)).map(e=>e.id===raw.id?event:e);
+ const platforms=syncPlatformState(JSON.parse(readFileSync(new URL('../data/platforms.json',import.meta.url),'utf8')),records,Date.parse(verifiedAt));
  const health=JSON.parse(readFileSync(new URL('../data/health.json',import.meta.url),'utf8'));
  assert.equal(platforms.codex.latestReset.id,raw.id);
  const original={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch,setInterval:globalThis.setInterval};
