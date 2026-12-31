@@ -7,29 +7,27 @@
       "state": "announced",
       "resetAt": null,
       "sourceUrl": "https://x.com/thsottiaux/status/2138488687654748540",
-      "verifiedAt": "2026-12-31T04:53:57.628Z",
+      "verifiedAt": "2026-12-31T05:42:10.762Z",
       "publishedAt": "2026-12-31T04:13:28.992Z"
     },
     "gifts": [],
     "trackingState": "timeline-checked",
     "latest": {
-      "id": "2138488687654748540",
+      "id": "2138509638547222619",
+      "kind": "signal",
+      "state": "unconfirmed",
+      "reason": "ambiguous",
       "author": "thsottiaux",
       "platform": "codex",
-      "sourceUrl": "https://x.com/thsottiaux/status/2138488687654748540",
-      "publishedAt": "2026-12-31T04:13:28.992Z",
-      "verifiedAt": "2026-12-31T04:53:57.628Z",
-      "excerpt": "at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
-      "fullText": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138509638547222619",
+      "publishedAt": "2026-12-31T05:36:44.074Z",
+      "verifiedAt": "2026-12-31T05:42:10.762Z",
+      "excerpt": "Tomorrow = Reset",
+      "fullText": "Tomorrow = Reset",
       "truncated": false,
-      "provenance": "x-oembed+fxembed",
-      "relayUrl": "https://api.fxtwitter.com/thsottiaux/status/2138488687654748540",
+      "provenance": "x-oembed",
       "rulesVersion": "1.4.45",
-      "contentHash": "3bd690658f36befa986af5b5ac530195dfbca9c873b56e11ce05ff287012de94",
-      "kind": "global",
-      "state": "announced",
-      "reason": "reviewed-untimed-next-reset",
-      "resetAt": null
+      "contentHash": "e4d66dfd136e04f169e56b39a70a48badae9e08a4c616612be002d6b7ad594c6"
     },
     "lastReset": {
       "id": "2134413765903069224",
@@ -81,11 +79,14 @@
     },
     "latestReset": {
       "id": "2138488687654748540",
+      "kind": "global",
+      "state": "announced",
+      "reason": "reviewed-untimed-next-reset",
       "author": "thsottiaux",
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2138488687654748540",
       "publishedAt": "2026-12-31T04:13:28.992Z",
-      "verifiedAt": "2026-12-31T04:53:57.628Z",
+      "verifiedAt": "2026-12-31T05:42:10.762Z",
       "excerpt": "at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
       "fullText": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
       "truncated": false,
@@ -93,9 +94,6 @@
       "relayUrl": "https://api.fxtwitter.com/thsottiaux/status/2138488687654748540",
       "rulesVersion": "1.4.45",
       "contentHash": "3bd690658f36befa986af5b5ac530195dfbca9c873b56e11ce05ff287012de94",
-      "kind": "global",
-      "state": "announced",
-      "reason": "reviewed-untimed-next-reset",
       "resetAt": null
     },
     "accountReports": [
@@ -144,7 +142,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2026-12-31T03:53:49.019Z",
+        "verifiedAt": "2026-12-31T05:42:26.014Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -183,7 +181,7 @@
     "trackingState": "timeline-checked",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2026-12-31T03:53:49.019Z",
+      "checkedAt": "2026-12-31T05:42:26.014Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
