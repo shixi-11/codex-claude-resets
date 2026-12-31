@@ -25,8 +25,8 @@ test('exact official short response is collected as information, not a newly sch
  }
 });
 test('latest information retains the prior rollout, does not invent expiry, countdown or account receipt',()=>{
- const all=events.filter(e=>e.platform==='codex');
  for(const time of ['2026-12-31T00:11:00Z','2026-12-31T03:05:00Z']){
+  const all=events.filter(e=>e.platform==='codex'&&Date.parse(e.publishedAt)<=Date.parse(time));
   const p=syncPlatformState({codex:{}},all,Date.parse(time)).codex;
   assert.equal(p.latest.id,event.id);
   assert.equal(p.latestReset.id,'2138086935554113935');

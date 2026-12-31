@@ -1,3 +1,15 @@
+// Exact independently verified long-form X announcement; no clock or plan scope.
+export const dec31NextReset={
+  "id": "2138488687654748540",
+  "author": "thsottiaux",
+  "sourceUrl": "https://x.com/thsottiaux/status/2138488687654748540",
+  "publishedAt": "2026-12-31T04:13:28.992Z",
+  "body": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
+  "excerpt": "at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
+  "contentHash": "3bd690658f36befa986af5b5ac530195dfbca9c873b56e11ce05ff287012de94"
+};
+export const isDec31NextResetSource=source=>source?.id===dec31NextReset.id&&source.author?.toLowerCase()===dec31NextReset.author;
+export const isDec31NextReset=(text,source={})=>!source.truncated&&isDec31NextResetSource(source)&&source.publishedAt===dec31NextReset.publishedAt&&text===dec31NextReset.body;
 // Parse only explicit clock times with a named offset from complete originals.
 // Ambiguous wall-clock times and relative durations intentionally remain unset.
 export const isBeforeTenPacificDeadline = text => /^(?:Lands|Landing) tomorrow before 10am PST(?: together with a small ship)?[.!]?$/i.test(text.trim());
@@ -39,6 +51,7 @@ export const dec29ResetAnnouncements=[
 export const isDec29ResetAnnouncementSource=source=>source?.author?.toLowerCase()==='thsottiaux'&&dec29ResetAnnouncements.some(post=>post.id===source.id);
 export const reviewedDec29ResetAnnouncement=(text,source={})=>!source.truncated&&isDec29ResetAnnouncementSource(source)?dec29ResetAnnouncements.find(post=>post.id===source.id&&post.publishedAt===source.publishedAt&&post.body===text):undefined;
 export function announcementTime(text, publishedAt, {id,truncated=false,author=""}={}) {
+ if(id===dec31NextReset.id)return isDec31NextReset(text,{id,author,publishedAt,truncated})?{resetAt:null}:null;
  if(isDec29ResetAnnouncementSource({id,author}))return reviewedDec29ResetAnnouncement(text,{id,author,publishedAt,truncated})?.schedule??null;
  if(truncated) return null;
  if(isDec27PlusCompletionNext(text,{id,author,publishedAt})){

@@ -1,3 +1,38 @@
+import {dec31NextReset,isDec31NextReset} from './announcement-time.mjs';
+const dec31NextResetTranslations={
+  "zh": [
+    "在宣布今年最后一次重置时，我已经安排好另一次重置了。明天见。",
+    "我想向大家说声抱歉。\n\n12 月我们推出了这么多东西，本来应该更加透明地和大家沟通。在短短几周内推出 GPT-6.3 Astra、原生音视频理解、Codex 的 Persistent 模式、Skydive、GPT-Live-1.2 和 GPT-Ada，确实太多了。不管当时的理由是什么。\n\n我们给了大家 3 倍的 Astra 使用额度。后来我注意到，随着大家使用它，这个数字在下降，于是几次出手干预。\n\n你们不应该非得打开 X 的通知，才能知道今晚还睡不睡觉。我认为这不对，大家值得拥有更好的开发者体验。\n\n很多人问这件事是怎么发生的。是我们这里的人决定何时重置你们的使用额度。这一次，作出决定的人就是我。\n\n看过日志后，我可以确认，在我禁用额度限制之前，它一直完全按预期运行。\n\n我知道，现在我说那是今年最后一次重置时，有些人已经不那么信任我了。我理解，光道歉并不能弥补这一切。为了做到完全透明，在宣布今年最后一次重置时，我已经安排好另一次重置了。明天见。"
+  ],
+  "zh-Hant": [
+    "在宣布今年最後一次重置時，我已經安排好另一次重置了。明天見。",
+    "我想向大家說聲抱歉。\n\n12 月我們推出了這麼多東西，本來應該更透明地和大家溝通。在短短幾週內推出 GPT-6.3 Astra、原生音訊與影片理解、Codex 的 Persistent 模式、Skydive、GPT-Live-1.2 和 GPT-Ada，確實太多了。不管當時的理由是什麼。\n\n我們給了大家 3 倍的 Astra 使用額度。後來我注意到，隨著大家使用它，這個數字在下降，於是幾次出手干預。\n\n你們不應該非得打開 X 的通知，才能知道今晚還睡不睡覺。我認為這不對，大家值得擁有更好的開發者體驗。\n\n很多人問這件事是怎麼發生的。是我們這裡的人決定何時重置你們的使用額度。這一次，作出決定的人就是我。\n\n看過日誌後，我可以確認，在我停用額度限制之前，它一直完全按預期運作。\n\n我知道，現在我說那是今年最後一次重置時，有些人已經不那麼信任我了。我理解，光道歉並不能彌補這一切。為了做到完全透明，在宣布今年最後一次重置時，我已經安排好另一次重置了。明天見。"
+  ],
+  "ja": [
+    "今年最後のリセットを発表した時点で、すでにもう一度リセットする予定を入れていました。また明日。",
+    "まず、お詫びしたいと思います。\n\n12月にこれほど多くのものをリリースしたことについて、もっと透明性をもって伝えるべきでした。GPT-6.3 Astra、ネイティブの音声・動画理解、CodexのPersistentモード、Skydive、GPT-Live-1.2、GPT-Adaをわずか数週間のうちにリリースしたのは、あまりにも多すぎました。どんな理由があったにせよ。\n\nAstraの利用枠を3倍にしました。その後、皆さんが利用するにつれてその数字が下がっていることに気づき、何度か介入しました。\n\n今夜寝ることになるのかどうかを知るために、Xの通知をオンにしなければならないなんて、おかしいと思います。皆さんには、もっと良い開発者体験が提供されるべきです。\n\nなぜこんなことが起きたのか、多くの方から質問をいただきました。皆さんのレート制限をいつリセットするかは、ここにいる人間が決めています。今回、その人間は私でした。\n\nログを確認した結果、私が制限を無効にするまでは、レート制限が意図どおりに機能していたことを確認できました。\n\n今年最後のリセットだと言った私を、以前ほど信頼できなくなった方もいると思います。その気持ちは分かりますし、謝罪だけでは解決しません。すべてを明らかにすると、今年最後のリセットを発表した時点で、すでにもう一度リセットする予定を入れていました。また明日。"
+  ],
+  "ko": [
+    "올해 마지막 리셋을 발표했을 때 이미 또 한 번의 리셋을 예정해 두었습니다. 내일 뵙겠습니다.",
+    "먼저 죄송하다는 말씀을 드리고 싶습니다.\n\n12월에 그토록 많은 것을 출시하면서, 훨씬 더 투명하게 소통했어야 했습니다. 불과 몇 주 만에 GPT-6.3 Astra, 네이티브 오디오 및 영상 이해, Codex의 Persistent 모드, Skydive, GPT-Live-1.2, GPT-Ada를 출시한 것은 과도했습니다. 어떤 이유가 있었든 말입니다.\n\nAstra의 사용 한도를 3배로 늘려 드렸습니다. 그런데 여러분이 사용하면서 그 수치가 내려가고 있다는 사실을 알아차렸고, 여러 차례 개입했습니다.\n\n오늘 밤 잠자리에 들 수 있을지를 알려고 X 알림까지 켜 두어야 해서는 안 됩니다. 그건 옳지 않다고 생각하며, 여러분은 더 나은 개발자 경험을 누릴 자격이 있습니다.\n\n왜 이런 일이 생겼는지 많은 분이 물으셨습니다. 여러분의 사용 한도를 언제 리셋할지는 이곳의 사람이 결정합니다. 이번 경우 그 사람은 저였습니다.\n\n로그를 검토한 결과, 제가 한도를 비활성화하기 전까지는 사용 한도가 의도한 대로 정확하게 작동했음을 확인할 수 있었습니다.\n\n올해 마지막 리셋이라고 말한 저를 이제 덜 믿는 분들도 있다는 것을 압니다. 이해합니다. 사과만으로는 해결되지 않을 것입니다. 완전히 투명하게 말씀드리자면, 올해 마지막 리셋을 발표했을 때 이미 또 한 번의 리셋을 예정해 두었습니다. 내일 뵙겠습니다."
+  ],
+  "es": [
+    "Cuando anuncié el último restablecimiento del año, ya había programado otro. Hasta mañana.",
+    "Quiero decirles que lo sentimos.\n\nDeberíamos haber sido mucho más transparentes sobre la cantidad de cosas que lanzamos en diciembre. Lanzar GPT-6.3 Astra, comprensión nativa de audio y vídeo, el modo Persistent de Codex, Skydive, GPT-Live-1.2 y GPT-Ada en apenas un par de semanas fue excesivo. Sean cuales fueran nuestras razones.\n\nLes dimos el triple de uso en Astra. Después noté que esa cifra iba bajando a medida que lo usaban, e intervine en varias ocasiones.\n\nNo deberían tener que activar las notificaciones de X para saber si esta noche se van a ir a dormir. No creo que eso esté bien y merecen una mejor experiencia como desarrolladores.\n\nMuchos de ustedes han preguntado cómo ocurrió esto. Aquí son personas quienes deciden cuándo restablecer sus límites de uso. En este caso concreto, esa persona fui yo.\n\nTras revisar los registros, puedo confirmar que el límite de uso funcionaba exactamente como estaba previsto hasta que lo desactivé.\n\nSé que algunos de ustedes confían menos en mí ahora cuando digo que ese fue el último restablecimiento del año. Lo entiendo, y una disculpa por sí sola no lo va a arreglar. En aras de la total transparencia, cuando anuncié el último restablecimiento del año, ya había programado otro. Hasta mañana."
+  ],
+  "fr": [
+    "Au moment d’annoncer la dernière réinitialisation de l’année, j’en avais déjà programmé une autre. À demain.",
+    "Je tiens à vous dire que nous sommes désolés.\n\nNous aurions dû être beaucoup plus transparents sur tout ce que nous avons lancé en décembre. Sortir GPT-6.3 Astra, la compréhension native de l’audio et de la vidéo, le mode Persistent dans Codex, Skydive, GPT-Live-1.2 et GPT-Ada en l’espace de quelques semaines, c’était excessif. Quelles qu’en aient été nos raisons.\n\nNous avons triplé votre quota d’utilisation d’Astra. J’ai ensuite remarqué que ce chiffre diminuait à mesure que vous l’utilisiez, et je suis intervenu à plusieurs reprises.\n\nVous ne devriez pas avoir à activer les notifications sur X pour savoir si vous allez vous coucher ce soir. Je ne trouve pas ça normal et vous méritez une meilleure expérience de développement.\n\nBeaucoup d’entre vous ont demandé comment cela s’était produit. Ce sont des personnes ici qui décident quand réinitialiser vos limites d’utilisation. Dans ce cas précis, cette personne, c’était moi.\n\nAprès avoir examiné les journaux, je peux confirmer que la limite d’utilisation a fonctionné exactement comme prévu jusqu’à ce que je la désactive.\n\nJe sais que certains d’entre vous me font moins confiance maintenant quand je dis que c’était la dernière réinitialisation de l’année. Je le comprends, et des excuses ne suffiront pas à elles seules à y remédier. En toute transparence, au moment d’annoncer la dernière réinitialisation de l’année, j’en avais déjà programmé une autre. À demain."
+  ],
+  "de": [
+    "Als ich den letzten Reset des Jahres ankündigte, hatte ich bereits einen weiteren angesetzt. Bis morgen.",
+    "Ich möchte sagen, dass es uns leidtut.\n\nWir hätten viel transparenter kommunizieren müssen, wie viel wir im Dezember veröffentlicht haben. GPT-6.3 Astra, natives Audio- und Videoverständnis, den Persistent-Modus in Codex, Skydive, GPT-Live-1.2 und GPT-Ada innerhalb weniger Wochen herauszubringen, war zu viel. Aus welchen Gründen auch immer.\n\nWir haben euch das Dreifache an Nutzungskontingent für Astra gegeben. Dann fiel mir auf, dass diese Zahl bei der Nutzung sank, und ich habe mehrmals eingegriffen.\n\nIhr solltet nicht die Benachrichtigungen auf X aktivieren müssen, um zu wissen, ob ihr heute Nacht ins Bett gehen werdet. Ich finde das nicht richtig, und ihr verdient eine bessere Erfahrung als Entwickler.\n\nViele von euch haben gefragt, wie es dazu kam. Menschen hier entscheiden, wann eure Nutzungslimits zurückgesetzt werden. In diesem konkreten Fall war ich dieser Mensch.\n\nNach Prüfung der Protokolle kann ich bestätigen, dass das Nutzungslimit genau wie vorgesehen funktionierte, bis ich es deaktivierte.\n\nIch weiß, dass einige von euch mir inzwischen weniger vertrauen, wenn ich sage, das sei der letzte Reset des Jahres gewesen. Das verstehe ich, und eine Entschuldigung allein wird das nicht beheben. Der vollständigen Transparenz halber: Als ich den letzten Reset des Jahres ankündigte, hatte ich bereits einen weiteren angesetzt. Bis morgen."
+  ],
+  "ar": [
+    "عندما أعلنت عن آخر إعادة ضبط في العام، كنت قد جدولت بالفعل إعادة ضبط أخرى. أراكم غدًا.",
+    "أود أن أقول لكم إننا آسفون.\n\nكان ينبغي أن نكون أكثر شفافية بكثير بشأن حجم ما أطلقناه في ديسمبر. فقد كان إطلاق GPT-6.3 Astra والفهم المدمج للصوت والفيديو ووضع Persistent في Codex وSkydive وGPT-Live-1.2 وGPT-Ada خلال بضعة أسابيع فقط أمرًا مبالغًا فيه. مهما كانت أسبابنا.\n\nمنحناكم ثلاثة أضعاف حصة الاستخدام على Astra. ثم لاحظت أن هذا الرقم كان ينخفض مع استخدامكم له، فتدخلت في عدة مناسبات.\n\nلا ينبغي أن تضطروا إلى تفعيل الإشعارات على X لكي تعرفوا ما إذا كنتم ستخلدون إلى النوم الليلة. لا أرى أن ذلك صائب، وأنتم تستحقون تجربة تطوير أفضل.\n\nسأل كثيرون منكم كيف حدث هذا. أشخاص هنا يقررون متى تُعاد تهيئة حدود استخدامكم. وفي هذه الحالة تحديدًا، كنت أنا ذلك الشخص.\n\nبعد مراجعة السجلات، يمكنني تأكيد أن حد الاستخدام عمل تمامًا كما كان مقررًا له إلى أن عطّلته.\n\nأعلم أن بعضكم بات يثق بي أقل عندما أقول إن تلك كانت آخر إعادة ضبط في العام. أتفهم ذلك، ولن يصلح الاعتذار وحده الأمر. ومن باب الشفافية التامة، عندما أعلنت عن آخر إعادة ضبط في العام، كنت قد جدولت بالفعل إعادة ضبط أخرى. أراكم غدًا."
+  ]
+};
 import {dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress,dec28ResetStart,isDec28ResetStart,dec30ResetRollout,isDec30ResetRollout,dec31NoResetReply,isDec31NoResetReply} from './evidence.mjs';
 import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext,reviewedDec29ResetAnnouncement} from './announcement-time.mjs';
 import {escapeHtml as e} from './shared.mjs';
@@ -45,6 +80,10 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ if(event&&isDec31NextReset(event.fullText,event)&&event.contentHash===dec31NextReset.contentHash&&event.excerpt===dec31NextReset.excerpt){
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts:Object.fromEntries(translationLanguages.map(lang=>[lang,dec31NextResetTranslations[lang][0]])),fullTexts:Object.fromEntries(translationLanguages.map(lang=>[lang,dec31NextResetTranslations[lang][1]])),provider:'editorial-review'};
+ }
+
  if(event&&isDec31NoResetReply(event.fullText,event)&&event.contentHash===dec31NoResetReply.contentHash&&event.excerpt===dec31NoResetReply.body){
   const texts={zh:'今天不重置，今天不重置。','zh-Hant':'今天不重置，今天不重置。',ja:'今日はありません。今日はありません。',ko:'오늘은 아니에요, 오늘은 아니에요.',es:'Hoy no, hoy no.',fr:'Pas aujourd’hui, pas aujourd’hui.',de:'Heute nicht, heute nicht.',ar:'ليس اليوم، ليس اليوم.'};
   return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};
