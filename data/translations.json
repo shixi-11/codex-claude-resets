@@ -4488,6 +4488,33 @@
       "texts": {},
       "fullText": "5pm PST",
       "fullTexts": {}
+    },
+    "2138805081932001443": {
+      "excerpt": "Enjoy a full usage reset to start the year in style.",
+      "fullText": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
+      "contentHash": "33166649c89b941f0b4904b52acadf73da3f1d6fbe257b3b153b9227af4176eb",
+      "texts": {
+        "zh": "来一次完整的额度重置，尽情开启新的一年吧。",
+        "zh-Hant": "來一次完整的額度重置，盡情開啟新的一年吧。",
+        "ja": "利用枠をフルリセットして、最高のスタートを切ってください。",
+        "ko": "사용량 한도를 완전히 초기화하고 멋지게 새해를 시작하세요.",
+        "es": "Disfruten de un restablecimiento completo de sus cuotas para empezar el año por todo lo alto.",
+        "fr": "Profitez d’une réinitialisation complète de vos quotas pour commencer l’année en beauté.",
+        "de": "Startet mit einem vollständigen Reset eurer Nutzungslimits stilvoll ins neue Jahr.",
+        "ar": "استمتعوا بإعادة تعيين كاملة لحصص الاستخدام لتبدؤوا العام بأفضل حال."
+      },
+      "fullTexts": {
+        "zh": "祝欧洲和亚洲的每一位朋友新年快乐。世界其他地方的朋友也马上要迎来新年了。愿我们拥有美好的2027年。来一次完整的额度重置，尽情开启新的一年吧。",
+        "zh-Hant": "祝歐洲和亞洲的每一位朋友新年快樂。世界其他地方的朋友也馬上要迎來新年了。願我們擁有美好的2027年。來一次完整的額度重置，盡情開啟新的一年吧。",
+        "ja": "ヨーロッパとアジアの皆さん、明けましておめでとうございます。世界のほかの地域の皆さんも、もうすぐ新年ですね。素晴らしい2027年になりますように。利用枠をフルリセットして、最高のスタートを切ってください。",
+        "ko": "유럽과 아시아의 모든 분들, 새해 복 많이 받으세요. 세계 다른 지역도 곧 새해를 맞겠네요. 모두에게 멋진 2027년이 되기를 바랍니다. 사용량 한도를 완전히 초기화하고 멋지게 새해를 시작하세요.",
+        "es": "Feliz año nuevo a todos en Europa y Asia. Y muy pronto al resto del mundo. Brindemos por un 2027 increíble. Disfruten de un restablecimiento completo de sus cuotas para empezar el año por todo lo alto.",
+        "fr": "Bonne année à toutes et à tous en Europe et en Asie. Et bientôt au reste du monde. À une merveilleuse année 2027 ! Profitez d’une réinitialisation complète de vos quotas pour commencer l’année en beauté.",
+        "de": "Frohes neues Jahr an alle in Europa und Asien. Und schon bald auch an den Rest der Welt. Auf ein großartiges Jahr 2027! Startet mit einem vollständigen Reset eurer Nutzungslimits stilvoll ins neue Jahr.",
+        "ar": "عام جديد سعيد للجميع في أوروبا وآسيا، وقريبًا لبقية العالم أيضًا. لنتطلع إلى عام 2027 رائع. استمتعوا بإعادة تعيين كاملة لحصص الاستخدام لتبدؤوا العام بأفضل حال."
+      },
+      "provider": "editorial-review",
+      "reviewedAt": "2027-01-01T01:35:42.411Z"
     }
   },
   "pending": 512,

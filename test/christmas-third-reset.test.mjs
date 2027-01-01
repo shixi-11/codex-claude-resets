@@ -20,7 +20,7 @@ test('Plus confirmation announces the third cycle deadline but never establishes
  assert.deepEqual(announcementTime(source.body,source.publishedAt,source),deadline);
  assert.equal(event.excerpt,source.excerpt);assert.equal(validateEvent(event),true);
  assert.equal(event.eligiblePlans,undefined);assert.equal(event.resetContext,undefined);
- assert.match(localResetTime(event.resetAt,'en-US','Asia/Shanghai'),/Dec 28,? 08:00 AM/);
+ assert.match(localResetTime(event.resetAt,'en-US','Asia/Shanghai'),/Dec 28(?:, 2026)?,? 08:00 AM/);
  const events=[event,estimate,previous,lastGlobal];
  const platform=syncPlatformState({codex:{}},events,Date.parse('2026-12-27T02:22:00Z')).codex;
  assert.equal(platform.latestReset.id,event.id);assert.equal(platform.lastReset.id,lastGlobal.id);

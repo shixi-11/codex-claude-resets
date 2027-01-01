@@ -35,7 +35,7 @@ test('third round replaces expired countdown without altering last completion or
  assert.equal(p.latestReset.id,event.id);assert.equal(p.lastReset.id,lastGlobal.id);
  assert.equal(p.reset.state,'started');assert.equal(p.reset.resetAt,source.startedAt);
  assert.deepEqual(resetStatus(p.reset,now),{state:'started',remainingMs:null,at:source.startedAt});
- assert.match(localResetTime(source.startedAt,'en-US','Asia/Shanghai'),/Dec 28,? 08:00 AM/);
+ assert.match(localResetTime(source.startedAt,'en-US','Asia/Shanghai'),/Dec 28(?:, 2026)?,? 08:00 AM/);
  assert.equal(assertTrackingSync({codex:p},all),true);
  assert.throws(()=>assertTrackingSync({codex:{...p,reset:{...p.reset,state:'completed'}}},all));
  const localized={...event,localized:reviewedTranslation(event,null)};

@@ -34,7 +34,7 @@ test('exact fourth holiday deadline and fifth untimed notice cannot claim comple
   const localized={...event,localized:reviewedTranslation(event,null)};assert.deepEqual(Object.keys(localized.localized.texts),translationLanguages);
   for(const lang of ['en',...translationLanguages])assert.ok(indexableEventLanguage(localized,lang),lang);
  }
- assert.equal(fourth.resetAt,'2026-12-29T00:00:00.000Z');assert.equal(fourth.timeKind,'deadline');assert.match(localResetTime(fourth.resetAt,'en-US','Asia/Shanghai'),/Dec 29,? 08:00 AM/);
+ assert.equal(fourth.resetAt,'2026-12-29T00:00:00.000Z');assert.equal(fourth.timeKind,'deadline');assert.match(localResetTime(fourth.resetAt,'en-US','Asia/Shanghai'),/Dec 29(?:, 2026)?,? 08:00 AM/);
  for(const key of ['resetAt','sourceTimezone','timeBasis','timeKind','approximate','deadlineText'])assert.equal(fifth[key],undefined);
  for(const patch of [{resetAt:fourth.resetAt},{sourceTimezone:'PST'},{deadlineText:'tomorrow'},{timeKind:'deadline'},{approximate:true}])assert.throws(()=>validateEvent({...fifth,...patch}));
  const prior={...fourth,verifiedAt:'2026-12-28T23:10:00Z'};

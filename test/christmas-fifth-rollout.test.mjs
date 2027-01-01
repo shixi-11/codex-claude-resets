@@ -33,7 +33,7 @@ test('rollout shows deadline before and after time, but never countdown or compl
   assert.deepEqual(resetStatus(p.reset,now),{state:'started',remainingMs:null,at:resetAt});
   assert.equal(assertTrackingSync({codex:p},all),true);
  }
- assert.match(localResetTime(resetAt,'en-US','Asia/Shanghai'),/Dec 30,? 10:00 AM/);
+ assert.match(localResetTime(resetAt,'en-US','Asia/Shanghai'),/Dec 30(?:, 2026)?,? 10:00 AM/);
  const localized={...event,localized:reviewedTranslation(event,null)};for(const lang of ['en',...translationLanguages])assert.ok(indexableEventLanguage(localized,lang),lang);
 });
 

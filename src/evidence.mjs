@@ -60,7 +60,12 @@ export const isDec30ResetRollout=(text,source={})=>!source.truncated&&isDec30Res
 export const dec31NoResetReply={id:'2138427656140116438',author:'thsottiaux',publishedAt:'2026-12-31T00:10:57.945Z',body:'Not today, not today',contentHash:'bd9b7c4349b7e9442d30152d6fc7149a9820b1cfe0a253c5c7f42e3d80a2ed60'};
 export const isDec31NoResetReplySource=source=>source?.id===dec31NoResetReply.id&&source.author?.toLowerCase()===dec31NoResetReply.author;
 export const isDec31NoResetReply=(text,source={})=>!source.truncated&&isDec31NoResetReplySource(source)&&source.publishedAt===dec31NoResetReply.publishedAt&&text===dec31NoResetReply.body;
-export const RULES_VERSION = '1.4.47';
+// Tibo's New Year post explicitly offers a full reset and quotes the 5pm PST
+// clarification (2138759663550452084, verified via public status detail).
+// The timestamp is the publication, not an exact execution time or account scope.
+export const jan1FullReset={id:'2138805081932001443',author:'thsottiaux',sourceUrl:'https://x.com/thsottiaux/status/2138805081932001443',publishedAt:'2027-01-01T01:10:43.266Z',body:'Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.',excerpt:'Enjoy a full usage reset to start the year in style.',contentHash:'33166649c89b941f0b4904b52acadf73da3f1d6fbe257b3b153b9227af4176eb'};
+export const isJan1FullReset=(text,source={})=>!source.truncated&&source.id===jan1FullReset.id&&source.author?.toLowerCase()===jan1FullReset.author&&source.publishedAt===jan1FullReset.publishedAt&&text===jan1FullReset.body;
+export const RULES_VERSION = '1.4.48';
 export const ALLOWED_AUTHORS = ['thsottiaux', 'OpenAIDevs', 'OpenAI', 'ClaudeDevs', 'AnthropicAI', 'claudeai'];
 export const postPlatform = author => ['claudedevs','anthropicai','claudeai'].includes(author.toLowerCase()) ? 'claude' : 'codex';
 
@@ -273,6 +278,7 @@ export function classify(text, { id, truncated = false, author = '', publishedAt
   // Reviewed identities bypass generic keyword matching; changed/partial
   // source never promotes into scheduled or completed evidence.
   if(isDec29ResetAnnouncementSource({id,author}))return reviewedDec29ResetAnnouncement(text,{id,author,publishedAt,truncated})?{kind:'global',state:'announced',reason:'reviewed-holiday-reset-announcement'}:unknown;
+  if(id===jan1FullReset.id)return isJan1FullReset(text,{id,author,publishedAt,truncated})?{kind:'global',state:'reported',reason:'reviewed-new-year-reset-report'}:unknown;
   if(id===dec31NextReset.id)return isDec31NextReset(text,{id,author,publishedAt,truncated})?{kind:'global',state:'announced',reason:'reviewed-untimed-next-reset'}:unknown;
   if(id===dec31ClockClarification.id)return isDec31ClockClarification(text,{id,author,publishedAt,truncated})&&validDec31ClockContext(resetContext)?{kind:'global',state:'announced',reason:'reviewed-same-reset-clock'}:unknown;
   if(id===dec31TomorrowReply.id)return isDec31TomorrowReply(text,{id,author,publishedAt,truncated})&&validDec31TomorrowContext(resetContext)?{kind:'global',state:'announced',reason:'reviewed-same-reset-clarification'}:unknown;
@@ -433,6 +439,9 @@ export function validateEvent(event) {
   if (event.reason==='reviewed-daily-reset-commentary' || (isDec26DailyResetReplySource(event) && (event.kind!=='signal'||event.state!=='unconfirmed'))) {
     const reviewed=reviewedDec26DailyResetReply(event.fullText,event);
     if(!reviewed||event.reason!=='reviewed-daily-reset-commentary'||event.kind!=='commentary'||event.state!=='information'||event.contentHash!==reviewed.contentHash||event.resetAt!=null||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined)throw new Error('Daily reset commentary needs its exact reviewed source without a schedule or coverage claim');
+  }
+  if(event.reason==='reviewed-new-year-reset-report'||(event.id===jan1FullReset.id&&(event.kind!=='signal'||event.state!=='unconfirmed'))){
+    if(event.reason!=='reviewed-new-year-reset-report'||event.kind!=='global'||event.state!=='reported'||!isJan1FullReset(event.fullText,event)||event.sourceUrl!==jan1FullReset.sourceUrl||event.contentHash!==jan1FullReset.contentHash||event.excerpt!==jan1FullReset.excerpt||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance)||event.resetAt!=null||event.startedAt!==undefined||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||event.timeKind!==undefined||event.sourceTimezone!==undefined||event.timeBasis!==undefined||event.approximate!==undefined||event.deadlineText!==undefined||Date.parse(event.verifiedAt)<Date.parse(event.publishedAt))throw new Error('New Year reset report requires exact verified original without execution time, scope, or propagation claim');
   }
   if(event.reason==='reviewed-untimed-next-reset'||(event.id===dec31NextReset.id&&(event.kind!=='signal'||event.state!=='unconfirmed'))){
     if(event.reason!=='reviewed-untimed-next-reset'||event.kind!=='global'||event.state!=='announced'||!isDec31NextReset(event.fullText,event)||event.sourceUrl!==dec31NextReset.sourceUrl||event.contentHash!==dec31NextReset.contentHash||event.excerpt!==dec31NextReset.excerpt||event.resetAt!==null||event.startedAt!==undefined||event.eligiblePlans!==undefined||event.nextResetNotice!==undefined||event.resetContext!==undefined||event.sourceTimezone!==undefined||event.timeBasis!==undefined||event.timeKind!==undefined||event.deadlineText!==undefined||event.approximate!==undefined||!['x-oembed','x-oembed+fxembed','x-api'].includes(event.provenance))throw new Error('Next reset announcement needs its exact reviewed source without a time, completion or coverage claim');
