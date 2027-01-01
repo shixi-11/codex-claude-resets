@@ -1,14 +1,4 @@
 {
-  "checkedAt": "2026-12-31T23:17:59.913Z",
-  "openKeys": [
-    "collection-gap",
-    "completion:2136547424890200433",
-    "completion:2136595292728484104",
-    "completion:2136995950824673692",
-    "completion:2137685978311720999",
-    "coverage:claude",
-    "coverage:codex",
-    "stale:claude",
-    "stale:codex"
-  ]
+  "checkedAt": "2027-01-01T01:42:59.407Z",
+  "openKeys": []
 }
