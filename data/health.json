@@ -1,7 +1,7 @@
 {
-  "lastAttemptAt": "2027-01-01T09:56:45.667Z",
+  "lastAttemptAt": "2027-01-01T17:20:52.395Z",
   "lastSuccessAt": "2027-01-01T01:46:43.689Z",
-  "discoveryAt": "2027-01-01T09:56:45.667Z",
+  "discoveryAt": "2027-01-01T17:20:52.395Z",
   "mode": "community-discovery",
   "sources": [
     {
@@ -43,11 +43,11 @@
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
           "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
+          "status": 500,
+          "error": "HTTP 500"
         },
         {
-          "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
+          "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
           "ok": false,
           "status": 500,
           "error": "HTTP 500"
@@ -71,11 +71,11 @@
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
           "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
+          "status": 500,
+          "error": "HTTP 500"
         },
         {
-          "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
+          "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
           "ok": false,
           "status": 500,
           "error": "HTTP 500"
@@ -105,8 +105,8 @@
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
           "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
+          "status": 500,
+          "error": "HTTP 500"
         },
         {
           "url": "https://api.fxtwitter.com/2/profile/id:2024518793679294464/statuses?count=40&with_replies=1",
@@ -127,11 +127,11 @@
         {
           "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
           "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
+          "status": 500,
+          "error": "HTTP 500"
         },
         {
-          "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
+          "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
           "ok": false,
           "status": 500,
           "error": "HTTP 500"
@@ -150,7 +150,7 @@
       "author": "claudeai",
       "platform": "claude",
       "ok": false,
-      "error": "HTTP 404"
+      "error": "HTTP 500"
     },
     {
       "name": "Codex Reset Monitor · discovery only",
@@ -182,7 +182,7 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2027-01-01T09:56:45.667Z",
+      "lastAttemptAt": "2027-01-01T17:20:52.395Z",
       "status": "degraded",
       "checked": 41,
       "failed": 0,
@@ -204,7 +204,7 @@
       "lastSuccessAt": "2027-01-01T08:54:53.240Z"
     },
     "claude": {
-      "lastAttemptAt": "2027-01-01T09:56:45.667Z",
+      "lastAttemptAt": "2027-01-01T17:20:52.395Z",
       "status": "degraded",
       "checked": 41,
       "failed": 0,
