@@ -1,37 +1,44 @@
 {
-  "lastAttemptAt": "2027-01-01T08:54:53.240Z",
+  "lastAttemptAt": "2027-01-01T09:56:45.667Z",
   "lastSuccessAt": "2027-01-01T01:46:43.689Z",
-  "discoveryAt": "2027-01-01T08:54:53.240Z",
-  "mode": "profile-relay",
+  "discoveryAt": "2027-01-01T09:56:45.667Z",
+  "mode": "community-discovery",
   "sources": [
     {
       "name": "@thsottiaux timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
       "author": "thsottiaux",
       "platform": "codex",
-      "ok": true,
-      "candidates": 19,
+      "ok": false,
+      "error": "HTTP 500",
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
           "ok": false,
-          "status": 404,
-          "error": "HTTP 404"
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/thsottiaux/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
         },
         {
           "url": "https://api.fxtwitter.com/2/profile/id:1953337039510003712/statuses?count=40&with_replies=1",
-          "ok": true,
-          "status": 200
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
         }
       ]
     },
     {
       "name": "@OpenAIDevs timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
       "author": "OpenAIDevs",
       "platform": "codex",
-      "ok": true,
-      "candidates": 4,
+      "ok": false,
+      "error": "HTTP 500",
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAIDevs/statuses?count=40&with_replies=1",
@@ -41,18 +48,25 @@
         },
         {
           "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
-          "ok": true,
-          "status": 200
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:1633874951508721686/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
         }
       ]
     },
     {
       "name": "@OpenAI timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
       "author": "OpenAI",
       "platform": "codex",
-      "ok": true,
-      "candidates": 13,
+      "ok": false,
+      "error": "HTTP 500",
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/OpenAI/statuses?count=40&with_replies=1",
@@ -62,8 +76,15 @@
         },
         {
           "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
-          "ok": true,
-          "status": 200
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:4398626122/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
         }
       ]
     },
@@ -72,23 +93,36 @@
       "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
       "author": "ClaudeDevs",
       "platform": "claude",
-      "ok": true,
-      "candidates": 20,
+      "ok": false,
+      "error": "HTTP 500",
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
-          "ok": true,
-          "status": 200
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/ClaudeDevs/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:2024518793679294464/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
         }
       ]
     },
     {
       "name": "@AnthropicAI timeline via FxEmbed",
-      "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
+      "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
       "author": "AnthropicAI",
       "platform": "claude",
-      "ok": true,
-      "candidates": 14,
+      "ok": false,
+      "error": "HTTP 500",
       "attempts": [
         {
           "url": "https://api.fxtwitter.com/2/profile/AnthropicAI/statuses?count=40&with_replies=1",
@@ -98,8 +132,15 @@
         },
         {
           "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
-          "ok": true,
-          "status": 200
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
+        },
+        {
+          "url": "https://api.fxtwitter.com/2/profile/id:1353836358901501952/statuses?count=40&with_replies=1",
+          "ok": false,
+          "status": 500,
+          "error": "HTTP 500"
         }
       ]
     },
@@ -133,7 +174,7 @@
       "name": "X official embed",
       "url": "https://publish.twitter.com/",
       "ok": true,
-      "checked": 17,
+      "checked": 82,
       "failed": 0
     }
   ],
@@ -141,41 +182,41 @@
   "failedPosts": [],
   "platforms": {
     "codex": {
-      "lastAttemptAt": "2027-01-01T08:54:53.240Z",
-      "status": "ok",
-      "checked": 5,
+      "lastAttemptAt": "2027-01-01T09:56:45.667Z",
+      "status": "degraded",
+      "checked": 41,
       "failed": 0,
-      "discovered": 36,
+      "discovered": 41,
       "authors": [
         {
           "author": "thsottiaux",
-          "ok": true
+          "ok": false
         },
         {
           "author": "OpenAIDevs",
-          "ok": true
+          "ok": false
         },
         {
           "author": "OpenAI",
-          "ok": true
+          "ok": false
         }
       ],
       "lastSuccessAt": "2027-01-01T08:54:53.240Z"
     },
     "claude": {
-      "lastAttemptAt": "2027-01-01T08:54:53.240Z",
+      "lastAttemptAt": "2027-01-01T09:56:45.667Z",
       "status": "degraded",
-      "checked": 12,
+      "checked": 41,
       "failed": 0,
-      "discovered": 43,
+      "discovered": 41,
       "authors": [
         {
           "author": "ClaudeDevs",
-          "ok": true
+          "ok": false
         },
         {
           "author": "AnthropicAI",
-          "ok": true
+          "ok": false
         },
         {
           "author": "claudeai",
