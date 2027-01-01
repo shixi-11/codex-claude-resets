@@ -33,7 +33,7 @@ const dec31NextResetTranslations={
     "أود أن أقول لكم إننا آسفون.\n\nكان ينبغي أن نكون أكثر شفافية بكثير بشأن حجم ما أطلقناه في ديسمبر. فقد كان إطلاق GPT-6.3 Astra والفهم المدمج للصوت والفيديو ووضع Persistent في Codex وSkydive وGPT-Live-1.2 وGPT-Ada خلال بضعة أسابيع فقط أمرًا مبالغًا فيه. مهما كانت أسبابنا.\n\nمنحناكم ثلاثة أضعاف حصة الاستخدام على Astra. ثم لاحظت أن هذا الرقم كان ينخفض مع استخدامكم له، فتدخلت في عدة مناسبات.\n\nلا ينبغي أن تضطروا إلى تفعيل الإشعارات على X لكي تعرفوا ما إذا كنتم ستخلدون إلى النوم الليلة. لا أرى أن ذلك صائب، وأنتم تستحقون تجربة تطوير أفضل.\n\nسأل كثيرون منكم كيف حدث هذا. أشخاص هنا يقررون متى تُعاد تهيئة حدود استخدامكم. وفي هذه الحالة تحديدًا، كنت أنا ذلك الشخص.\n\nبعد مراجعة السجلات، يمكنني تأكيد أن حد الاستخدام عمل تمامًا كما كان مقررًا له إلى أن عطّلته.\n\nأعلم أن بعضكم بات يثق بي أقل عندما أقول إن تلك كانت آخر إعادة ضبط في العام. أتفهم ذلك، ولن يصلح الاعتذار وحده الأمر. ومن باب الشفافية التامة، عندما أعلنت عن آخر إعادة ضبط في العام، كنت قد جدولت بالفعل إعادة ضبط أخرى. أراكم غدًا."
   ]
 };
-import {dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress,dec28ResetStart,isDec28ResetStart,dec30ResetRollout,isDec30ResetRollout,dec31NoResetReply,isDec31NoResetReply} from './evidence.mjs';
+import {jan1FullReset,isJan1FullReset,dec19Completion,reviewedDec26DailyResetReply,dec26ResetProgress,isDec26ResetProgress,dec28ResetStart,isDec28ResetStart,dec30ResetRollout,isDec30ResetRollout,dec31NoResetReply,isDec31NoResetReply} from './evidence.mjs';
 import {dec25SecondReset,isDec25SecondReset,dec25SecondResetHash,dec27PlusCompletionNext,isDec27PlusCompletionNext,reviewedDec29ResetAnnouncement} from './announcement-time.mjs';
 import {escapeHtml as e} from './shared.mjs';
 
@@ -80,6 +80,12 @@ const expandLabels={en:['Read full post','Show less'],zh:['展开全文','收起
 // Reviewed short progress wording, bound to the exact official source version.
 // “Banked” means saved reset credit here, not a financial bank or a global reset.
 export function reviewedTranslation(event,cached){
+ if(event&&isJan1FullReset(event.fullText,event)&&event.contentHash===jan1FullReset.contentHash&&event.excerpt===jan1FullReset.excerpt){
+  const texts={zh:'来一次完整的额度重置，尽情开启新的一年吧。','zh-Hant':'來一次完整的額度重置，盡情開啟新的一年吧。',ja:'利用枠をフルリセットして、最高のスタートを切ってください。',ko:'사용량 한도를 완전히 초기화하고 멋지게 새해를 시작하세요.',es:'Disfruten de un restablecimiento completo de sus cuotas para empezar el año por todo lo alto.',fr:'Profitez d’une réinitialisation complète de vos quotas pour commencer l’année en beauté.',de:'Startet mit einem vollständigen Reset eurer Nutzungslimits stilvoll ins neue Jahr.',ar:'استمتعوا بإعادة تعيين كاملة لحصص الاستخدام لتبدؤوا العام بأفضل حال.'};
+  const fullTexts={zh:'祝欧洲和亚洲的每一位朋友新年快乐。世界其他地方的朋友也马上要迎来新年了。愿我们拥有美好的2027年。'+texts.zh,'zh-Hant':'祝歐洲和亞洲的每一位朋友新年快樂。世界其他地方的朋友也馬上要迎來新年了。願我們擁有美好的2027年。'+texts['zh-Hant'],ja:'ヨーロッパとアジアの皆さん、明けましておめでとうございます。世界のほかの地域の皆さんも、もうすぐ新年ですね。素晴らしい2027年になりますように。'+texts.ja,ko:'유럽과 아시아의 모든 분들, 새해 복 많이 받으세요. 세계 다른 지역도 곧 새해를 맞겠네요. 모두에게 멋진 2027년이 되기를 바랍니다. '+texts.ko,es:'Feliz año nuevo a todos en Europa y Asia. Y muy pronto al resto del mundo. Brindemos por un 2027 increíble. '+texts.es,fr:'Bonne année à toutes et à tous en Europe et en Asie. Et bientôt au reste du monde. À une merveilleuse année 2027 ! '+texts.fr,de:'Frohes neues Jahr an alle in Europa und Asien. Und schon bald auch an den Rest der Welt. Auf ein großartiges Jahr 2027! '+texts.de,ar:'عام جديد سعيد للجميع في أوروبا وآسيا، وقريبًا لبقية العالم أيضًا. لنتطلع إلى عام 2027 رائع. '+texts.ar};
+  return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts,provider:'editorial-review'};
+ }
+
  if(event&&isDec31ClockClarification(event.fullText,event)&&event.contentHash===dec31ClockClarification.contentHash&&event.excerpt===dec31ClockClarification.excerpt){
   const texts={zh:'太平洋标准时间下午5点','zh-Hant':'太平洋標準時間下午5點',ja:'太平洋標準時の午後5時',ko:'태평양 표준시 오후 5시',es:'5 p. m. (hora estándar del Pacífico)',fr:'17 h (heure normale du Pacifique)',de:'17 Uhr (Pazifische Standardzeit)',ar:'الخامسة مساءً بتوقيت المحيط الهادئ القياسي'};
   return {excerpt:event.excerpt,fullText:event.fullText,contentHash:event.contentHash,texts,fullTexts:{...texts},provider:'editorial-review'};

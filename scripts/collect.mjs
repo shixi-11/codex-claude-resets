@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { announcementTime } from '../src/announcement-time.mjs';
 import { readAuthorTimeline, timelineCandidates, mergeDiscoveryCandidates, corroborateRelay, resolveResetContext, shouldCheckCandidate } from '../src/x-relay.mjs';
 import {collectionRequest} from '../src/collection-request.mjs';
-import { ALLOWED_AUTHORS, reclassifyEvents, RULES_VERSION, parsePostUrl, extractEmbed, classify, evidenceExcerpt, mergeEvents, postPlatform, needsResetContext, validateEvent } from '../src/evidence.mjs';
+import { jan1FullReset, ALLOWED_AUTHORS, reclassifyEvents, RULES_VERSION, parsePostUrl, extractEmbed, classify, evidenceExcerpt, mergeEvents, postPlatform, needsResetContext, validateEvent } from '../src/evidence.mjs';
 
 import {syncPlatformState} from '../src/platform-state.mjs';
 
@@ -31,6 +31,8 @@ if(existing.some(event=>event.id==='2138427656140116438')&&!existing.some(event=
 // official evidence is reclassified against the reviewed ancestor below.
 if(Date.now()>=Date.parse(dec31TomorrowReply.publishedAt)&&existing.some(event=>event.id===dec31NextReset.id&&event.contentHash===dec31NextReset.contentHash)&&!existing.some(event=>event.id===dec31TomorrowReply.id&&event.contentHash===dec31TomorrowReply.contentHash&&!event.truncated))candidates.push({url:dec31TomorrowReply.sourceUrl});
 if(Date.now()>=Date.parse(dec31ClockClarification.publishedAt)&&existing.some(event=>event.id===dec31NextReset.id&&event.contentHash===dec31NextReset.contentHash)&&!existing.some(event=>event.id===dec31ClockClarification.id&&event.contentHash===dec31ClockClarification.contentHash&&!event.truncated))candidates.push({url:dec31ClockClarification.sourceUrl});
+// Recover the reviewed New Year report when a timeline omits it.
+if(Date.now()>=Date.parse(jan1FullReset.publishedAt)&&existing.some(event=>event.id===dec31ClockClarification.id&&event.contentHash===dec31ClockClarification.contentHash&&!event.truncated)&&!existing.some(event=>event.id===jan1FullReset.id&&event.contentHash===jan1FullReset.contentHash&&!event.truncated))candidates.push({url:jan1FullReset.sourceUrl});
 let scanCompleted = false;
 try {
   if (process.env.X_BEARER_TOKEN && process.env.ENABLE_PAID_X_API === 'true') {

@@ -29,7 +29,7 @@ test('Christmas compound update announces an independent second deadline, not fu
  assert.equal(event.excerpt,source.excerpt);assert.equal(evidenceExcerpt(source.body,raw),source.excerpt);
  assert.equal(validateEvent(event),true);assert.deepEqual(reclassifyEvents([event]),[event]);
  assert.equal(event.eligiblePlans,undefined);assert.equal(event.resetContext,undefined);assert.equal(event.nextResetNotice,undefined);
- assert.match(localResetTime(event.resetAt,'en-US','Asia/Shanghai'),/Dec 27,? 08:00 AM/);
+ assert.match(localResetTime(event.resetAt,'en-US','Asia/Shanghai'),/Dec 27(?:, 2026)?,? 08:00 AM/);
  for(const [now,status] of [['2026-12-26T23:59:59Z','announced'],['2026-12-27T00:00:01Z','awaitingConfirmation']]){
    const events=reclassifyEvents([event,previous,lastCompleted]);
    const platforms=syncPlatformState({codex:{},claude:{}},events,Date.parse(now));
