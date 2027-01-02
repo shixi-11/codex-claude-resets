@@ -4,14 +4,11 @@
     "profileUrl": "https://x.com/thsottiaux",
     "usageUrl": "https://chatgpt.com/codex/settings/usage",
     "reset": {
-      "state": "completed",
-      "resetAt": null,
-      "sourceUrl": "https://x.com/thsottiaux/status/2138805081932001443",
-      "verifiedAt": "2027-01-01T22:53:27.498Z",
-      "publishedAt": "2027-01-01T01:10:43.266Z"
+      "state": "unknown",
+      "resetAt": null
     },
     "gifts": [],
-    "trackingState": "timeline-checked",
+    "trackingState": "partial-coverage",
     "latest": {
       "id": "2139094921131041121",
       "kind": "signal",
@@ -21,7 +18,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2139094921131041121",
       "publishedAt": "2027-01-01T20:22:26.316Z",
-      "verifiedAt": "2027-01-01T22:53:27.498Z",
+      "verifiedAt": "2027-01-02T03:26:33.071Z",
       "excerpt": "Sir, I’m in charge of resets",
       "fullText": "Sir, I’m in charge of resets",
       "truncated": false,
@@ -38,7 +35,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2138805081932001443",
       "publishedAt": "2027-01-01T01:10:43.266Z",
-      "verifiedAt": "2027-01-01T22:53:27.498Z",
+      "verifiedAt": "2027-01-02T03:26:33.071Z",
       "excerpt": "Enjoy a full usage reset to start the year in style.",
       "fullText": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
       "truncated": false,
@@ -73,7 +70,7 @@
       "platform": "codex",
       "sourceUrl": "https://x.com/thsottiaux/status/2138805081932001443",
       "publishedAt": "2027-01-01T01:10:43.266Z",
-      "verifiedAt": "2027-01-01T22:53:27.498Z",
+      "verifiedAt": "2027-01-02T03:26:33.071Z",
       "excerpt": "Enjoy a full usage reset to start the year in style.",
       "fullText": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
       "truncated": false,
@@ -127,7 +124,7 @@
         "state": "announced",
         "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion",
         "announcementId": "2093742321473065266",
-        "verifiedAt": "2027-01-01T22:53:33.089Z",
+        "verifiedAt": "2027-01-02T03:27:02.934Z",
         "benefit": "Claude Code standard weekly limits +25% permanently",
         "eligible": "Pro, Max, Ultra, Team, and seat-based Enterprise",
         "eligiblePlans": [
@@ -163,10 +160,10 @@
         "isResetCard": true
       }
     ],
-    "trackingState": "timeline-checked",
+    "trackingState": "partial-coverage",
     "promotionHealth": {
       "state": "fresh",
-      "checkedAt": "2027-01-01T22:53:33.089Z",
+      "checkedAt": "2027-01-02T03:27:02.934Z",
       "sourceUrl": "https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion"
     },
     "latest": {
